@@ -1,0 +1,8 @@
+{
+  // Workers Builds supplies the connected Worker's name.
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

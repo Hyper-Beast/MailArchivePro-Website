@@ -43,6 +43,10 @@ python -m http.server 8794 --bind 127.0.0.1 --directory dist
 
 Open [the local site](http://127.0.0.1:8794/). To run browser checks in another terminal with Node.js 22 or later, use `npm ci`, `npx playwright install chromium` and `npm test`.
 
-For Cloudflare Pages, use the repository root, production branch `main`, build command `python build.py` and output directory `dist`. Set `SKIP_DEPENDENCY_INSTALL=1` to skip optional test dependencies. The standalone upload is generated at `build/mailarchivepro-site.zip`.
+### Cloudflare deployment
+
+Workers Builds uses the repository root and the production branch `main`. Set the build command to `python build.py` and the deploy command to `npx wrangler deploy --assets ./dist`. The connected Worker supplies its name. The compatibility date and static asset settings live in `wrangler.jsonc`.
+
+To check the deployment locally after building, run `npx wrangler deploy --name mailarchivepro-preview --assets ./dist --dry-run`. For a manual Cloudflare Pages upload, use the generated `build/mailarchivepro-site.zip`.
 
 The screenshots use synthetic sample data. Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).
