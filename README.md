@@ -1,6 +1,6 @@
 # MailArchive Pro
 
-Open OST and PST archives without Outlook, read MSG and EML files offline, and export messages on Windows. MailArchive Pro processes mail on your computer and opens source files read-only.
+Open OST and PST archives without Outlook. Reading individual MSG and EML files offline is always free. MailArchive Pro processes mail on your Windows PC and opens source files read-only.
 
 **[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://github.com/Hyper-Beast/MailArchivePro-Website/releases)
 
@@ -20,7 +20,7 @@ Open OST and PST archives without Outlook, read MSG and EML files offline, and e
 | --- | --- | --- |
 | [Convert OST to PST](https://mailarchivepro.kirin.work/ost-to-pst/) | Unlimited | Unlimited |
 | [Recover verified messages to a new PST](https://mailarchivepro.kirin.work/free-pst-repair/) | Unlimited | Unlimited |
-| [Read individual MSG and EML files](https://mailarchivepro.kirin.work/msg-eml-viewer/) | Unlimited | Unlimited |
+| [Read individual MSG and EML files](https://mailarchivepro.kirin.work/msg-eml-viewer/) | Free forever | Unlimited |
 | [Export any message you can view in an OST or PST](https://mailarchivepro.kirin.work/email-export/) | MSG, EML or PDF | MSG, EML or PDF |
 | View and search OST or PST folders | First 20 regular messages per folder | All messages |
 

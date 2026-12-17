@@ -121,7 +121,7 @@ def render(lang, page):
     pricing_rows = [
         ('convert', t['unlimited'], t['unlimited']),
         ('repair', t['unlimited'], t['unlimited']),
-        ('fileReading', t['unlimited'], t['unlimited']),
+        ('fileReading', t['freeForever'], t['unlimited']),
         ('visibleExport', formats, formats),
         ('archiveReading', t['limit'], t['all']),
     ]
@@ -142,7 +142,7 @@ def render(lang, page):
         'qrepair': t['specialRepair'],
         'qrecover': s[1],
         'qoutlook': s[4],
-        'qmessages': t['openMessage'],
+        'qmessages': joiner.join((t['freeFiles'], t['openMessage'])),
         'qpdf': t['savePdf'],
         'qexport': s[7] + ' ' + s[8],
         'qoffline': s[3],
@@ -181,8 +181,6 @@ def render(lang, page):
             if q == 'qconvert':
                 paragraphs = [p.replace('OST2PST', '<a href="https://github.com/Hyper-Beast/OST2PST">OST2PST</a>') for p in paragraphs]
             sections += f'<h2>{t[q]}</h2>' + ''.join(f'<p>{p}</p>' for p in paragraphs)
-        if page == 'messages':
-            sections += f'<p>{t["freeFiles"]}</p>'
         if page in ('ost', 'pst', 'exporting'):
             sections += f'<p>{t["freeExport"]}{joiner}{reader_terms}</p>'
         body = f'''<article class="wrap"><h1>{guide_title(page)}</h1><p>{desc}</p>{cta}{gallery}
@@ -206,6 +204,8 @@ def render(lang, page):
         schema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': lang,
                   'mainEntity': [{'@type': 'Question', 'name': strings[lang][key], 'acceptedAnswer':
                                  {'@type': 'Answer', 'text': unescape(answer)}} for key, answer in faq.items()]}
+    if page == 'messages':
+        desc = joiner.join((t['freeFiles'], desc))
     if len(desc) > 190:
         desc = desc[:185].rsplit(' ', 1)[0] + '…'
     return f'''<!doctype html>

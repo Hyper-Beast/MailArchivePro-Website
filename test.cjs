@@ -28,6 +28,16 @@ async function test() {
           const lang = document.documentElement.lang;
           const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
           const entries = [...document.querySelectorAll('.faq details')];
+          const table = document.querySelector('.pricing tbody');
+          if (table) {
+            const rows = [...table.rows];
+            const files = rows.find(row=>/MSG.*EML/.test(row.cells[0].textContent));
+            if (!files || !files.cells[1].textContent || /20/.test(files.textContent) ||
+                rows.filter(row=>/20/.test(row.textContent)).length !== 1 ||
+                !/OST.*PST/.test(rows.find(row=>/20/.test(row.textContent)).cells[0].textContent)) {
+              throw Error('Unexpected reader limits: '+location.pathname);
+            }
+          }
           if (document.querySelector('.hero .os')) throw Error('Unexpected system badge');
           if (entries.length) {
             const [cost, requirements] = entries.map(el=>el.querySelector('p').textContent);
