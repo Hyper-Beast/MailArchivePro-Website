@@ -1,5 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const lang = $('.languages');
+const support = $('.support');
 const nav = $('#nav');
 const menu = $('.hamburger');
 
@@ -10,15 +11,23 @@ function toggleMenu(open) {
 menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
 document.addEventListener('click', event => {
   if (!lang.contains(event.target)) lang.open = false;
+  if (!support.contains(event.target)) support.open = false;
   if (!menu.contains(event.target)) toggleMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
+    if (support.open) {
+      support.open = false;
+      support.querySelector('summary').focus({preventScroll:true});
+    }
     if (lang.open) lang.querySelector('summary').focus();
     if (nav.classList.contains('open')) menu.focus();
     lang.open = false;
     toggleMenu(false);
   }
+});
+support.addEventListener('focusout', event => {
+  if (event.relatedTarget && !support.contains(event.relatedTarget)) support.open = false;
 });
 
 function gallery() {

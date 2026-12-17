@@ -42,7 +42,9 @@ async function test() {
             lang, headings: document.querySelectorAll('h1').length,
             links: [...document.links].filter(a=>a.origin === location.origin).map(a=>a.pathname),
             images: [...document.images].filter(img=>img.hasAttribute('src')).every(img=>img.naturalWidth>0),
-            feedback: [...document.querySelectorAll('.support a')].map(a=>a.href),
+            feedback: [...document.querySelectorAll('.support-panel > a')].map(a=>a.href),
+            store: [...document.links].filter(a=>a.hostname==='apps.microsoft.com')
+              .map(a=>a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')),
             shots: [...document.querySelectorAll('[data-image]')].every(b => b.dataset.image.startsWith('/assets/'+lang+'-'))
           };
         });
@@ -53,6 +55,7 @@ async function test() {
         assert.equal(meta.headings,1);
         assert(meta.links.every(url=>paths.includes(url)));
         assert(meta.images && meta.shots);
+        assert(meta.store.length && meta.store.every(Boolean), route);
         assert.deepEqual(meta.feedback, ['', '/issues/new?template=bug.yml', '/issues/new?template=feature.yml',
           '/discussions', '/releases'].map(path=>'https://github.com/Hyper-Beast/MailArchivePro-Website'+path));
         for (const width of [1440, 1121, 390, 320]) {
@@ -68,10 +71,32 @@ async function test() {
     const p = await browser.newPage();
     p.setDefaultTimeout(5000);
     p.on('pageerror', e => errors.push(e.message));
+    // Exercise the real link behavior without opening the external Store during tests.
+    await p.context().route('https://apps.microsoft.com/**', route=>route.fulfill({body:'Store'}));
+    await p.goto(base+'/');
+    for (const link of await p.locator('a[href^="https://apps.microsoft.com/"]').all()) {
+      const [tab] = await Promise.all([p.waitForEvent('popup'),link.click()]);
+      await tab.waitForLoadState();
+      assert.equal(tab.url(),'https://apps.microsoft.com/detail/9nf5ljnfhjbg');
+      assert.equal(await tab.evaluate(()=>window.opener),null);
+      assert.equal(p.url(),base+'/');
+      await tab.close();
+    }
     const homes = paths.filter(x => x==='/' || /^\/[a-z]{2}-[a-z]{2}\/$/.test(x));
     assert.equal(homes.length, 10);
     for (const path of homes) {
       await p.goto(base+path);
+      for (const width of [1280, 320]) {
+        await p.setViewportSize({width,height:800});
+        await p.locator('.support summary').click();
+        const panel = p.locator('.support-panel');
+        assert(await panel.isVisible());
+        const box = await panel.boundingBox();
+        assert(box.x>=-1 && box.x+box.width<=width+1 && box.y>=0, path);
+        await p.keyboard.press('Escape');
+        assert(!await panel.isVisible());
+      }
+      await p.setViewportSize({width:1280,height:800});
       assert.equal(await p.locator('.cards a').count(),6);
       for (const slug of ['msg-eml-viewer','email-export']) {
         assert(paths.includes(path + slug + '/'));

@@ -71,7 +71,8 @@ def render(lang, page):
                         + (' aria-current="page"' if l == lang else '') + f'>{escape(strings[l]["name"])}</a>'
                         for l, u in localized.items())
     brand = f'<a class="brand" href="{home}"><img src="/assets/icon.png" width="38" height="38" alt="">MailArchive Pro</a>'
-    cta = f'<a class="btn primary" href="{STORE}">{icon("windows")}{t["get"]}</a>'
+    store_link = f'href="{STORE}" target="_blank" rel="noopener noreferrer"'
+    cta = f'<a class="btn primary" {store_link}>{icon("windows")}{t["get"]}</a>'
     nav = f'''<a href="{home}#features">{t["features"]}</a>
       <a href="{home}#screenshots">{t["shots"]}</a>
       <a href="{url(lang, "pricing")}">{t["pricing"]}</a>
@@ -80,19 +81,26 @@ def render(lang, page):
       <nav id="nav">{nav}</nav>
       <div class="actions"><details class="languages"><summary aria-label="{t["name"]}">{icon("globe")}<span>{t["name"]}</span>{icon("down")}</summary>
       <div>{languages}</div></details>
-      <a class="btn small" href="{STORE}">{t["download"]}{icon("external")}</a>
+      <a class="btn small" {store_link}>{t["download"]}{icon("external")}</a>
       <button class="hamburger" aria-label="{t["features"]} / {t["pricing"]} / {t["faq"]}" aria-controls="nav" aria-expanded="false">{icon("menu")}</button></div>
       </div></header>'''
-    footer = f'''<footer><div class="wrap">{brand}<span>© 2026 Kirin Huang</span>
-      <a href="{home}">{t["home"]}</a><a href="{url(lang,"pricing")}">{t["pricing"]}</a>
+    footer_links = f'''<a href="{home}">{t["home"]}</a><a href="{url(lang,"pricing")}">{t["pricing"]}</a>
       <a href="{url(lang,"faq")}">{t["faq"]}</a>
-      <a href="{url(lang,"privacy")}">{t["privacy"]}</a></div>
-      <div class="wrap support"><a href="{REPO}">GitHub {icon('external')}</a>
+      <a href="{url(lang,"privacy")}">{t["privacy"]}</a>'''
+    footer = f'''<footer><div class="wrap">
+      <div class="identity">{brand}<small>© 2026 Kirin Huang</small></div>
+      <div class="footer-links">{footer_links}</div>
+      <details class="support"><summary>
+        <svg aria-hidden="true" class="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub {icon("down")}</summary>
+      <div class="support-panel">
+      <div class="compact-links">{footer_links}</div>
+      <a href="{REPO}">GitHub {icon('external')}</a>
       <a href="{REPO}/issues/new?template=bug.yml">{t["bug"]}</a>
       <a href="{REPO}/issues/new?template=feature.yml">{t["feature"]}</a>
       <a href="{REPO}/discussions">{t["discuss"]}</a>
       <a href="{REPO}/releases">{t["changes"]}</a>
-      <p>{t["warning"]}</p></div></footer>'''
+      <p>{t["warning"]}</p></div></details></div></footer>'''
     first = guides[page][1] if page in guides else 2
     order = [first] + [i for i in [2, 7, 3, 4, 5, 6, 1] if i != first]
     image = f'/assets/{lang}-{first}.webp'
