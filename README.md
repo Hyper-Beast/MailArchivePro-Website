@@ -18,9 +18,9 @@ Open OST and PST archives without Outlook. Reading individual MSG and EML files 
 
 | Task | Free | Lifetime unlock |
 | --- | --- | --- |
-| [Convert OST to PST](https://mailarchivepro.kirin.work/ost-to-pst/) | Unlimited | Unlimited |
-| [Recover verified messages to a new PST](https://mailarchivepro.kirin.work/free-pst-repair/) | Unlimited | Unlimited |
-| [Read individual MSG and EML files](https://mailarchivepro.kirin.work/msg-eml-viewer/) | Free forever | Unlimited |
+| [Convert OST to PST](https://mailarchivepro.kirin.work/ost-to-pst/) | Free, Unlimited | Same as Free |
+| [Recover verified messages to a new PST](https://mailarchivepro.kirin.work/free-pst-repair/) | Free, Unlimited | Same as Free |
+| [Read individual MSG and EML files](https://mailarchivepro.kirin.work/msg-eml-viewer/) | Free, Unlimited | Same as Free |
 | [Export any message you can view in an OST or PST](https://mailarchivepro.kirin.work/email-export/) | MSG, EML or PDF | MSG, EML or PDF |
 | View and search OST or PST folders | First 20 regular messages per folder | All messages |
 

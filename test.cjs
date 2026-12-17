@@ -33,11 +33,16 @@ async function test() {
             const rows = [...table.rows];
             const files = rows.find(row=>/MSG.*EML/.test(row.cells[0].textContent));
             if (!files || !files.cells[1].textContent || /20/.test(files.textContent) ||
+                !rows.slice(0,3).every(row=>[1,2].every(i=>row.cells[i].textContent === files.cells[i].textContent)) ||
+                (lang==='en-US' && (files.cells[1].textContent!=='Free, Unlimited' || files.cells[2].textContent!=='Same as Free')) ||
                 rows.filter(row=>/20/.test(row.textContent)).length !== 1 ||
                 !/OST.*PST/.test(rows.find(row=>/20/.test(row.textContent)).cells[0].textContent)) {
               throw Error('Unexpected reader limits: '+location.pathname);
             }
           }
+          const repo = document.querySelector('header nav a.repo');
+          if (repo?.href!=='https://github.com/Hyper-Beast/MailArchivePro-Website' ||
+              repo.target!=='_blank' || !repo.relList.contains('noopener')) throw Error('Invalid GitHub link');
           if (document.querySelector('.hero .os')) throw Error('Unexpected system badge');
           if (entries.length) {
             const [cost, requirements] = entries.map(el=>el.querySelector('p').textContent);
@@ -145,6 +150,7 @@ async function test() {
     await p.click('.languages a[lang="zh-CN"]');
     await p.waitForURL(base+'/zh-cn/free-pst-repair/');
     await p.click('.hamburger');
+    assert(await p.isVisible('nav a.repo'));
     await p.click('nav a[href="/zh-cn/pricing/"]');
     await p.waitForURL(base+'/zh-cn/pricing/');
     assert((await p.textContent('table')).includes('US$9.99'));

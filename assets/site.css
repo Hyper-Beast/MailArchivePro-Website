@@ -29,7 +29,8 @@ header{position:relative;z-index:3;border-bottom:1px solid #ffffff12;background:
 .bar{height:80px;justify-content:space-between;gap:16px}
 .brand{font-size:20px;font-weight:680;letter-spacing:-.045em;gap:10px;white-space:nowrap}
 .brand img{border-radius:24%}
-nav{gap:clamp(18px,2.4vw,38px)}
+nav{gap:clamp(18px,2.1vw,34px);white-space:nowrap}
+nav a.repo,nav.open a.repo{display:flex;align-items:center;gap:7px}
 nav,.languages,.btn.small,footer{font-size:14px;font-weight:500}
 nav,.languages{color:#c6cee0}
 .actions{gap:24px}
@@ -48,8 +49,9 @@ summary::-webkit-details-marker{display:none}
 .primary{background:linear-gradient(115deg,#2576fc,#5152ea);box-shadow:inset 0 1px 0 #ffffff40,0 5px 30px #305bff3d;border-color:#81aaff80;color:white}
 .secondary,.round{background:#141c30ab;border:1px solid #ffffff3d;backdrop-filter:blur(12px)}
 .secondary:hover,.round:hover{background:#2b395ccc;border-color:#ffffff80}
-.hero,article{text-align:center;padding-top:64px}
-.hero h1{font-size:min(5.7vw,82px);margin:22px auto 16px;font-weight:660;letter-spacing:-.068em;line-height:1.1}
+.hero{text-align:center;padding-top:clamp(38px,3.6vw,54px)}
+article{text-align:center;padding-top:64px}
+.hero h1{font-size:min(5.7vw,82px);margin:0 auto 16px;font-weight:660;letter-spacing:-.068em;line-height:1.1}
 .hero h1:where(:lang(zh)){font-size:min(6.9vw,99px)}
 .hero h1:where(:lang(ja)){font-size:min(5vw,72px)}
 .hero h1:where(:lang(fr),:lang(it)){font-size:min(4.65vw,66px)}
@@ -104,6 +106,8 @@ thead th{padding-block:23px}
 th:last-child,td:last-child{background:#2237755c;color:#b8ceff}
 td{color:#b5bed4}
 tbody tr{border-top:1px solid var(--line)}
+tbody tr:nth-child(-n+3) td:nth-child(2){color:#74e5c4;font-weight:550;text-wrap:balance}
+tbody td{text-wrap:balance;hyphens:auto}
 strong{display:block;font-size:clamp(20px,2vw,30px);letter-spacing:-.04em}
 .faq :is(h1,h2){text-align:center;margin-bottom:36px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -130,7 +134,7 @@ footer small{font-size:13px;font-weight:400;white-space:nowrap}
 footer img{width:31px;height:31px}
 .support{position:relative}
 .support summary{gap:8px;min-height:44px;color:#dbe5fa;font-weight:600}
-.support .github{stroke:none;fill:currentColor;width:19px;height:19px}
+.github{stroke:none;fill:currentColor;width:19px;height:19px}
 .support:not([open]) .i-down{transform:rotate(180deg)}
 .support[open] .i-down{transform:none}
 .support summary:hover,.support[open] summary{color:var(--blue)}
@@ -156,7 +160,6 @@ footer img{width:31px;height:31px}
   nav{display:none}
   nav.open{display:block;right:5vw;top:calc(100% - 3px);width:min(320px,90vw)}
   .hamburger{display:grid;place-items:center;width:36px;height:42px}
-  .hero{padding-top:56px}
 }
 @media(max-width:760px){
   .bar{height:66px}
@@ -166,14 +169,15 @@ footer img{width:31px;height:31px}
   .languages div{right:-40px}
   .languages summary span{display:none}
   .actions{gap:10px}
-  .hero h1{font-size:min(10.8vw,62px);line-height:1.14;margin:6px auto 22px}
+  .hero h1{font-size:min(10.8vw,62px);line-height:1.14;margin:0 auto 22px}
   .hero h1:lang(en){font-size:min(9.9vw,62px)}
   .hero h1:lang(zh){font-size:min(13vw,62px)}
   .hero h1 em{display:block}
   .hero>p,article>p{font-size:16px;max-width:490px}
   .buttons{gap:10px;flex-wrap:wrap;margin-top:26px}
   .btn{font-size:14px;padding:12px 17px;min-height:49px}
-  .hero,article{padding-top:45px}
+  .hero{padding-top:32px}
+  article{padding-top:45px}
   .sky{height:650px}
   figure{width:100%;margin-top:42px}
   .frame{border-radius:14px;padding:5px}
@@ -201,6 +205,7 @@ footer img{width:31px;height:31px}
   footer small{padding-left:39px}
   table{font-size:13px}
   th,td{padding:13px 7px}
+  tbody td:lang(zh){text-wrap:wrap}
   strong{font-size:17px}
   th:first-child{width:32%}
 }
