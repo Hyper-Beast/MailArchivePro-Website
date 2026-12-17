@@ -9,7 +9,7 @@ DEST = ROOT / 'dist'
 ARCHIVE = ROOT / 'build' / 'mailarchivepro-site.zip'
 REPO = 'https://github.com/Hyper-Beast/MailArchivePro-Website'
 HOST = 'https://mailarchivepro.kirin.work'
-STORE = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg'
+STORE = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg?cid=mailarchivepro_website'
 PRICE = 'US$9.99'
 VERIFICATION = 'googlef1d60b955693db8b.html'
 

@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8794';
+const storeUrl = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg?cid=mailarchivepro_website';
 
 async function test() {
   const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL});
@@ -23,7 +24,7 @@ async function test() {
       while (queue.length) {
         const route = queue.shift();
         await page.goto(base + route);
-        const meta = await page.evaluate(async () => {
+        const meta = await page.evaluate(async storeUrl => {
           await document.fonts.ready;
           const lang = document.documentElement.lang;
           const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
@@ -67,10 +68,10 @@ async function test() {
             images: [...document.images].filter(img=>img.hasAttribute('src')).every(img=>img.naturalWidth>0),
             feedback: [...document.querySelectorAll('.support-panel > a')].map(a=>a.href),
             store: [...document.links].filter(a=>a.hostname==='apps.microsoft.com')
-              .map(a=>a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')),
+              .map(a=>a.href===storeUrl && a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')),
             shots: [...document.querySelectorAll('[data-image]')].every(b => b.dataset.image.startsWith('/assets/'+lang+'-'))
           };
-        });
+        }, storeUrl);
         assert.equal(meta.canonical,route);
         assert.equal(meta.jsonld,meta.lang);
         assert.equal(meta.alternate,11);
@@ -100,7 +101,7 @@ async function test() {
     for (const link of await p.locator('a[href^="https://apps.microsoft.com/"]').all()) {
       const [tab] = await Promise.all([p.waitForEvent('popup'),link.click()]);
       await tab.waitForLoadState();
-      assert.equal(tab.url(),'https://apps.microsoft.com/detail/9nf5ljnfhjbg');
+      assert.equal(tab.url(),storeUrl);
       assert.equal(await tab.evaluate(()=>window.opener),null);
       assert.equal(p.url(),base+'/');
       await tab.close();
