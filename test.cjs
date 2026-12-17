@@ -1,0 +1,112 @@
+/** Run after build.py, with the generated directory served on localhost. */
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const base = process.argv[2] || 'http://127.0.0.1:8794';
+
+async function test() {
+  const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL});
+  const errors = [];
+  try {
+    const response = await fetch(base + '/sitemap.xml');
+    const paths = [...(await response.text()).matchAll(/<loc>(.+?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+    assert.equal(paths.length, 100);
+    assert.equal(new Set(paths).size, 100);
+    const verification = 'googlef1d60b955693db8b.html';
+    const proof = await fetch(base + '/' + verification);
+    assert.equal(proof.status, 200);
+    assert.equal(await proof.text(), 'google-site-verification: ' + verification);
+    const queue = paths.slice();
+    async function visit() {
+      const page = await browser.newPage({reducedMotion:'reduce'});
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('response', r => { if (r.status() >= 400) errors.push(r.url()); });
+      while (queue.length) {
+        const route = queue.shift();
+        await page.goto(base + route);
+        const meta = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const lang = document.documentElement.lang;
+          const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+          const entries = [...document.querySelectorAll('.faq details')];
+          if (schema['@type']==='FAQPage') {
+            if (schema.mainEntity.length !== 10 || !schema.mainEntity.every((item, i) =>
+              item.name === entries[i].querySelector('summary').textContent &&
+              item.acceptedAnswer.text === entries[i].querySelector('p').textContent
+            )) throw Error('Mismatched FAQ: '+location.pathname);
+          }
+          return {
+            canonical: new URL(document.querySelector('link[rel="canonical"]').href).pathname,
+            alternate: document.querySelectorAll('link[hreflang]').length,
+            languages: document.querySelectorAll('.languages a').length,
+            jsonld: schema.inLanguage,
+            lang, headings: document.querySelectorAll('h1').length,
+            links: [...document.links].filter(a=>a.origin === location.origin).map(a=>a.pathname),
+            images: [...document.images].filter(img=>img.hasAttribute('src')).every(img=>img.naturalWidth>0),
+            feedback: [...document.querySelectorAll('.support a')].map(a=>a.href),
+            shots: [...document.querySelectorAll('[data-image]')].every(b => b.dataset.image.startsWith('/assets/'+lang+'-'))
+          };
+        });
+        assert.equal(meta.canonical,route);
+        assert.equal(meta.jsonld,meta.lang);
+        assert.equal(meta.alternate,11);
+        assert.equal(meta.languages,10);
+        assert.equal(meta.headings,1);
+        assert(meta.links.every(url=>paths.includes(url)));
+        assert(meta.images && meta.shots);
+        assert.deepEqual(meta.feedback, ['', '/issues/new?template=bug.yml', '/issues/new?template=feature.yml',
+          '/discussions', '/releases'].map(path=>'https://github.com/Hyper-Beast/MailArchivePro-Website'+path));
+        for (const width of [1440, 1121, 390, 320]) {
+          await page.setViewportSize({width, height:850});
+          const spill = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+          if (spill>1) errors.push(route+' overflow at '+width+' by '+spill);
+        }
+      }
+      await page.close();
+    }
+    await Promise.all([visit(),visit(),visit()]);
+    console.log('Checked',paths.length,'routes at 4 widths.');
+    const p = await browser.newPage();
+    p.setDefaultTimeout(5000);
+    p.on('pageerror', e => errors.push(e.message));
+    const homes = paths.filter(x => x==='/' || /^\/[a-z]{2}-[a-z]{2}\/$/.test(x));
+    assert.equal(homes.length, 10);
+    for (const path of homes) {
+      await p.goto(base+path);
+      assert.equal(await p.locator('.cards a').count(),6);
+      for (const slug of ['msg-eml-viewer','email-export']) {
+        assert(paths.includes(path + slug + '/'));
+        assert.equal(await p.locator('.cards a[href="'+path+slug+'/"]').count(),1);
+      }
+      assert.equal(await p.locator('.faq details').count(),10);
+      if (path==='/zh-cn/' || path==='/zh-tw/') {
+        assert.match(await p.textContent('.cards'), /全部(转换|轉換)/);
+      }
+      await p.click('#show');
+      assert(await p.isVisible('dialog'));
+      for(let i=0;i<7;i++){
+        await p.click('dialog .next');
+        await p.locator('.viewport img').evaluate(async img=>{await img.decode();if(img.naturalWidth!==1600)throw Error(img.src)});
+      }
+      await p.keyboard.press('ArrowLeft');
+      assert.equal(await p.textContent('.counter'),'7 / 7');
+      await p.click('.viewport img');
+      assert(await p.isVisible('.viewport.zoom'));
+      await p.keyboard.press('Escape');
+      assert(!await p.isVisible('dialog'));
+      await p.click('.faq details:first-of-type summary');
+      assert(await p.isVisible('.faq details[open] p'));
+    }
+    await p.setViewportSize({width:390,height:844});
+    await p.goto(base+'/free-pst-repair/');
+    await p.click('.languages summary');
+    await p.click('.languages a[lang="zh-CN"]');
+    await p.waitForURL(base+'/zh-cn/free-pst-repair/');
+    await p.click('.hamburger');
+    await p.click('nav a[href="/zh-cn/pricing/"]');
+    await p.waitForURL(base+'/zh-cn/pricing/');
+    assert((await p.textContent('table')).includes('US$9.99'));
+    console.log('Gallery, FAQ, language switch and mobile navigation checked.');
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+}
+test().catch(e=>{console.error(e);process.exitCode=1;});

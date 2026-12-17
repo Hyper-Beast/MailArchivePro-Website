@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/Hyper-Beast/MailArchivePro-Website/discussions
+    about: Ask about using MailArchive Pro. Keep private data out of public discussions.
+  - name: Read the FAQ
+    url: https://mailarchivepro.kirin.work/faq/
+    about: Check file types, offline use, pricing and recovery limits.

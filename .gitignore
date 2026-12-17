@@ -1,0 +1,15 @@
+/dist/
+/build/
+/node_modules/
+__pycache__/
+.env*
+*.log
+*.zip
+*.ost
+*.pst
+*.msg
+*.eml
+*.dmp
+.wrangler/
+.DS_Store
+Thumbs.db

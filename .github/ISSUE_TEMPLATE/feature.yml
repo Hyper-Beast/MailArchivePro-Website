@@ -1,0 +1,35 @@
+name: Request a feature
+description: Suggest a change to MailArchive Pro or the website.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request will be public.** Use fictional examples. Do not share email files, addresses, personal screenshots, logs or account details. Write in your preferred language.
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task and what makes it hard today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: Describe the change you would like and the result you expect.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: What do you do today?
+      description: Share any workarounds you have tried.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed all private and identifying information from this public request.
+          required: true

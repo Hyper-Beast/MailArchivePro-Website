@@ -1,0 +1,6 @@
+{
+  "name": "mailarchivepro-website",
+  "private": true,
+  "scripts": { "test": "node test.cjs" },
+  "devDependencies": { "playwright": "1.66.0" }
+}

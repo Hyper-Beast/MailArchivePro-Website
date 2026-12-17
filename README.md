@@ -1,0 +1,48 @@
+# MailArchive Pro
+
+Open OST and PST archives without Outlook, read MSG and EML files offline, and export messages on Windows. MailArchive Pro processes mail on your computer and opens source files read-only.
+
+**[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://github.com/Hyper-Beast/MailArchivePro-Website/releases)
+
+![MailArchive Pro displaying an example email with a table, an image and an attachment](assets/en-US-2.webp)
+
+## Feedback and support
+
+- [Report a bug](https://github.com/Hyper-Beast/MailArchivePro-Website/issues/new?template=bug.yml) with the version, file type and steps to reproduce.
+- [Request a feature](https://github.com/Hyper-Beast/MailArchivePro-Website/issues/new?template=feature.yml) and describe the task you want to complete.
+- [Ask the community](https://github.com/Hyper-Beast/MailArchivePro-Website/discussions) about using the app.
+
+**All posts are public.** Please use fictional examples. Never upload real mail archives, messages, attachments, private screenshots, dumps or logs. Remove names, email addresses, subjects and local paths from error messages. Feedback is welcome in any language.
+
+## Free tools and optional lifetime purchase
+
+| Task | Free | Lifetime unlock |
+| --- | --- | --- |
+| [Convert OST to PST](https://mailarchivepro.kirin.work/ost-to-pst/) | Unlimited | Unlimited |
+| [Recover verified messages to a new PST](https://mailarchivepro.kirin.work/free-pst-repair/) | Unlimited | Unlimited |
+| Read, search and export messages from OST or PST folders | First 20 messages per folder | All messages |
+
+The regular US price for full reader access is **US$9.99** in a single purchase. Local pricing and promotions appear at checkout. [Compare features](https://mailarchivepro.kirin.work/pricing/).
+
+Conversion works with locally cached data in supported files. Repair writes verified messages and their readable attachments to a new PST. Some damaged items may be unrecoverable. Installation, components and Store license checks may require internet access. [Privacy](https://mailarchivepro.kirin.work/privacy/)
+
+## About this repository
+
+This repository contains the public website and feedback forms. The Windows application is distributed separately through Microsoft Store. For the open-source command-line converter, see [OST2PST](https://github.com/Hyper-Beast/OST2PST).
+
+The site is available in [English](https://mailarchivepro.kirin.work/), [简体中文](https://mailarchivepro.kirin.work/zh-cn/), [繁體中文](https://mailarchivepro.kirin.work/zh-tw/), [日本語](https://mailarchivepro.kirin.work/ja-jp/), [한국어](https://mailarchivepro.kirin.work/ko-kr/), [Deutsch](https://mailarchivepro.kirin.work/de-de/), [Français](https://mailarchivepro.kirin.work/fr-fr/), [Italiano](https://mailarchivepro.kirin.work/it-it/), [Español](https://mailarchivepro.kirin.work/es-es/) and [Português](https://mailarchivepro.kirin.work/pt-br/).
+
+### Build and preview
+
+Run with Python 3.10 or later. The generator uses only the standard library.
+
+```sh
+python build.py
+python -m http.server 8794 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local site](http://127.0.0.1:8794/). To run browser checks in another terminal with Node.js 22 or later, use `npm ci`, `npx playwright install chromium` and `npm test`.
+
+For Cloudflare Pages, use the repository root, production branch `main`, build command `python build.py` and output directory `dist`. Set `SKIP_DEPENDENCY_INSTALL=1` to skip optional test dependencies. The standalone upload is generated at `build/mailarchivepro-site.zip`.
+
+The screenshots use synthetic sample data. Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).
