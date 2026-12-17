@@ -117,15 +117,26 @@ def render(lang, page):
     def heading(text):
         return f'<h2>{text}</h2>' if page == 'home' else f'<h1>{text}</h1>'
 
-    rows = ''.join(f'<tr><th scope="row">{t[key]}</th><td>{t[a]}</td><td>{t[b]}</td></tr>'
-                   for key, a, b in [('convert', 'unlimited', 'unlimited'), ('repair', 'unlimited', 'unlimited')]
-                   + [(key, 'limit', 'all') for key in ('read', 'search', 'export', 'folder')])
+    formats = 'MSG / EML / PDF'
+    pricing_rows = [
+        ('convert', t['unlimited'], t['unlimited']),
+        ('repair', t['unlimited'], t['unlimited']),
+        ('fileReading', t['unlimited'], t['unlimited']),
+        ('visibleExport', formats, formats),
+        ('archiveReading', t['limit'], t['all']),
+    ]
+    rows = ''.join(f'<tr><th scope="row">{t[key]}</th><td>{free}</td><td>{paid}</td></tr>'
+                   for key, free, paid in pricing_rows)
+    joiner = '' if lang.startswith(('zh-', 'ja-')) else ' '
+    free_features = joiner.join(t[k] for k in ('freeTools', 'freeFiles', 'freeExport'))
+    reader_terms = joiner.join((t['readerLimit'], t['purchase']))
     price = f'''<section class="narrow pricing">{heading(t["pricing"])}
-      <p>{s[2]}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
+      <p>{free_features}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
       <th>{t["free"]}<strong>$0</strong></th><th>{t["paid"]}<strong>{PRICE}</strong></th></tr></thead>
-      <tbody>{rows}</tbody></table></div><p class="note">{t["note"]}</p>{cta}</section>'''
+      <tbody>{rows}</tbody></table></div><p>{reader_terms}</p><p class="note">{t["note"]}</p>{cta}</section>'''
     faq = {
-        'qcost': escape(media[lang]['short']) + ' ' + s[2],
+        'qcost': free_features + '\n\n' + reader_terms,
+        'qsystem': t['system'],
         'qost': t['openOst'] + ' ' + t['specialOst'],
         'qconvert': s[0],
         'qrepair': t['specialRepair'],
@@ -151,7 +162,7 @@ def render(lang, page):
     desc = t['lead']
     if page == 'home':
         title = f'MailArchive Pro – {t["pageTitle"]}'
-        body = f'''<div class="hero wrap"><div class="os"><i></i>Windows 10 (1809+) / 11 <b>·</b> x64</div>
+        body = f'''<div class="hero wrap">
           <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{desc}</p>
           <div class="buttons">{cta}<a class="btn secondary" href="#screenshots" id="show">{icon("gallery")}{t["shots"]}</a></div>
           {gallery}</div>{tools}{price}{questions}'''
@@ -170,13 +181,15 @@ def render(lang, page):
             if q == 'qconvert':
                 paragraphs = [p.replace('OST2PST', '<a href="https://github.com/Hyper-Beast/OST2PST">OST2PST</a>') for p in paragraphs]
             sections += f'<h2>{t[q]}</h2>' + ''.join(f'<p>{p}</p>' for p in paragraphs)
+        if page == 'messages':
+            sections += f'<p>{t["freeFiles"]}</p>'
         if page in ('ost', 'pst', 'exporting'):
-            sections += f'<p>{s[2]}</p>'
+            sections += f'<p>{t["freeExport"]}{joiner}{reader_terms}</p>'
         body = f'''<article class="wrap"><h1>{guide_title(page)}</h1><p>{desc}</p>{cta}{gallery}
           <div class="narrow">{sections}
           <a href="{url(lang,"pricing")}">{t["pricing"]} →</a></div></article>{tools}'''
     elif page == 'pricing':
-        body, desc = price, s[2]
+        body, desc = price, joiner.join((t['freeTools'], t['freeFiles'], t['readerLimit']))
     elif page == 'faq':
         body, desc = questions + tools, t['questions'] + ' · ' + desc
     else:

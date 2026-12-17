@@ -25,7 +25,7 @@ p{color:var(--muted);text-wrap:pretty}
 body:not(.home) .sky{opacity:.42;height:620px}
 body.info canvas{opacity:.24}
 header{position:relative;z-index:3;border-bottom:1px solid #ffffff12;background:#0609137a}
-.bar,.brand,.actions,nav,.languages summary,.btn,.buttons,footer .wrap,.os{display:flex;align-items:center}
+.bar,.brand,.actions,nav,.languages summary,.btn,.buttons,footer .wrap{display:flex;align-items:center}
 .bar{height:80px;justify-content:space-between;gap:16px}
 .brand{font-size:20px;font-weight:680;letter-spacing:-.045em;gap:10px;white-space:nowrap}
 .brand img{border-radius:24%}
@@ -49,9 +49,6 @@ summary::-webkit-details-marker{display:none}
 .secondary,.round{background:#141c30ab;border:1px solid #ffffff3d;backdrop-filter:blur(12px)}
 .secondary:hover,.round:hover{background:#2b395ccc;border-color:#ffffff80}
 .hero,article{text-align:center;padding-top:64px}
-.os{display:inline-flex;gap:9px;color:#c8d3ed;font-size:13px;font-weight:520;padding:5px 14px;border-radius:30px;border:1px solid #ffffff24;background:#101a30aa}
-.os i{display:block;width:7px;height:7px;border-radius:50%;background:#60ebc6;box-shadow:0 0 13px #36efc7}
-.os b{color:#8391ac}
 .hero h1{font-size:min(5.7vw,82px);margin:22px auto 16px;font-weight:660;letter-spacing:-.068em;line-height:1.1}
 .hero h1:where(:lang(zh)){font-size:min(6.9vw,99px)}
 .hero h1:where(:lang(ja)){font-size:min(5vw,72px)}
@@ -112,7 +109,7 @@ strong{display:block;font-size:clamp(20px,2vw,30px);letter-spacing:-.04em}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:540;font-size:18px;padding:21px 0}
 details[open] .i-down{transform:rotate(180deg)}
-.faq details p{padding:0 24px 24px 0}
+.faq details p{padding:0 24px 24px 0;white-space:pre-line}
 article>p{margin:24px auto 30px;max-width:780px}
 article .narrow,.policy{text-align:left;font-size:18px;line-height:1.78}
 article .narrow{margin-top:66px}
@@ -169,7 +166,7 @@ footer img{width:31px;height:31px}
   .languages div{right:-40px}
   .languages summary span{display:none}
   .actions{gap:10px}
-  .hero h1{font-size:min(10.8vw,62px);line-height:1.14;margin:22px auto}
+  .hero h1{font-size:min(10.8vw,62px);line-height:1.14;margin:6px auto 22px}
   .hero h1:lang(en){font-size:min(9.9vw,62px)}
   .hero h1:lang(zh){font-size:min(13vw,62px)}
   .hero h1 em{display:block}

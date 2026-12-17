@@ -28,8 +28,16 @@ async function test() {
           const lang = document.documentElement.lang;
           const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
           const entries = [...document.querySelectorAll('.faq details')];
+          if (document.querySelector('.hero .os')) throw Error('Unexpected system badge');
+          if (entries.length) {
+            const [cost, requirements] = entries.map(el=>el.querySelector('p').textContent);
+            if (!/OST.*PST.*MSG.*EML.*PDF.*20/s.test(cost) ||
+                !['Windows 10', 'Windows 11', '1809', 'x64'].every(term=>requirements.includes(term))) {
+              throw Error('Missing pricing or system details: '+location.pathname);
+            }
+          }
           if (schema['@type']==='FAQPage') {
-            if (schema.mainEntity.length !== 10 || !schema.mainEntity.every((item, i) =>
+            if (schema.mainEntity.length !== 11 || !schema.mainEntity.every((item, i) =>
               item.name === entries[i].querySelector('summary').textContent &&
               item.acceptedAnswer.text === entries[i].querySelector('p').textContent
             )) throw Error('Mismatched FAQ: '+location.pathname);
@@ -102,7 +110,7 @@ async function test() {
         assert(paths.includes(path + slug + '/'));
         assert.equal(await p.locator('.cards a[href="'+path+slug+'/"]').count(),1);
       }
-      assert.equal(await p.locator('.faq details').count(),10);
+      assert.equal(await p.locator('.faq details').count(),11);
       if (path==='/zh-cn/' || path==='/zh-tw/') {
         assert.match(await p.textContent('.cards'), /全部(转换|轉換)/);
       }

@@ -20,9 +20,11 @@ Open OST and PST archives without Outlook, read MSG and EML files offline, and e
 | --- | --- | --- |
 | [Convert OST to PST](https://mailarchivepro.kirin.work/ost-to-pst/) | Unlimited | Unlimited |
 | [Recover verified messages to a new PST](https://mailarchivepro.kirin.work/free-pst-repair/) | Unlimited | Unlimited |
-| Read, search and export messages from OST or PST folders | First 20 messages per folder | All messages |
+| [Read individual MSG and EML files](https://mailarchivepro.kirin.work/msg-eml-viewer/) | Unlimited | Unlimited |
+| [Export any message you can view in an OST or PST](https://mailarchivepro.kirin.work/email-export/) | MSG, EML or PDF | MSG, EML or PDF |
+| View and search OST or PST folders | First 20 regular messages per folder | All messages |
 
-The regular US price for full reader access is **US$9.99** in a single purchase. Local pricing and promotions appear at checkout. [Compare features](https://mailarchivepro.kirin.work/pricing/).
+Conversion, repair, standalone MSG and EML reading, and exporting messages you can view are permanently free. A one-time in-app purchase unlocks reading, searching and exporting all messages for life. There is no subscription or monthly or annual fee. The regular US price is **US$9.99**. Local pricing and promotions appear at checkout. [Compare features](https://mailarchivepro.kirin.work/pricing/).
 
 Conversion works with locally cached data in supported files. Repair writes verified messages and their readable attachments to a new PST. Some damaged items may be unrecoverable. Installation, components and Store license checks may require internet access. [Privacy](https://mailarchivepro.kirin.work/privacy/)
 
