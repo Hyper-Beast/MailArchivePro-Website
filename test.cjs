@@ -93,6 +93,7 @@ async function test() {
     await Promise.all([visit(),visit(),visit()]);
     console.log('Checked',paths.length,'routes at 4 widths.');
     const p = await browser.newPage();
+    await p.clock.setFixedTime(new Date('2026-12-25T12:00:00Z'));
     p.setDefaultTimeout(5000);
     p.on('pageerror', e => errors.push(e.message));
     // Exercise the real link behavior without opening the external Store during tests.
@@ -154,7 +155,49 @@ async function test() {
     assert(await p.isVisible('nav a.repo'));
     await p.click('nav a[href="/zh-cn/pricing/"]');
     await p.waitForURL(base+'/zh-cn/pricing/');
-    assert((await p.textContent('table')).includes('US$9.99'));
+    assert.equal(await p.textContent('.lifetime'),'US$4.99');
+    const promo = await browser.newPage({timezoneId:'Asia/Taipei',reducedMotion:'reduce'});
+    promo.on('pageerror',e=>errors.push(e.message));
+    const start = Date.parse('2026-12-07T00:00:00Z');
+    const end = Date.parse('2027-01-07T00:00:00Z');
+    await promo.clock.install({time:new Date(start-60000)});
+    await promo.clock.pauseAt(new Date(start-1000));
+    await promo.goto(base+'/zh-cn/');
+    async function checkOffer(active) {
+      assert.equal(await promo.isVisible('.holiday'),active);
+      assert.equal(await promo.textContent('.lifetime'),active?'US$4.99':'US$9.99');
+      const note = promo.locator('.pricing .note');
+      assert.equal(await note.textContent()===await note.getAttribute('data-holiday'),active);
+      const schema = JSON.parse(await promo.textContent('script[type="application/ld+json"]'));
+      assert.equal(schema.offers[0].price,'0');
+      assert.equal(schema.offers[1].price,active?'4.99':'9.99');
+      if (active) {
+        assert.equal(Date.parse(schema.offers[1].validThrough),end-1000);
+        assert.equal(await promo.getAttribute('.holiday a','href'),storeUrl);
+        assert.equal(await promo.textContent('.offer del'),'US$9.99');
+        assert.match(await promo.textContent('.holiday time'),/08:00/);
+      }
+    }
+    await checkOffer(false);
+    await promo.clock.fastForward(1000);
+    await checkOffer(true);
+    for (const home of homes) {
+      for (const suffix of ['', 'pricing/']) {
+        await promo.goto(base+home+suffix);
+        await checkOffer(true);
+        for (const width of [320,390,681,1280]) {
+          await promo.setViewportSize({width,height:840});
+          assert(await promo.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        }
+      }
+    }
+    await promo.clock.fastForward(end-start-1);
+    await checkOffer(true);
+    await promo.clock.fastForward(1);
+    await checkOffer(false);
+    await promo.reload();
+    await checkOffer(false);
+    console.log('Holiday offer checked across 10 locales and both UTC boundaries.');
     console.log('Gallery, FAQ, language switch and mobile navigation checked.');
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}

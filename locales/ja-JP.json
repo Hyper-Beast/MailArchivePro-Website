@@ -1,4 +1,8 @@
 {
+  "holiday": "クリスマス・年末年始セール",
+  "holidayPlan": "買い切り版",
+  "holidayEnd": "{date} まで",
+  "holidayNote": "米国での期間限定価格です。アプリ内で一度だけ購入します。お住まいの地域の価格は Microsoft Store の購入画面でご確認ください。",
   "freeTools": "OST から PST への変換と PST の修復は永久無料です。",
   "freeFiles": "個別の MSG ファイルや EML ファイルの閲覧もずっと無料です。",
   "freeExport": "OST や PST で閲覧できるメールは、いつでも無料で MSG、EML、PDF に書き出せます。",

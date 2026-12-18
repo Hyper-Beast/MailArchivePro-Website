@@ -88,6 +88,55 @@ function gallery() {
 }
 if ($('#screenshots')) gallery();
 
+function holidayOffer() {
+  const {start, end, sale} = document.body.dataset;
+  const from = Date.parse(start), until = Date.parse(end);
+  const banner = $('.holiday');
+  const price = $('.lifetime');
+  const note = $('.pricing .note');
+  const regularPrice = price?.textContent;
+  const regularNote = note?.textContent;
+  const schema = $('script[type="application/ld+json"]');
+  const original = schema.textContent;
+  const data = JSON.parse(original);
+  const paid = data.offers?.find(offer => offer.price !== '0');
+  if (paid) {
+    paid.price = sale.slice(3);
+    paid.validFrom = start;
+    paid.validThrough = new Date(until - 1000).toISOString();
+  }
+  let timer, active;
+  function refresh() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const show = now >= from && now < until;
+    if (show !== active) {
+      active = show;
+      if (paid) schema.textContent = show ? JSON.stringify(data) : original;
+      if (banner) {
+        if (show) {
+          const time = banner.querySelector('time');
+          const date = new Intl.DateTimeFormat(document.documentElement.lang, {
+            year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit',
+            timeZoneName:'shortOffset'
+          }).format(until);
+          time.textContent = time.dataset.label.replace('{date}', date);
+        }
+        banner.hidden = !show;
+        price.textContent = show ? sale : regularPrice;
+        note.textContent = show ? note.dataset.holiday : regularNote;
+      }
+    }
+    // Long delays overflow the browser timer. Recheck when a suspended tab wakes up.
+    const next = now < from ? from : until;
+    if (now < next) timer = setTimeout(refresh, Math.min(next - now, 86400000));
+  }
+  refresh();
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+}
+holidayOffer();
+
 // Paint once at each size. The compositor handles the gentle pulse.
 function sky() {
   const canvas = $('canvas');

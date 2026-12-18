@@ -11,6 +11,9 @@ REPO = 'https://github.com/Hyper-Beast/MailArchivePro-Website'
 HOST = 'https://mailarchivepro.kirin.work'
 STORE = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg?cid=mailarchivepro_website'
 PRICE = 'US$9.99'
+HOLIDAY_PRICE = 'US$4.99'
+HOLIDAY_START = '2026-12-07T00:00:00Z'
+HOLIDAY_END = '2027-01-07T00:00:00Z'  # Exclusive, matching the Store's UTC schedule.
 VERIFICATION = 'googlef1d60b955693db8b.html'
 
 
@@ -131,10 +134,20 @@ def render(lang, page):
     joiner = '' if lang.startswith(('zh-', 'ja-')) else ' '
     free_features = joiner.join(t[k] for k in ('freeTools', 'freeFiles', 'freeExport'))
     reader_terms = joiner.join((t['readerLimit'], t['purchase']))
+    holiday = ''
+    if page in ('home', 'pricing'):
+        holiday = f'''<aside class="holiday wrap" hidden>
+          <a {store_link} title="{t["get"]}">
+            <img src="/assets/gift.svg" width="66" height="64" alt="">
+            <span class="occasion"><b>{t["holiday"]}</b>
+              <time datetime="{HOLIDAY_END}" data-label="{t["holidayEnd"]}"></time></span>
+            <span class="offer"><span>{t["holidayPlan"]}</span><del>{PRICE}</del> <b>{HOLIDAY_PRICE}</b></span>
+            {icon("external")}
+          </a></aside>'''
     price = f'''<section class="narrow pricing">{heading(t["pricing"])}
       <p>{free_features}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
-      <th>{t["free"]}<strong>$0</strong></th><th>{t["paid"]}<strong>{PRICE}</strong></th></tr></thead>
-      <tbody>{rows}</tbody></table></div><p>{reader_terms}</p><p class="note">{t["note"]}</p>{cta}</section>'''
+      <th>{t["free"]}<strong>$0</strong></th><th>{t["paid"]}<strong class="lifetime">{PRICE}</strong></th></tr></thead>
+      <tbody>{rows}</tbody></table></div><p>{reader_terms}</p><p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>{cta}</section>'''
     faq = {
         'qcost': free_features + '\n\n' + reader_terms,
         'qsystem': t['system'],
@@ -218,10 +231,10 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css?v=holiday26"><script defer src="/assets/site.js?v=holiday26"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-</head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
-{header}<main>{body}</main>{footer}</body></html>'''
+</head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
+{header}<main>{holiday}{body}</main>{footer}</body></html>'''
 
 
 def build():
@@ -235,7 +248,7 @@ def build():
         for n in range(1, 8):
             key = f'assets/{lang}-{n}.webp'
             files[key] = (ROOT / key).read_bytes()
-    for name in ('site.css', 'site.js', 'icon.png', 'inter.woff2', 'Inter-LICENSE.txt'):
+    for name in ('site.css', 'site.js', 'gift.svg', 'icon.png', 'inter.woff2', 'Inter-LICENSE.txt'):
         files['assets/' + name] = (ROOT / 'assets' / name).read_bytes()
     files['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {HOST}/sitemap.xml\n'
     files['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(links) + '\n</urlset>'

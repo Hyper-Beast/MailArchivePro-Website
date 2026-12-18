@@ -1,4 +1,8 @@
 {
+  "holiday": "Weihnachts- und Neujahrsangebot",
+  "holidayPlan": "Dauerlizenz",
+  "holidayEnd": "Bis {date}",
+  "holidayNote": "US-Aktionspreis für den einmaligen In-App-Kauf. Den Preis für Ihre Region sehen Sie vor dem Kauf im Microsoft Store.",
   "freeTools": "Die Konvertierung von OST in PST und die PST-Reparatur sind dauerhaft kostenlos.",
   "freeFiles": "Auch das Lesen einzelner MSG- und EML-Dateien bleibt kostenlos.",
   "freeExport": "Jede E-Mail, die Sie in einer OST- oder PST-Datei ansehen können, lässt sich dauerhaft kostenlos als MSG, EML oder PDF exportieren.",

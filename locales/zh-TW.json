@@ -1,4 +1,8 @@
 {
+  "holiday": "聖誕節與新年限時優惠",
+  "holidayPlan": "一次買斷，永久解鎖",
+  "holidayEnd": "優惠至 {date}",
+  "holidayNote": "美國地區限時買斷價。請在應用程式內購買，實際價格以當地 Microsoft Store 結帳頁面為準。",
   "freeTools": "OST 轉 PST 和 PST 修復皆永久免費。",
   "freeFiles": "閱讀單獨的 MSG 和 EML 檔案也永久免費。",
   "freeExport": "將 OST、PST 中可檢視的郵件匯出為 MSG、EML 或 PDF 同樣永久免費。",

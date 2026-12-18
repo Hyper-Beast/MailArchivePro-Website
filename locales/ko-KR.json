@@ -1,4 +1,8 @@
 {
+  "holiday": "크리스마스·새해 한정 할인",
+  "holidayPlan": "평생 이용권",
+  "holidayEnd": "{date}까지",
+  "holidayNote": "미국 기준 기간 한정 가격입니다. 앱에서 한 번만 결제하면 됩니다. 현지 가격은 Microsoft Store 결제 화면에서 확인하세요.",
   "freeTools": "OST를 PST로 변환하는 기능과 PST 복구 기능은 평생 무료입니다.",
   "freeFiles": "개별 MSG 및 EML 파일 읽기도 평생 무료입니다.",
   "freeExport": "OST 또는 PST에서 볼 수 있는 메일은 언제든지 무료로 MSG, EML 또는 PDF로 내보낼 수 있습니다.",

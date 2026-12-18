@@ -1,4 +1,8 @@
 {
+  "holiday": "Christmas & New Year Sale",
+  "holidayPlan": "Lifetime unlock",
+  "holidayEnd": "Ends {date}",
+  "holidayNote": "U.S. holiday price for a one-time in-app purchase. Check Microsoft Store for your local price.",
   "freeTools": "OST to PST conversion and PST repair are permanently free.",
   "freeFiles": "Reading individual MSG and EML files is always free, too.",
   "freeExport": "You can always export any message you can view in an OST or PST to MSG, EML or PDF for free.",
