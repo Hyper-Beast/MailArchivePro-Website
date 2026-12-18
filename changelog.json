@@ -1,0 +1,184 @@
+[
+  {
+    "version": "1.2.7.0",
+    "date": "2026-12-18",
+    "notes": {
+      "en-US": {
+        "title": "Email attachments and window focus",
+        "changes": [
+          "When you open an MSG or EML file, images embedded in the message no longer appear a second time in the attachment list.",
+          "Exported PDFs now list attachment names just below the message header, before the body.",
+          "Closing PST Repair or the OST to PST converter returns you to the main window, even if you canceled file selection."
+        ]
+      },
+      "zh-CN": {
+        "title": "邮件附件与窗口切换",
+        "changes": [
+          "打开 MSG 和 EML 文件时，正文中的图片不再重复出现在附件列表里。",
+          "导出的 PDF 会在收发件人信息下方、正文之前列出附件名称。",
+          "取消选择文件后，再关闭「PST 修复」或「OST 转 PST」窗口，也能回到主界面。"
+        ]
+      },
+      "zh-TW": {
+        "title": "郵件附件與視窗切換",
+        "changes": [
+          "開啟 MSG 和 EML 檔案時，內文中的圖片不會再重複顯示於附件清單。",
+          "匯出的 PDF 會在寄件者和收件者資訊下方、郵件內文之前列出附件名稱。",
+          "即使取消了檔案選取，關閉「PST 修復」或「OST 轉 PST」視窗後也會回到主視窗。"
+        ]
+      },
+      "ja-JP": {
+        "title": "添付ファイルの表示とウィンドウの切り替え",
+        "changes": [
+          "MSG や EML ファイルを開いたときに、本文中の画像が添付ファイル一覧にも表示される問題を修正しました。",
+          "PDF に書き出すと、差出人や宛先の下、本文の前に添付ファイル名が表示されます。",
+          "ファイルの選択をキャンセルした場合も、PST 修復や OST から PST への変換のウィンドウを閉じるとメイン画面に戻ります。"
+        ]
+      },
+      "fr-FR": {
+        "title": "Pièces jointes et retour à la fenêtre principale",
+        "changes": [
+          "À l’ouverture d’un fichier MSG ou EML, les images intégrées au message ne figurent plus en double dans la liste des pièces jointes.",
+          "Les PDF exportés affichent le nom des pièces jointes sous l’en-tête, avant le corps du message.",
+          "Fermer la fenêtre de réparation PST ou de conversion OST en PST vous ramène à la fenêtre principale, même après avoir annulé la sélection d’un fichier."
+        ]
+      },
+      "it-IT": {
+        "title": "Allegati e ritorno alla finestra principale",
+        "changes": [
+          "Quando apri un file MSG o EML, le immagini nel corpo del messaggio non compaiono più anche tra gli allegati.",
+          "Nei PDF esportati, i nomi degli allegati compaiono sotto l’intestazione, prima del testo del messaggio.",
+          "Quando chiudi la finestra di ripristino PST o di conversione da OST a PST, torni alla finestra principale anche se hai annullato la selezione del file."
+        ]
+      },
+      "es-ES": {
+        "title": "Archivos adjuntos y vuelta a la ventana principal",
+        "changes": [
+          "Al abrir un archivo MSG o EML, las imágenes del cuerpo del mensaje ya no aparecen también en la lista de adjuntos.",
+          "Los PDF exportados muestran los nombres de los adjuntos debajo del encabezado, antes del cuerpo del mensaje.",
+          "Al cerrar la ventana de reparación de PST o de conversión de OST a PST, vuelves a la ventana principal aunque hayas cancelado la selección del archivo."
+        ]
+      },
+      "de-DE": {
+        "title": "Anhänge und Rückkehr zum Hauptfenster",
+        "changes": [
+          "Beim Öffnen von MSG- und EML-Dateien erscheinen eingebettete Bilder nicht mehr zusätzlich in der Liste der Anhänge.",
+          "In exportierten PDFs stehen die Namen der Anhänge jetzt unter den Kopfzeilen vor dem Nachrichtentext.",
+          "Wenn Sie das Fenster für die PST-Reparatur oder die Konvertierung von OST in PST schließen, kehren Sie auch nach Abbruch der Dateiauswahl zum Hauptfenster zurück."
+        ]
+      },
+      "ko-KR": {
+        "title": "첨부 파일 표시 및 창 전환",
+        "changes": [
+          "MSG 및 EML 파일을 열 때 본문에 삽입된 이미지가 첨부 파일 목록에도 표시되던 문제를 해결했습니다.",
+          "PDF로 내보내면 첨부 파일 이름이 보낸 사람과 받는 사람 정보 아래, 본문 위에 표시됩니다.",
+          "파일 선택을 취소한 경우에도 PST 복구 창이나 OST에서 PST로 변환하는 창을 닫으면 기본 창으로 돌아갑니다."
+        ]
+      },
+      "pt-BR": {
+        "title": "Anexos e retorno à janela principal",
+        "changes": [
+          "Ao abrir arquivos MSG e EML, as imagens inseridas no corpo da mensagem não aparecem mais também na lista de anexos.",
+          "Os PDFs exportados agora mostram os nomes dos anexos abaixo do cabeçalho, antes do corpo da mensagem.",
+          "Ao fechar a janela de reparo de PST ou de conversão de OST para PST, você volta à janela principal mesmo depois de cancelar a seleção do arquivo."
+        ]
+      }
+    }
+  },
+  {
+    "version": "1.2.6.0",
+    "date": "2026-12-17",
+    "notes": {
+      "en-US": {
+        "title": "PST checks, repair and Outlook compatibility",
+        "changes": [
+          "Use Check PST in the mailbox menu to look for structural issues in a supported PST without changing the file.",
+          "PST Repair checks attachments in embedded messages and verifies each recovered message before saving the new PST.",
+          "Fixed missing attachment names and file types when viewing OST and PST messages or exporting them to EML.",
+          "The OST to PST converter now offers an experimental compatibility mode for files that Outlook has trouble opening."
+        ]
+      },
+      "zh-CN": {
+        "title": "PST 检查、修复与 Outlook 兼容性",
+        "changes": [
+          "邮箱菜单新增「检查 PST」，可只读检查受支持的 PST 文件是否存在结构问题。",
+          "「PST 修复」会检查嵌入邮件中的附件，并在保存新 PST 前逐封核对恢复的邮件。",
+          "修复了查看 OST、PST 邮件或导出 EML 时，部分附件名称和文件类型缺失的问题。",
+          "如果 Outlook 无法打开转换后的文件，可尝试「OST 转 PST」新增的实验性兼容模式。"
+        ]
+      },
+      "zh-TW": {
+        "title": "PST 檢查、修復與 Outlook 相容性",
+        "changes": [
+          "信箱選單新增「檢查 PST」，可檢查支援的 PST 檔案是否有結構問題，且不會變更原始檔案。",
+          "「PST 修復」會檢查內嵌郵件中的附件，並在儲存新 PST 前逐封核對復原的郵件。",
+          "修正了檢視 OST、PST 郵件或匯出為 EML 時，部分附件名稱和檔案類型遺失的問題。",
+          "「OST 轉 PST」新增實驗性的 Outlook 相容模式。如果 Outlook 無法開啟轉換後的檔案，可以嘗試啟用。"
+        ]
+      },
+      "ja-JP": {
+        "title": "PST の検査と修復、Outlook との互換性",
+        "changes": [
+          "メールボックスのメニューに「PST を検査」を追加しました。元のファイルを変更せずに、対応する PST の構造を確認できます。",
+          "PST 修復では埋め込みメールの添付ファイルも検査し、新しい PST を保存する前に復元したメールを 1 件ずつ確認します。",
+          "OST や PST のメールを表示したり EML に書き出したりする際に、一部の添付ファイルの名前や種類が欠落する問題を修正しました。",
+          "OST から PST への変換に試験的な Outlook 互換モードを追加しました。変換したファイルを Outlook で開けない場合にお試しください。"
+        ]
+      },
+      "fr-FR": {
+        "title": "Vérification et réparation des PST, compatibilité avec Outlook",
+        "changes": [
+          "La commande « Vérifier le PST » du menu de la boîte aux lettres analyse la structure des fichiers PST pris en charge sans les modifier.",
+          "La réparation PST vérifie aussi les pièces jointes des messages incorporés et contrôle chaque message récupéré avant d’enregistrer le nouveau PST.",
+          "Le nom et le type de certaines pièces jointes pouvaient manquer à la lecture des messages OST ou PST ou lors de leur exportation au format EML. Ce problème est corrigé.",
+          "Si Outlook a du mal à ouvrir un fichier converti, essayez le nouveau mode de compatibilité expérimental du convertisseur OST en PST."
+        ]
+      },
+      "it-IT": {
+        "title": "Verifica e ripristino dei PST e compatibilità con Outlook",
+        "changes": [
+          "Il comando «Verifica PST» nel menu della casella di posta controlla la struttura dei file PST supportati senza modificarli.",
+          "Il ripristino PST controlla anche gli allegati dei messaggi incorporati e verifica ogni messaggio recuperato prima di salvare il nuovo PST.",
+          "Risolto un problema per cui il nome e il tipo di alcuni allegati mancavano durante la lettura di messaggi OST e PST o l’esportazione in EML.",
+          "Se Outlook non riesce ad aprire il file convertito, prova la nuova modalità di compatibilità sperimentale del convertitore da OST a PST."
+        ]
+      },
+      "es-ES": {
+        "title": "Comprobación y reparación de PST y compatibilidad con Outlook",
+        "changes": [
+          "La nueva opción del menú del buzón permite comprobar la estructura de los archivos PST compatibles sin modificarlos.",
+          "La reparación de PST comprueba los adjuntos de los mensajes incrustados y verifica cada mensaje recuperado antes de guardar el nuevo PST.",
+          "Se ha corregido un problema que impedía ver el nombre y el tipo de algunos adjuntos al leer mensajes de archivos OST y PST o exportarlos a EML.",
+          "Si Outlook no puede abrir un archivo convertido, prueba el nuevo modo de compatibilidad experimental del conversor de OST a PST."
+        ]
+      },
+      "de-DE": {
+        "title": "PST-Prüfung, Reparatur und Outlook-Kompatibilität",
+        "changes": [
+          "Im Postfachmenü können Sie die Struktur unterstützter PST-Dateien prüfen, ohne die Dateien zu ändern.",
+          "Die PST-Reparatur prüft auch Anhänge in eingebetteten Nachrichten und überprüft jede wiederhergestellte Nachricht, bevor sie die neue PST-Datei speichert.",
+          "Beim Lesen von Nachrichten aus OST- und PST-Dateien oder beim Export als EML fehlten bei einigen Anhängen Name und Dateityp. Dieser Fehler wurde behoben.",
+          "Wenn Outlook eine konvertierte Datei nicht öffnen kann, können Sie den neuen experimentellen Kompatibilitätsmodus für die Konvertierung von OST in PST ausprobieren."
+        ]
+      },
+      "ko-KR": {
+        "title": "PST 검사 및 복구와 Outlook 호환성",
+        "changes": [
+          "사서함 메뉴에서 원본을 변경하지 않고 지원되는 PST 파일의 구조에 문제가 있는지 확인할 수 있습니다.",
+          "PST 복구 시 메시지 안에 포함된 메일의 첨부 파일도 검사하고, 새 PST를 저장하기 전에 복구한 메일을 하나씩 확인합니다.",
+          "OST 및 PST 메일을 보거나 EML로 내보낼 때 일부 첨부 파일의 이름과 파일 형식이 누락되는 문제를 해결했습니다.",
+          "OST에서 PST로 변환할 때 실험적 Outlook 호환 모드를 사용할 수 있습니다. 변환한 파일이 Outlook에서 열리지 않을 때 사용해 보세요."
+        ]
+      },
+      "pt-BR": {
+        "title": "Verificação e reparo de PST e compatibilidade com o Outlook",
+        "changes": [
+          "Uma nova opção no menu da caixa de correio permite verificar a estrutura dos arquivos PST compatíveis sem alterá-los.",
+          "O reparo de PST verifica os anexos das mensagens incorporadas e confere cada mensagem recuperada antes de salvar o novo PST.",
+          "Corrigimos um problema que ocultava o nome e o tipo de alguns anexos ao ler mensagens de arquivos OST e PST ou exportá-las para EML.",
+          "Se o Outlook não conseguir abrir o arquivo convertido, experimente o novo modo de compatibilidade experimental do conversor de OST para PST."
+        ]
+      }
+    }
+  }
+]

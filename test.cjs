@@ -1,6 +1,8 @@
 /** Run after build.py, with the generated directory served on localhost. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
+const releases = require('./changelog.json').slice().sort((a,b) =>
+  b.date.localeCompare(a.date) || b.version.localeCompare(a.version,'en',{numeric:true}));
 const base = process.argv[2] || 'http://127.0.0.1:8794';
 const storeUrl = 'https://apps.microsoft.com/detail/9nf5ljnfhjbg?cid=mailarchivepro_website';
 
@@ -10,8 +12,8 @@ async function test() {
   try {
     const response = await fetch(base + '/sitemap.xml');
     const paths = [...(await response.text()).matchAll(/<loc>(.+?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-    assert.equal(paths.length, 100);
-    assert.equal(new Set(paths).size, 100);
+    assert.equal(paths.length, 110);
+    assert.equal(new Set(paths).size, paths.length);
     const verification = 'googlef1d60b955693db8b.html';
     const proof = await fetch(base + '/' + verification);
     assert.equal(proof.status, 200);
@@ -63,6 +65,7 @@ async function test() {
             alternate: document.querySelectorAll('link[hreflang]').length,
             languages: document.querySelectorAll('.languages a').length,
             jsonld: schema.inLanguage,
+            logs: [...document.querySelectorAll('nav a[href$="/changelog/"], footer a[href$="/changelog/"]')].map(a=>a.pathname),
             lang, headings: document.querySelectorAll('h1').length,
             links: [...document.links].filter(a=>a.origin === location.origin).map(a=>a.pathname),
             images: [...document.images].filter(img=>img.hasAttribute('src')).every(img=>img.naturalWidth>0),
@@ -74,6 +77,19 @@ async function test() {
         }, storeUrl);
         assert.equal(meta.canonical,route);
         assert.equal(meta.jsonld,meta.lang);
+        const log = (meta.lang === 'en-US' ? '/' : '/'+meta.lang.toLowerCase()+'/')+'changelog/';
+        assert.deepEqual(meta.logs,[log,log,log]);
+        if (route === log) {
+          const actual = await page.locator('.release').evaluateAll(sections=>sections.map(s=>({
+            id:s.id, link:s.querySelector('a').hash, version:s.querySelector('a').textContent,
+            date:s.querySelector('time').dateTime, title:s.querySelector('h2').textContent,
+            changes:[...s.querySelectorAll('li')].map(item=>item.textContent)
+          })));
+          assert.deepEqual(actual,releases.map(r=>({
+            id:'v'+r.version,link:'#v'+r.version,version:r.version,date:r.date,...r.notes[meta.lang]
+          })));
+          assert.equal(await page.locator('.languages a[href$="/changelog/"]').count(),10);
+        }
         assert.equal(meta.alternate,11);
         assert.equal(meta.languages,10);
         assert.equal(meta.headings,1);
@@ -156,6 +172,20 @@ async function test() {
     await p.click('nav a[href="/zh-cn/pricing/"]');
     await p.waitForURL(base+'/zh-cn/pricing/');
     assert.equal(await p.textContent('.lifetime'),'US$4.99');
+    await p.click('.hamburger');
+    await p.click('nav a[href="/zh-cn/changelog/"]');
+    await p.waitForURL(base+'/zh-cn/changelog/');
+    assert.equal(await p.textContent('h1'),'更新日志');
+    await p.click('.release:first-of-type .version a');
+    await p.waitForURL(base+'/zh-cn/changelog/#v'+releases[0].version);
+    await p.click('.languages summary');
+    await p.click('.languages a[lang="en-US"]');
+    await p.waitForURL(base+'/changelog/');
+    assert.equal(await p.textContent('h1'),'What’s new');
+    await p.setViewportSize({width:1280,height:800});
+    await p.goto(base+'/');
+    await p.click('.footer-links a[href="/changelog/"]');
+    await p.waitForURL(base+'/changelog/');
     const promo = await browser.newPage({timezoneId:'Asia/Taipei',reducedMotion:'reduce'});
     promo.on('pageerror',e=>errors.push(e.message));
     const start = Date.parse('2026-12-07T00:00:00Z');

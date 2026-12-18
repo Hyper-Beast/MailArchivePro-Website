@@ -2,7 +2,7 @@
 
 Open OST and PST archives without Outlook. Reading individual MSG and EML files offline is always free. MailArchive Pro processes mail on your Windows PC and opens source files read-only.
 
-**[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://github.com/Hyper-Beast/MailArchivePro-Website/releases)
+**[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://mailarchivepro.kirin.work/changelog/)
 
 ![MailArchive Pro displaying an example email with a table, an image and an attachment](assets/en-US-2.webp)
 
@@ -35,6 +35,8 @@ This repository contains the public website and feedback forms. The Windows appl
 The site is available in [English](https://mailarchivepro.kirin.work/), [简体中文](https://mailarchivepro.kirin.work/zh-cn/), [繁體中文](https://mailarchivepro.kirin.work/zh-tw/), [日本語](https://mailarchivepro.kirin.work/ja-jp/), [한국어](https://mailarchivepro.kirin.work/ko-kr/), [Deutsch](https://mailarchivepro.kirin.work/de-de/), [Français](https://mailarchivepro.kirin.work/fr-fr/), [Italiano](https://mailarchivepro.kirin.work/it-it/), [Español](https://mailarchivepro.kirin.work/es-es/) and [Português](https://mailarchivepro.kirin.work/pt-br/).
 
 ### Build and preview
+
+Add new versions to `changelog.json` with a four-part version number, the build date and notes for each locale. Each entry has a direct link such as [1.2.7.0](https://mailarchivepro.kirin.work/changelog/#v1.2.7.0).
 
 Run with Python 3.10 or later. The generator uses only the standard library.
 

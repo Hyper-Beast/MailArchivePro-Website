@@ -1,4 +1,5 @@
 """Build the static Cloudflare Pages upload with Python 3.10+ and no packages."""
+from datetime import date
 from html import escape, unescape
 from pathlib import Path
 import json
@@ -25,6 +26,16 @@ strings = {p.stem: load(p) for p in sorted((ROOT / 'locales').glob('*.json'))}
 store = load('store.json')
 media = load('media.json')
 assert len(strings) == 10 and strings.keys() == store.keys()
+releases = load('changelog.json')
+assert releases and len({r['version'] for r in releases}) == len(releases)
+for release in releases:
+    parts = release['version'].split('.')
+    assert len(parts) == 4 and all(p.isdecimal() for p in parts)
+    date.fromisoformat(release['date'])
+    assert release['notes'].keys() == strings.keys(), release['version']
+    for entry in release['notes'].values():
+        assert entry['title'].strip() and entry['changes'] and all(line.strip() for line in entry['changes'])
+releases.sort(key=lambda r: (r['date'], tuple(map(int, r['version'].split('.')))), reverse=True)
 # Slug, first screenshot, icon, and questions answered on the guide.
 guides = {
     'repair': ('free-pst-repair', 6, 'shield', ('qrepair', 'qrecover')),
@@ -35,7 +46,7 @@ guides = {
     'exporting': ('email-export', 3, 'export', ('qpdf', 'qexport')),
 }
 routes = {'home': '', **{k: v[0] for k, v in guides.items()},
-          'pricing': 'pricing', 'faq': 'faq', 'privacy': 'privacy'}
+          'pricing': 'pricing', 'faq': 'faq', 'changes': 'changelog', 'privacy': 'privacy'}
 icons = {
     'right': 'M9 5l7 7-7 7', 'left': 'M15 5l-7 7 7 7',
     'down': 'M6 9l6 6 6-6', 'arrow': 'M5 12h14m-6-6 6 6-6 6',
@@ -46,6 +57,7 @@ icons = {
     'mail': 'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6',
     'file': 'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h5',
     'export': 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    'link': 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19',
     'gallery': 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l5-5 4 4 3-3 6 6M15.5 7a1.5 1.5 0 1 0 .01 0',
     'expand': 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
     'windows': 'M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z',
@@ -81,16 +93,18 @@ def render(lang, page):
       <a href="{home}#screenshots">{t["shots"]}</a>
       <a href="{url(lang, "pricing")}">{t["pricing"]}</a>
       <a href="{url(lang, "faq")}">{t["faq"]}</a>
+      <a href="{url(lang, "changes")}">{t["changes"]}</a>
       <a class="repo" href="{REPO}" target="_blank" rel="noopener noreferrer">{github_icon}GitHub</a>'''
     header = f'''<header><div class="wrap bar">{brand}
       <nav id="nav">{nav}</nav>
       <div class="actions"><details class="languages"><summary aria-label="{t["name"]}">{icon("globe")}<span>{t["name"]}</span>{icon("down")}</summary>
       <div>{languages}</div></details>
       <a class="btn small" {store_link}>{t["download"]}{icon("external")}</a>
-      <button class="hamburger" aria-label="{t["features"]} / {t["pricing"]} / {t["faq"]} / GitHub" aria-controls="nav" aria-expanded="false">{icon("menu")}</button></div>
+      <button class="hamburger" aria-label="{t["features"]} / {t["pricing"]} / {t["faq"]} / {t["changes"]} / GitHub" aria-controls="nav" aria-expanded="false">{icon("menu")}</button></div>
       </div></header>'''
     footer_links = f'''<a href="{home}">{t["home"]}</a><a href="{url(lang,"pricing")}">{t["pricing"]}</a>
       <a href="{url(lang,"faq")}">{t["faq"]}</a>
+      <a href="{url(lang,"changes")}">{t["changes"]}</a>
       <a href="{url(lang,"privacy")}">{t["privacy"]}</a>'''
     footer = f'''<footer><div class="wrap">
       <div class="identity">{brand}<small>© 2026 Kirin Huang</small></div>
@@ -103,7 +117,7 @@ def render(lang, page):
       <a href="{REPO}/issues/new?template=bug.yml">{t["bug"]}</a>
       <a href="{REPO}/issues/new?template=feature.yml">{t["feature"]}</a>
       <a href="{REPO}/discussions">{t["discuss"]}</a>
-      <a href="{REPO}/releases">{t["changes"]}</a>
+      <a href="{REPO}/releases">GitHub Releases {icon('external')}</a>
       <p>{t["warning"]}</p></div></details></div></footer>'''
     first = guides[page][1] if page in guides else 2
     order = [first] + [i for i in [2, 7, 3, 4, 5, 6, 1] if i != first]
@@ -204,6 +218,19 @@ def render(lang, page):
         body, desc = price, joiner.join((t['freeTools'], t['freeFiles'], t['readerLimit']))
     elif page == 'faq':
         body, desc = questions + tools, t['questions'] + ' · ' + desc
+    elif page == 'changes':
+        entries = []
+        for release in releases:
+            version, day = release['version'], release['date']
+            notes = release['notes'][lang]
+            changes = ''.join(f'<li>{escape(line)}</li>' for line in notes['changes'])
+            entries.append(f'''<section class="release" id="v{version}">
+              <div class="version"><a href="#v{version}">{version}{icon("link")}</a>
+              <span>{t["buildDate"]} <time datetime="{day}">{day}</time></span></div>
+              <div><h2>{escape(notes["title"])}</h2><ul>{changes}</ul></div></section>''')
+        body = f'''<div class="changelog wrap"><div class="log-heading"><h1>{t["changes"]}</h1>{cta}</div>
+          {''.join(entries)}</div>'''
+        desc = ' · '.join(f'{r["version"]} {escape(r["notes"][lang]["title"])}' for r in releases[:2])
     else:
         body = f'''<section class="narrow policy"><h1>{t["privacy"]}</h1>
           <p>{s[3]}</p><p>{t["policy"]}</p><a href="https://privacy.microsoft.com/privacystatement">Microsoft · {t["privacy"]} ↗</a></section>'''
@@ -211,7 +238,8 @@ def render(lang, page):
     schema = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'MailArchive Pro',
               'url': HOST + home, 'inLanguage': lang, 'operatingSystem': 'Windows 10 1809+ x64, Windows 11 x64',
               'applicationCategory': 'UtilitiesApplication', 'downloadUrl': STORE, 'screenshot': HOST + image,
-              'description': strings[lang]['lead'], 'author': {'@type': 'Person', 'name': 'Kirin Huang'},
+              'description': strings[lang]['lead'], 'releaseNotes': HOST + url(lang, 'changes'),
+              'author': {'@type': 'Person', 'name': 'Kirin Huang'},
               'offers': [{'@type': 'Offer', 'name': strings[lang][k], 'priceCurrency': 'USD', 'price': p,
                           'url': HOST + url(lang, 'pricing')} for k, p in [('free', '0'), ('paid', PRICE[3:])]]}
     if page == 'faq':
@@ -231,7 +259,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=holiday26"><script defer src="/assets/site.js?v=holiday26"></script>
+<link rel="stylesheet" href="/assets/site.css?v=changelog127"><script defer src="/assets/site.js?v=holiday26"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{holiday}{body}</main>{footer}</body></html>'''

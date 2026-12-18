@@ -151,6 +151,36 @@ article .narrow,.policy{text-align:left;font-size:18px;line-height:1.78}
 article .narrow{margin-top:66px}
 article .narrow p,.policy p{margin:22px 0}
 article p a,.narrow a:not(.btn){color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.changelog{max-width:1010px;overflow-wrap:anywhere}
+.log-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:76px 0 54px;border-bottom:1px solid var(--line)}
+.log-heading h1{font-size:clamp(36px,4.4vw,58px)}
+.log-heading .btn{flex:none}
+.release{--rail:24%;display:grid;grid-template-columns:var(--rail) 1fr;position:relative;padding:48px 0 8px;scroll-margin-top:24px}
+.release:before,.release:after{content:"";position:absolute;left:var(--rail);top:64px;background:#364462}
+.release:not(:last-child):before{width:1px;height:100%}
+.release:after{width:10px;height:10px;transform:translate(-45%,-50%);border-radius:50%;background:#8391ac}
+.release:first-of-type:after,.release:target:after{background:#70d9ff;box-shadow:0 0 0 5px #70d9ff1c,0 0 18px #51bfff91}
+.version{padding-right:20px}
+.version a{display:inline-flex;align-items:center;gap:10px;font-size:23px;font-weight:650;line-height:32px;color:var(--blue)}
+.version a:hover,.release:target .version a{color:#98edff}
+.version svg{width:16px;height:16px}
+.version span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.version time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.release>div+div{padding-left:40px}
+.release h2{font-size:clamp(22px,2.2vw,27px);letter-spacing:-.035em;line-height:1.25}
+.release ul{padding-left:1.2em;margin:18px 0 0;color:#c4cfe5;line-height:1.75}
+.release li+li{margin-top:10px}
+.release li::marker{color:#809dd1}
+@media(max-width:850px){
+  .log-heading{padding:45px 0 30px;align-items:flex-start;flex-direction:column;gap:18px}
+  .release{--rail:6px;display:block;padding:34px 0 4px 30px}
+  .release:before,.release:after{top:50px}
+  .release>div+div{padding-left:0}
+  .version{display:flex;align-items:center;flex-wrap:wrap;gap:2px 16px;padding:0 0 14px}
+  .version a{font-size:19px;gap:6px}
+  .version span{margin:0;font-size:13px}
+  .release ul{margin-top:12px}
+}
 @media(min-width:1000px){
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .guide .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
