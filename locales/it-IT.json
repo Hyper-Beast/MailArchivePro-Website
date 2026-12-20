@@ -28,8 +28,8 @@
   "download": "Scarica",
   "get": "Scarica da Microsoft Store",
   "title": "La tua posta, ",
-  "accent": "sempre a\u00a0portata di mano.",
-  "lead": "Apri OST e PST senza Outlook. La lettura offline di MSG ed EML, la conversione da OST a PST e la riparazione dei PST sono gratuite per sempre.",
+  "accent": "sempre a portata di mano.",
+  "lead": "Apri OST e PST senza Outlook. La lettura offline di MSG ed EML, la conversione da OST a PST e la riparazione dei PST sono gratuite per sempre. Trova e salva i file della casella nel Centro allegati.",
   "freeUnlimited": "Gratis, senza limiti",
   "sameAsFree": "Come nella versione gratuita",
   "pageTitle": "Lettore OST e PST, riparazione PST e conversione OST gratuite",
@@ -80,5 +80,15 @@
   "next": "Successiva",
   "close": "Chiudi",
   "zoom": "Ingrandisci schermata",
-  "home": "Home"
+  "home": "Home",
+  "attachments": "Centro allegati",
+  "attachmentsTitle": "Centro allegati",
+  "attachmentsSummary": "Trova i file in un OST o PST. Combina tipi e criteri, apri il messaggio originale e salva gli allegati con nomi e cartelle personalizzati.",
+  "qattachments": "Come trovo e salvo gli allegati della casella?",
+  "openAttachments": "Apri un OST o PST e scegli Centro allegati nella barra laterale. Inserisci un nome file, seleziona più tipi o espandi i filtri. Un doppio clic apre il file nella sua app Windows. Seleziona le caselle e scegli il salvataggio in blocco per impostare nomi, cartelle e l’esclusione delle copie identiche.",
+  "attachmentTerms": "Scansione, ricerca ed elenco completo degli allegati sono gratuiti. Puoi aprire e salvare gratis i primi 20 allegati idonei di ogni casella, determinati in ordine fisso. Lo stesso acquisto a vita rimuove questo limite e quello di lettura dei messaggi. Il limite per singolo allegato è 150 MiB.",
+  "attachmentScan": "Elenco e ricerca degli allegati",
+  "attachmentSave": "Aprire e salvare gli allegati",
+  "allAttachments": "Tutti gli allegati idonei",
+  "attachmentLimit": "Primi 20 per casella, ordine fisso"
 }

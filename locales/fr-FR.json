@@ -28,8 +28,8 @@
   "download": "Télécharger",
   "get": "Obtenir sur Microsoft Store",
   "title": "Vos e-mails, ",
-  "accent": "toujours à\u00a0portée de main.",
-  "lead": "Ouvrez vos OST et PST sans Outlook. La lecture hors ligne des MSG et EML, la conversion OST en PST et la réparation PST sont gratuites à vie.",
+  "accent": "toujours à portée de main.",
+  "lead": "Ouvrez vos OST et PST sans Outlook. La lecture hors ligne des MSG et EML, la conversion OST en PST et la réparation PST sont gratuites à vie. Retrouvez et enregistrez les fichiers de la boîte dans le Centre des pièces jointes.",
   "freeUnlimited": "Gratuit, sans limite",
   "sameAsFree": "Comme dans la version gratuite",
   "pageTitle": "Lecteur OST et PST, réparation PST et conversion OST gratuites",
@@ -80,5 +80,15 @@
   "next": "Suivant",
   "close": "Fermer",
   "zoom": "Agrandir la capture",
-  "home": "Accueil"
+  "home": "Accueil",
+  "attachments": "Centre des pièces jointes",
+  "attachmentsTitle": "Centre des pièces jointes",
+  "attachmentsSummary": "Retrouvez les fichiers d’un OST ou PST. Combinez types et critères, ouvrez le message d’origine et enregistrez les pièces jointes avec vos noms et dossiers.",
+  "qattachments": "Comment retrouver et enregistrer des pièces jointes ?",
+  "openAttachments": "Ouvrez un OST ou PST, puis le Centre des pièces jointes dans la barre latérale. Saisissez un nom, sélectionnez plusieurs types ou affichez les filtres. Un double-clic ouvre le fichier dans son application Windows. Cochez les fichiers puis choisissez l’enregistrement par lot pour définir les noms, dossiers et l’exclusion des copies identiques.",
+  "attachmentTerms": "L’analyse, la recherche et la liste complète des pièces jointes sont gratuites. Les 20 premières pièces jointes admissibles de chaque boîte aux lettres, dans un ordre fixe, peuvent être ouvertes et enregistrées gratuitement. Le même achat définitif supprime cette limite et celle du lecteur. La taille maximale par pièce jointe est de 150 MiB.",
+  "attachmentScan": "Liste et recherche de pièces jointes",
+  "attachmentSave": "Ouvrir et enregistrer les pièces jointes",
+  "allAttachments": "Toutes les pièces jointes admissibles",
+  "attachmentLimit": "Les 20 premières par boîte, ordre fixe"
 }

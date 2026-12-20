@@ -29,7 +29,7 @@
   "get": "Obter na Microsoft Store",
   "title": "Seus e-mails, ",
   "accent": "sempre à mão.",
-  "lead": "Abra OST e PST sem o Outlook. A leitura offline de MSG e EML, a conversão de OST em PST e o reparo de PST são gratuitos para sempre.",
+  "lead": "Abra OST e PST sem o Outlook. A leitura offline de MSG e EML, a conversão de OST em PST e o reparo de PST são gratuitos para sempre. Encontre e salve os arquivos da caixa na Central de anexos.",
   "freeUnlimited": "Grátis, sem limites",
   "sameAsFree": "Igual à versão grátis",
   "pageTitle": "Leitor de OST e PST, reparo de PST e conversão de OST grátis",
@@ -80,5 +80,15 @@
   "next": "Próxima",
   "close": "Fechar",
   "zoom": "Ampliar captura",
-  "home": "Início"
+  "home": "Início",
+  "attachments": "Central de anexos",
+  "attachmentsTitle": "Central de anexos",
+  "attachmentsSummary": "Encontre arquivos em OST ou PST. Combine tipos e critérios, abra a mensagem original e salve anexos com nomes e pastas personalizados.",
+  "qattachments": "Como encontro e salvo os anexos da caixa de correio?",
+  "openAttachments": "Abra um OST ou PST e escolha a Central de anexos na barra lateral. Digite um nome, selecione vários tipos ou expanda os filtros. Um clique duplo abre o arquivo no aplicativo do Windows. Marque os anexos e escolha salvar em lote para definir nomes, pastas e se deseja ignorar cópias idênticas.",
+  "attachmentTerms": "A verificação, a pesquisa e a lista completa de anexos são gratuitas. Os primeiros 20 anexos elegíveis de cada caixa, definidos em ordem fixa, podem ser abertos e salvos gratuitamente. A mesma compra vitalícia remove esse limite e o de leitura das mensagens. O tamanho máximo por anexo é de 150 MiB.",
+  "attachmentScan": "Lista e pesquisa de anexos",
+  "attachmentSave": "Abrir e salvar anexos",
+  "allAttachments": "Todos os anexos elegíveis",
+  "attachmentLimit": "Primeiros 20 por caixa, ordem fixa"
 }

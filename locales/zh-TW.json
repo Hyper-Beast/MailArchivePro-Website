@@ -29,7 +29,7 @@
   "get": "從 Microsoft Store 取得",
   "title": "你的郵件，",
   "accent": "隨時查閱",
-  "lead": "免安裝 Outlook，直接開啟 OST 和 PST 檔案。離線閱讀 MSG 和 EML、OST 轉 PST 與 PST 修復皆永久免費。",
+  "lead": "免安裝 Outlook，直接開啟 OST 和 PST 檔案。離線閱讀 MSG 和 EML、OST 轉 PST 與 PST 修復皆永久免費。全新附件中心，集中尋找並儲存信箱附件。",
   "freeUnlimited": "免費，不限次數與封數",
   "sameAsFree": "與免費版相同",
   "pageTitle": "OST 與 PST 閱讀器、免費修復 PST 及將 OST 轉為 PST",
@@ -80,5 +80,15 @@
   "next": "下一張",
   "close": "關閉",
   "zoom": "放大截圖",
-  "home": "首頁"
+  "home": "首頁",
+  "attachments": "信箱附件中心",
+  "attachmentsTitle": "信箱附件中心",
+  "attachmentsSummary": "集中尋找 OST 或 PST 中的附件，組合檔案類型與搜尋條件、開啟原始郵件，並依自訂檔名及資料夾批次儲存。",
+  "qattachments": "如何尋找並儲存信箱中的附件？",
+  "openAttachments": "開啟 OST 或 PST 後，在左側導覽列選擇附件中心。輸入檔名、選取多種檔案類型，或展開篩選條件。按兩下可使用 Windows 預設應用程式開啟檔案。勾選附件後選擇「批次儲存」，即可設定命名方式、資料夾分類，並選擇略過內容相同的檔案。",
+  "attachmentTerms": "附件中心的掃描、搜尋與完整清單皆免費。每個信箱固定前 20 個符合條件的附件可免費開啟及儲存。同一次永久買斷可解除附件數量與原有郵件閱讀限制。單一附件上限為 150 MiB。",
+  "attachmentScan": "附件清單與搜尋",
+  "attachmentSave": "開啟及儲存附件",
+  "allAttachments": "所有符合條件的附件",
+  "attachmentLimit": "每個信箱固定前 20 個"
 }

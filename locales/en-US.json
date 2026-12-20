@@ -29,7 +29,7 @@
   "get": "Get it on Microsoft Store",
   "title": "Your mail, ",
   "accent": "always within reach.",
-  "lead": "Open OST and PST files without Outlook. Reading MSG and EML files offline, converting OST to PST and repairing damaged PST files are always free.",
+  "lead": "Open OST and PST files without Outlook. Reading MSG and EML files offline, converting OST to PST and repairing damaged PST files are always free. Find and save mailbox attachments in Attachment Center.",
   "freeUnlimited": "Free, Unlimited",
   "sameAsFree": "Same as Free",
   "pageTitle": "OST & PST Viewer, Free PST Repair and OST to PST Conversion",
@@ -80,5 +80,15 @@
   "next": "Next",
   "close": "Close",
   "zoom": "Enlarge screenshot",
-  "home": "Home"
+  "home": "Home",
+  "attachments": "Mailbox Attachment Center",
+  "attachmentsTitle": "Mailbox Attachment Center",
+  "attachmentsSummary": "Find files across an OST or PST. Combine file types and search terms, open the original message, and save attachments with your own names and folders.",
+  "qattachments": "How do I find and save mailbox attachments?",
+  "openAttachments": "Open an OST or PST and choose Attachment Center in the left sidebar. Search a file name, select several file types, or expand the filters. Double-click a file to open it in its Windows app. Select checkboxes and choose Batch save to set names, folders and whether to skip identical copies.",
+  "attachmentTerms": "Attachment Center scanning, searching and the complete list are free. The fixed first 20 eligible attachments in each mailbox can be opened and saved for free. The same lifetime purchase removes this attachment limit and the reader limit. A single attachment can be up to 150 MiB.",
+  "attachmentScan": "List and search attachments",
+  "attachmentSave": "Open and save attachments",
+  "allAttachments": "All eligible attachments",
+  "attachmentLimit": "Fixed first 20 per mailbox"
 }

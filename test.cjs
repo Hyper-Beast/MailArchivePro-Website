@@ -12,7 +12,7 @@ async function test() {
   try {
     const response = await fetch(base + '/sitemap.xml');
     const paths = [...(await response.text()).matchAll(/<loc>(.+?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-    assert.equal(paths.length, 110);
+    assert.equal(paths.length, 120);
     assert.equal(new Set(paths).size, paths.length);
     const verification = 'googlef1d60b955693db8b.html';
     const proof = await fetch(base + '/' + verification);
@@ -38,8 +38,12 @@ async function test() {
             if (!files || !files.cells[1].textContent || /20/.test(files.textContent) ||
                 !rows.slice(0,3).every(row=>[1,2].every(i=>row.cells[i].textContent === files.cells[i].textContent)) ||
                 (lang==='en-US' && (files.cells[1].textContent!=='Free, Unlimited' || files.cells[2].textContent!=='Same as Free')) ||
-                rows.filter(row=>/20/.test(row.textContent)).length !== 1 ||
-                !/OST.*PST/.test(rows.find(row=>/20/.test(row.textContent)).cells[0].textContent)) {
+                rows.filter(row=>/20/.test(row.textContent)).length !== 2 ||
+                !/OST.*PST/.test(table.querySelector('[data-feature=archiveReading]').cells[0].textContent) ||
+                !/20/.test(table.querySelector('[data-feature=archiveReading]').cells[1].textContent) ||
+                !/20/.test(table.querySelector('[data-feature=attachmentSave]').cells[1].textContent) ||
+                /20/.test(table.querySelector('[data-feature=attachmentSave]').cells[2].textContent) ||
+                /20/.test(table.querySelector('[data-feature=attachmentScan]').textContent)) {
               throw Error('Unexpected reader limits: '+location.pathname);
             }
           }
@@ -55,7 +59,7 @@ async function test() {
             }
           }
           if (schema['@type']==='FAQPage') {
-            if (schema.mainEntity.length !== 11 || !schema.mainEntity.every((item, i) =>
+            if (schema.mainEntity.length !== 12 || !schema.mainEntity.every((item, i) =>
               item.name === entries[i].querySelector('summary').textContent &&
               item.acceptedAnswer.text === entries[i].querySelector('p').textContent
             )) throw Error('Mismatched FAQ: '+location.pathname);
@@ -138,23 +142,25 @@ async function test() {
         assert(!await panel.isVisible());
       }
       await p.setViewportSize({width:1280,height:800});
-      assert.equal(await p.locator('.cards a').count(),6);
-      for (const slug of ['msg-eml-viewer','email-export']) {
+      assert.equal(await p.locator('.cards a').count(),7);
+      for (const slug of ['msg-eml-viewer','email-export','attachment-center']) {
         assert(paths.includes(path + slug + '/'));
         assert.equal(await p.locator('.cards a[href="'+path+slug+'/"]').count(),1);
       }
-      assert.equal(await p.locator('.faq details').count(),11);
+      assert.equal(await p.locator('.faq details').count(),12);
+      assert.equal(await p.locator('.pricing tbody tr').count(),7);
+      assert.equal(await p.locator('[data-image]').count(),10);
       if (path==='/zh-cn/' || path==='/zh-tw/') {
         assert.match(await p.textContent('.cards'), /全部(转换|轉換)/);
       }
       await p.click('#show');
       assert(await p.isVisible('dialog'));
-      for(let i=0;i<7;i++){
+      for(let i=0;i<10;i++){
         await p.click('dialog .next');
         await p.locator('.viewport img').evaluate(async img=>{await img.decode();if(img.naturalWidth!==1600)throw Error(img.src)});
       }
       await p.keyboard.press('ArrowLeft');
-      assert.equal(await p.textContent('.counter'),'7 / 7');
+      assert.equal(await p.textContent('.counter'),'10 / 10');
       await p.click('.viewport img');
       assert(await p.isVisible('.viewport.zoom'));
       await p.keyboard.press('Escape');

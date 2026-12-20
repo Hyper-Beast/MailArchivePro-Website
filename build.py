@@ -38,12 +38,13 @@ for release in releases:
 releases.sort(key=lambda r: (r['date'], tuple(map(int, r['version'].split('.')))), reverse=True)
 # Slug, first screenshot, icon, and questions answered on the guide.
 guides = {
-    'repair': ('free-pst-repair', 6, 'shield', ('qrepair', 'qrecover')),
-    'convert': ('ost-to-pst', 5, 'swap', ('qconvert',)),
-    'ost': ('ost-viewer', 7, 'search', ('qost',)),
-    'pst': ('pst-viewer', 2, 'mail', ('qoutlook',)),
+    'attachments': ('attachment-center', 2, 'link', ('qattachments',)),
+    'repair': ('free-pst-repair', 9, 'shield', ('qrepair', 'qrecover')),
+    'convert': ('ost-to-pst', 8, 'swap', ('qconvert',)),
+    'ost': ('ost-viewer', 10, 'search', ('qost',)),
+    'pst': ('pst-viewer', 5, 'mail', ('qoutlook',)),
     'messages': ('msg-eml-viewer', 1, 'file', ('qmessages', 'qoffline')),
-    'exporting': ('email-export', 3, 'export', ('qpdf', 'qexport')),
+    'exporting': ('email-export', 6, 'export', ('qpdf', 'qexport')),
 }
 routes = {'home': '', **{k: v[0] for k, v in guides.items()},
           'pricing': 'pricing', 'faq': 'faq', 'changes': 'changelog', 'privacy': 'privacy'}
@@ -120,7 +121,7 @@ def render(lang, page):
       <a href="{REPO}/releases">GitHub Releases {icon('external')}</a>
       <p>{t["warning"]}</p></div></details></div></footer>'''
     first = guides[page][1] if page in guides else 2
-    order = [first] + [i for i in [2, 7, 3, 4, 5, 6, 1] if i != first]
+    order = [first] + [i for i in [3, 4, 5, 6, 7, 8, 9, 10, 1, 2] if i != first]
     image = f'/assets/{lang}-{first}.webp'
     dots = ''.join(f'<button data-image="/assets/{lang}-{n}.webp" aria-label="{captions[n-1]}" aria-pressed="{str(n == first).lower()}"></button>' for n in order)
     arrows = ''.join(f'<button class="round {k}" aria-label="{t[k]}">{icon(direction)}</button>'
@@ -142,8 +143,10 @@ def render(lang, page):
         ('fileReading', t['freeUnlimited'], t['sameAsFree']),
         ('visibleExport', formats, formats),
         ('archiveReading', t['limit'], t['all']),
+        ('attachmentScan', t['allAttachments'], t['sameAsFree']),
+        ('attachmentSave', t['attachmentLimit'], t['allAttachments']),
     ]
-    rows = ''.join(f'<tr><th scope="row">{t[key]}</th><td>{free}</td><td>{paid}</td></tr>'
+    rows = ''.join(f'<tr data-feature="{key}"><th scope="row">{t[key]}</th><td>{free}</td><td>{paid}</td></tr>'
                    for key, free, paid in pricing_rows)
     joiner = '' if lang.startswith(('zh-', 'ja-')) else ' '
     free_features = joiner.join(t[k] for k in ('freeTools', 'freeFiles', 'freeExport'))
@@ -161,10 +164,11 @@ def render(lang, page):
     price = f'''<section class="narrow pricing">{heading(t["pricing"])}
       <p>{free_features}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
       <th>{t["free"]}<strong>$0</strong></th><th>{t["paid"]}<strong class="lifetime">{PRICE}</strong></th></tr></thead>
-      <tbody>{rows}</tbody></table></div><p>{reader_terms}</p><p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>{cta}</section>'''
+      <tbody>{rows}</tbody></table></div><p>{reader_terms}</p><p>{t["attachmentTerms"]}</p><p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>{cta}</section>'''
     faq = {
-        'qcost': free_features + '\n\n' + reader_terms,
+        'qcost': free_features + '\n\n' + reader_terms + '\n\n' + t['attachmentTerms'],
         'qsystem': t['system'],
+        'qattachments': t['openAttachments'] + ' ' + t['attachmentTerms'],
         'qost': t['openOst'] + ' ' + t['specialOst'],
         'qconvert': s[0],
         'qrepair': t['specialRepair'],
@@ -202,6 +206,7 @@ def render(lang, page):
             'qost': [s[6]],
             'qoutlook': [t['specialPst'], s[9]],
             'qmessages': [s[5]],
+            'qattachments': [s[13]],
         }
         sections = ''
         for q in guides[page][3]:
@@ -273,7 +278,7 @@ def build():
             path = url(lang, page)
             files[path[1:] + 'index.html'] = render(lang, page)
             links.append(f'<url><loc>{HOST}{path}</loc></url>')
-        for n in range(1, 8):
+        for n in range(1, len(media[lang]['captions']) + 1):
             key = f'assets/{lang}-{n}.webp'
             files[key] = (ROOT / key).read_bytes()
     for name in ('site.css', 'site.js', 'gift.svg', 'icon.png', 'inter.woff2', 'Inter-LICENSE.txt'):

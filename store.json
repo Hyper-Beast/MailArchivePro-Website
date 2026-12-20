@@ -11,7 +11,10 @@
     "Right-click a folder to export its messages as EML or MSG. Only that folder is exported unless you select Include subfolders.",
     "View contacts, contact groups, appointments and meeting details stored in the mailbox.",
     "Sort mail by date, size or importance and resize the reading pane. For large mailboxes, adjust how much memory and CPU the reader uses. Choose from 10 interface languages.",
-    "Choose where to save the new PST, follow conversion progress, stop and resume if needed, and review the conversion report. Existing output files are protected."
+    "Choose where to save the new PST, follow conversion progress, stop and resume if needed, and review the conversion report. Existing output files are protected.",
+    "Find attachments across an OST or PST in the new Attachment Center. Search file names and browse the complete attachment list without opening messages one by one.",
+    "Combine file types, custom extension groups, sender, message subject, folder and date filters. Search with wildcards, several keywords or exclusions. Open a supported attachment in its Windows app or open the original message. Save selected files with custom names and folders, skip identical copies, or export an attachment list as CSV. Inline body images are excluded.",
+    "Attachment Center scanning, searching and the complete list are free. The fixed first 20 eligible attachments in each mailbox can be opened and saved for free. The same lifetime purchase removes this attachment limit and the reader limit. A single attachment can be up to 150 MiB."
   ],
   "zh-CN": [
     "有。MailArchive Pro 的 OST 转 PST 功能永久免费，不限转换次数和邮件数量。选择受支持的 OST 文件，即可将已缓存到本机的邮件全部转换到新 PST，包括每个文件夹第 20 封之后的邮件。",
@@ -25,7 +28,10 @@
     "右键文件夹，可将其中的邮件逐封导出为 EML 或 MSG。默认只导出当前文件夹，勾选「包含子文件夹」才会一并导出下级文件夹。",
     "联系人与日历：查看邮箱中已有的联系人、联系人组、约会和会议信息。",
     "工作区：可按日期、大小或重要性排列邮件，调整阅读窗格宽度；浏览大邮箱时可调节后台读取使用的内存和 CPU。界面支持 10 种语言。",
-    "转换：选择源 OST 和新 PST 的保存位置，查看进度，必要时停止并恢复。完成后可查看转换报告，已有目标文件不会被覆盖。"
+    "转换：选择源 OST 和新 PST 的保存位置，查看进度，必要时停止并恢复。完成后可查看转换报告，已有目标文件不会被覆盖。",
+    "新增附件中心，在一个界面查找整份 OST 或 PST 中的附件，无需逐封打开邮件。支持文件名搜索，并可免费查看完整附件列表。",
+    "可同时点亮多种文件类型，管理自定义扩展名分组，并结合发件人、邮件标题、文件夹和日期筛选。文件名支持通配符、多关键词和排除条件。双击可用 Windows 默认应用打开支持的附件，也可打开原邮件。批量保存时可自定义命名、按目录分类、跳过内容相同的文件，还可导出 CSV 附件清单。正文内嵌图片不列为附件。",
+    "附件中心的扫描、搜索和完整列表免费开放。每个邮箱固定前 20 个符合条件的附件可免费打开和保存。同一次永久买断可解除附件数量限制及原有邮件阅读限制。单个附件上限为 150 MiB。"
   ],
   "zh-TW": [
     "有。MailArchive Pro 的 OST 轉 PST 功能永久免費，不限轉換次數和郵件數量。選擇支援的 OST 檔案，即可將已快取到本機的郵件全部轉換到新 PST，包含每個資料夾第 20 封之後的郵件。",
@@ -39,7 +45,10 @@
     "在資料夾上按右鍵，可將裡面的郵件逐封匯出為 EML 或 MSG。預設只匯出目前的資料夾，勾選「包含子資料夾」才會一併匯出下層資料夾。",
     "聯絡人與行事曆：檢視信箱中儲存的聯絡人、聯絡人群組、約會與會議資訊。",
     "工作區：依日期、大小或重要性排列郵件，調整閱讀窗格寬度；瀏覽大型信箱時可調整背景讀取使用的記憶體與 CPU。介面支援 10 種語言。",
-    "轉換：選擇來源 OST 與新 PST 的儲存位置，查看進度，必要時停止並繼續轉換。完成後可檢視報告，既有的目的檔案不會被覆寫。"
+    "轉換：選擇來源 OST 與新 PST 的儲存位置，查看進度，必要時停止並繼續轉換。完成後可檢視報告，既有的目的檔案不會被覆寫。",
+    "全新附件中心，在同一個畫面尋找整份 OST 或 PST 中的附件，無須逐封開啟郵件。支援檔名搜尋，並可免費查看完整附件清單。",
+    "可同時選取多種檔案類型、管理自訂副檔名群組，並搭配寄件者、郵件主旨、資料夾與日期篩選。檔名支援萬用字元、多關鍵字和排除條件。按兩下即可使用 Windows 預設應用程式開啟支援的附件，也可開啟原始郵件。批次儲存可自訂命名、依資料夾分類、略過內容相同的檔案，亦可匯出 CSV 附件清單。內文嵌入圖片不列為附件。",
+    "附件中心的掃描、搜尋與完整清單皆免費。每個信箱固定前 20 個符合條件的附件可免費開啟及儲存。同一次永久買斷可解除附件數量與原有郵件閱讀限制。單一附件上限為 150 MiB。"
   ],
   "ja-JP": [
     "OST から PST への変換は、ずっと無料です。変換回数やメール件数に課金による上限はありません。Microsoft Store でアプリを無料でダウンロードすると、対応する OST ファイル全体を新しい PST に変換できます。各フォルダーの 21 通目以降も、ファイルに保存されているメールは変換の対象です。変換のために製品版を購入する必要はありません。",
@@ -53,7 +62,10 @@
     "フォルダーを右クリックすると、メールを 1 通ずつ EML または MSG に書き出せます。既定では選択したフォルダーのみが対象です。サブフォルダーを含めることもできます。",
     "連絡先と予定表：保存されている連絡先、連絡先グループ、予定、会議の詳細を確認できます。",
     "表示と設定：日付、サイズ、重要度でメールを並べ替えたり、閲覧ペインの幅を調整したりできます。大きなメールボックスでは、読み込みに使うメモリや CPU の設定も変更できます。表示言語は 10 種類から選べます。",
-    "変換：新しい PST の保存先を指定し、進行状況や結果レポートを確認できます。途中で停止して再開することもできます。既存の出力ファイルは上書きしません。"
+    "変換：新しい PST の保存先を指定し、進行状況や結果レポートを確認できます。途中で停止して再開することもできます。既存の出力ファイルは上書きしません。",
+    "新しい添付ファイルセンターで、OST または PST 内の添付ファイルをまとめて検索できます。メールを1通ずつ開かずに、ファイル名で検索し、添付ファイルの一覧を無料で確認できます。",
+    "複数のファイル形式や独自の拡張子グループを選び、差出人、件名、フォルダー、日付で絞り込めます。ワイルドカード、複数キーワード、除外条件にも対応しています。対応する添付ファイルを Windows の既定のアプリで開くほか、元のメールも開けます。一括保存ではファイル名と保存先の分類を指定し、内容が同じファイルを省くことができます。CSV の添付ファイル一覧も出力できます。本文内の画像は一覧から除外されます。",
+    "添付ファイルのスキャン、検索、一覧の表示は無料です。各メールボックスで固定された最初の20個の対象添付ファイルは、無料で開いて保存できます。既存の買い切りライセンスで、添付ファイル数とメール閲覧の制限を解除できます。添付ファイル1個の上限は150 MiBです。"
   ],
   "fr-FR": [
     "La conversion d’OST en PST est gratuite de façon permanente, sans limite payante sur le nombre de conversions ou de messages convertis. Avec l’application gratuite du Microsoft Store, convertissez un fichier OST pris en charge en un nouveau PST, sans achat. Tous les messages présents dans le fichier local sont concernés, y compris ceux qui suivent les 20 premiers de chaque dossier.",
@@ -67,7 +79,10 @@
     "Un clic droit sur un dossier permet d’exporter ses messages en EML ou MSG. Par défaut, seul ce dossier est exporté. Vous pouvez inclure les sous-dossiers.",
     "Consultez les contacts, groupes de contacts, rendez-vous et réunions enregistrés dans la boîte.",
     "Triez les messages par date, taille ou importance et ajustez la largeur du volet de lecture. Pour les grandes boîtes, réglez les ressources mémoire et processeur consacrées à la lecture. L’interface est disponible en 10 langues.",
-    "Choisissez la destination du nouveau PST, suivez la progression, arrêtez puis reprenez la conversion et consultez le rapport final. Les fichiers de destination existants ne sont pas écrasés."
+    "Choisissez la destination du nouveau PST, suivez la progression, arrêtez puis reprenez la conversion et consultez le rapport final. Les fichiers de destination existants ne sont pas écrasés.",
+    "Retrouvez les pièces jointes d’un fichier OST ou PST dans le nouveau Centre des pièces jointes. Recherchez par nom de fichier et consultez gratuitement la liste complète sans ouvrir les messages un à un.",
+    "Combinez plusieurs types de fichiers, vos propres groupes d’extensions, l’expéditeur, l’objet, le dossier et la date. La recherche accepte les caractères génériques, plusieurs mots-clés et les exclusions. Ouvrez une pièce jointe prise en charge dans son application Windows ou accédez au message d’origine. Enregistrez une sélection avec vos noms et dossiers, ignorez les copies identiques ou exportez un inventaire CSV. Les images intégrées au corps du message sont exclues.",
+    "L’analyse, la recherche et la liste complète des pièces jointes sont gratuites. Les 20 premières pièces jointes admissibles de chaque boîte aux lettres, dans un ordre fixe, peuvent être ouvertes et enregistrées gratuitement. Le même achat définitif supprime cette limite et celle du lecteur. La taille maximale par pièce jointe est de 150 MiB."
   ],
   "it-IT": [
     "La conversione da OST a PST è gratuita per sempre, senza limiti a pagamento sul numero di conversioni o di messaggi convertiti. Con l’app gratuita del Microsoft Store puoi convertire un intero file OST supportato in un nuovo PST, senza acquistare la versione completa. Sono inclusi i messaggi presenti nel file locale, anche dopo i primi 20 di ogni cartella.",
@@ -81,7 +96,10 @@
     "Fai clic con il tasto destro su una cartella per esportare i messaggi in EML o MSG. Per impostazione predefinita viene esportata solo quella cartella. Puoi scegliere di includere le sottocartelle.",
     "Consulta i contatti, i gruppi di contatti, gli appuntamenti e i dettagli delle riunioni presenti nella casella.",
     "Ordina i messaggi per data, dimensione o importanza e regola la larghezza del riquadro di lettura. Per le caselle più grandi puoi regolare la memoria e le risorse della CPU dedicate alla lettura. L’interfaccia è disponibile in 10 lingue.",
-    "Scegli dove salvare il nuovo PST, segui l’avanzamento, interrompi e riprendi la conversione se necessario e consulta il rapporto finale. I file di destinazione esistenti non vengono sovrascritti."
+    "Scegli dove salvare il nuovo PST, segui l’avanzamento, interrompi e riprendi la conversione se necessario e consulta il rapporto finale. I file di destinazione esistenti non vengono sovrascritti.",
+    "Trova gli allegati di un OST o PST nel nuovo Centro allegati. Cerca per nome file e consulta gratuitamente l’elenco completo senza aprire ogni messaggio.",
+    "Combina più tipi di file, gruppi di estensioni personalizzati, mittente, oggetto, cartella e data. Usa caratteri jolly, più parole chiave ed esclusioni. Apri un allegato supportato con la sua app Windows oppure apri il messaggio originale. Salva una selezione con nomi e cartelle personalizzati, salta le copie identiche o esporta un elenco CSV. Le immagini incorporate nel corpo del messaggio sono escluse.",
+    "Scansione, ricerca ed elenco completo degli allegati sono gratuiti. Puoi aprire e salvare gratis i primi 20 allegati idonei di ogni casella, determinati in ordine fisso. Lo stesso acquisto a vita rimuove questo limite e quello di lettura dei messaggi. Il limite per singolo allegato è 150 MiB."
   ],
   "es-ES": [
     "La conversión de OST a PST es gratis para siempre. No hay que pagar por hacer más conversiones ni por convertir más mensajes. Con la aplicación gratuita de Microsoft Store puedes convertir un archivo OST compatible completo en un PST nuevo, sin comprar la versión completa. Se incluyen los mensajes guardados en el archivo local, también los que vienen después de los primeros 20 de cada carpeta.",
@@ -95,7 +113,10 @@
     "Haz clic con el botón derecho en una carpeta para exportar sus mensajes como EML o MSG. De forma predeterminada, solo se exporta esa carpeta. Puedes incluir las subcarpetas.",
     "Consulta los contactos, grupos de contactos, citas y reuniones guardados en el buzón.",
     "Ordena los mensajes por fecha, tamaño o importancia y ajusta el ancho del panel de lectura. Si el buzón es grande, puedes ajustar la memoria y los recursos de CPU dedicados a la lectura. La interfaz está disponible en 10 idiomas.",
-    "Elige dónde guardar el PST, sigue el progreso, detén y reanuda la conversión si lo necesitas y consulta el informe final. Los archivos de destino existentes no se sobrescriben."
+    "Elige dónde guardar el PST, sigue el progreso, detén y reanuda la conversión si lo necesitas y consulta el informe final. Los archivos de destino existentes no se sobrescriben.",
+    "Encuentra los adjuntos de un OST o PST en el nuevo Centro de adjuntos. Busca por nombre de archivo y consulta gratis la lista completa sin abrir los mensajes uno por uno.",
+    "Combina varios tipos de archivo, grupos de extensiones personalizados, remitente, asunto, carpeta y fecha. Admite comodines, varias palabras clave y exclusiones. Abre un adjunto compatible con su aplicación de Windows o abre el mensaje original. Guarda una selección con nombres y carpetas personalizados, omite copias idénticas o exporta una lista CSV. Las imágenes integradas en el cuerpo se excluyen de la lista.",
+    "El análisis, la búsqueda y la lista completa de adjuntos son gratuitos. Puedes abrir y guardar gratis los primeros 20 adjuntos aptos de cada buzón, determinados en un orden fijo. La misma compra de por vida elimina este límite y el del lector. El límite por adjunto es de 150 MiB."
   ],
   "de-DE": [
     "Die Konvertierung von OST in PST ist dauerhaft kostenlos. Sie können beliebig oft konvertieren, unabhängig von der Anzahl der Nachrichten. Mit der kostenlosen App aus dem Microsoft Store können Sie eine unterstützte OST-Datei vollständig in eine neue PST-Datei umwandeln. Das gilt auch für lokal gespeicherte Nachrichten ab der 21. Nachricht eines Ordners. Ein Kauf ist dafür nicht erforderlich.",
@@ -109,7 +130,10 @@
     "Exportieren Sie die Nachrichten eines Ordners per Rechtsklick als EML oder MSG. Standardmäßig wird nur der gewählte Ordner exportiert. Unterordner können Sie bei Bedarf einbeziehen.",
     "Sehen Sie im Postfach gespeicherte Kontakte, Kontaktgruppen, Termine und Besprechungsdetails ein.",
     "Sortieren Sie Nachrichten nach Datum, Größe oder Wichtigkeit und passen Sie die Breite des Lesebereichs an. Für große Postfächer lassen sich Speicher- und CPU-Nutzung des Leseprozesses anpassen. Die Oberfläche ist in 10 Sprachen verfügbar.",
-    "Wählen Sie den Speicherort für die neue PST-Datei. Verfolgen Sie den Fortschritt, stoppen Sie die Konvertierung bei Bedarf und setzen Sie sie später fort. Ein Abschlussbericht zeigt das Ergebnis; vorhandene Zieldateien werden nicht überschrieben."
+    "Wählen Sie den Speicherort für die neue PST-Datei. Verfolgen Sie den Fortschritt, stoppen Sie die Konvertierung bei Bedarf und setzen Sie sie später fort. Ein Abschlussbericht zeigt das Ergebnis; vorhandene Zieldateien werden nicht überschrieben.",
+    "Finden Sie Anhänge einer OST- oder PST-Datei in der neuen Anhangzentrale. Suchen Sie nach Dateinamen und sehen Sie die vollständige Liste kostenlos ein, ohne jede Nachricht einzeln zu öffnen.",
+    "Kombinieren Sie mehrere Dateitypen, eigene Erweiterungsgruppen, Absender, Betreff, Ordner und Datum. Die Suche unterstützt Platzhalter, mehrere Suchwörter und Ausschlüsse. Öffnen Sie unterstützte Anhänge in ihrer Windows-App oder rufen Sie die ursprüngliche Nachricht auf. Speichern Sie eine Auswahl mit eigenen Namen und Ordnern, überspringen Sie inhaltsgleiche Kopien oder exportieren Sie eine CSV-Liste. Bilder im Nachrichtentext werden ausgeblendet.",
+    "Scannen, Suchen und die vollständige Anhangliste sind kostenlos. Die festgelegten ersten 20 geeigneten Anhänge je Postfach lassen sich kostenlos öffnen und speichern. Derselbe Einmalkauf hebt diese Grenze und die Lesebeschränkung auf. Ein einzelner Anhang darf bis zu 150 MiB groß sein."
   ],
   "ko-KR": [
     "OST를 PST로 변환하는 기능은 영구 무료입니다. 변환 횟수나 메일 수가 늘어나도 결제할 필요가 없습니다. Microsoft Store에서 앱을 무료로 다운로드하면 지원되는 OST 파일 전체를 새 PST 파일로 변환할 수 있습니다. 각 폴더의 21번째 메일부터도 파일에 저장되어 있다면 변환 대상에 포함됩니다.",
@@ -123,7 +147,10 @@
     "폴더를 마우스 오른쪽 버튼으로 클릭해 메일을 EML 또는 MSG로 내보내세요. 기본값은 현재 폴더만 내보내는 것이며, 필요하면 하위 폴더도 포함할 수 있습니다.",
     "연락처와 일정: 사서함에 저장된 연락처, 연락처 그룹, 약속 및 모임 정보를 확인하세요.",
     "화면과 설정: 날짜, 크기, 중요도 순으로 메일을 정렬하고 읽기 창의 너비를 조절하세요. 큰 사서함을 열 때는 메일을 읽는 데 사용할 메모리와 CPU 자원도 조절할 수 있습니다. 화면 언어는 10가지 중에서 선택할 수 있습니다.",
-    "변환: 새 PST의 저장 위치를 선택하고 진행 상황을 확인하세요. 필요할 때 멈췄다가 이어서 변환하고, 완료 후 보고서를 볼 수 있습니다. 기존 대상 파일은 덮어쓰지 않습니다."
+    "변환: 새 PST의 저장 위치를 선택하고 진행 상황을 확인하세요. 필요할 때 멈췄다가 이어서 변환하고, 완료 후 보고서를 볼 수 있습니다. 기존 대상 파일은 덮어쓰지 않습니다.",
+    "새 첨부 파일 센터에서 OST 또는 PST의 첨부 파일을 한곳에서 찾으세요. 메일을 하나씩 열지 않고 파일 이름으로 검색하고 전체 첨부 파일 목록을 무료로 볼 수 있습니다.",
+    "여러 파일 형식과 사용자 지정 확장자 그룹을 선택하고 보낸 사람, 제목, 폴더, 날짜 조건을 함께 적용하세요. 와일드카드, 여러 검색어, 제외 조건도 지원합니다. 지원되는 첨부 파일을 Windows 기본 앱으로 열거나 원본 메일을 열 수 있습니다. 일괄 저장할 때 이름과 폴더를 지정하고 내용이 같은 파일을 건너뛰거나 CSV 목록을 내보낼 수 있습니다. 본문에 삽입된 이미지는 첨부 파일 목록에서 제외됩니다.",
+    "첨부 파일 검사, 검색, 전체 목록 보기는 무료입니다. 사서함마다 고정된 순서의 첫 20개 대상 첨부 파일을 무료로 열고 저장할 수 있습니다. 기존 평생 이용권을 한 번 구매하면 첨부 파일 수와 메일 읽기 제한이 함께 해제됩니다. 첨부 파일 하나의 최대 크기는 150 MiB입니다."
   ],
   "pt-BR": [
     "A conversão de OST para PST é gratuita para sempre. Não é preciso pagar para fazer mais conversões nem para converter mais mensagens. Com o aplicativo gratuito da Microsoft Store, você pode converter um arquivo OST compatível inteiro em um novo PST, sem comprar a versão completa. Isso inclui as mensagens armazenadas no arquivo local, mesmo depois das primeiras 20 de cada pasta.",
@@ -137,6 +164,9 @@
     "Clique com o botão direito em uma pasta para exportar as mensagens em EML ou MSG. Por padrão, só a pasta selecionada é exportada. Você pode incluir as subpastas.",
     "Consulte contatos, grupos de contatos, compromissos e detalhes de reuniões armazenados na caixa de correio.",
     "Ordene as mensagens por data, tamanho ou importância e ajuste a largura do painel de leitura. Para caixas de correio grandes, você pode ajustar a memória e os recursos de CPU usados na leitura. A interface está disponível em 10 idiomas.",
-    "Escolha onde salvar o novo PST, acompanhe o progresso, pare e retome a conversão quando precisar e consulte o relatório ao terminar. Os arquivos de destino existentes não são sobrescritos."
+    "Escolha onde salvar o novo PST, acompanhe o progresso, pare e retome a conversão quando precisar e consulte o relatório ao terminar. Os arquivos de destino existentes não são sobrescritos.",
+    "Encontre os anexos de um OST ou PST na nova Central de anexos. Pesquise pelo nome do arquivo e veja a lista completa gratuitamente, sem abrir cada mensagem.",
+    "Combine vários tipos de arquivo, grupos de extensões personalizados, remetente, assunto, pasta e data. A pesquisa aceita curingas, várias palavras-chave e exclusões. Abra um anexo compatível no aplicativo do Windows ou abra a mensagem original. Salve uma seleção com nomes e pastas personalizados, ignore cópias idênticas ou exporte uma lista CSV. Imagens incorporadas ao corpo ficam fora da lista de anexos.",
+    "A verificação, a pesquisa e a lista completa de anexos são gratuitas. Os primeiros 20 anexos elegíveis de cada caixa, definidos em ordem fixa, podem ser abertos e salvos gratuitamente. A mesma compra vitalícia remove esse limite e o de leitura das mensagens. O tamanho máximo por anexo é de 150 MiB."
   ]
 }

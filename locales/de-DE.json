@@ -29,7 +29,7 @@
   "get": "Im Microsoft Store laden",
   "title": "Ihre E-Mails, ",
   "accent": "immer griffbereit.",
-  "lead": "Öffnen Sie OST und PST ohne Outlook. Das Offline-Lesen von MSG und EML, die Konvertierung von OST in PST und die PST-Reparatur sind dauerhaft kostenlos.",
+  "lead": "Öffnen Sie OST und PST ohne Outlook. Das Offline-Lesen von MSG und EML, die Konvertierung von OST in PST und die PST-Reparatur sind dauerhaft kostenlos. In der Anhangzentrale finden und speichern Sie Postfachanhänge.",
   "freeUnlimited": "Kostenlos und unbegrenzt",
   "sameAsFree": "Wie in der Gratisversion",
   "pageTitle": "OST- und PST-Viewer, kostenlose PST-Reparatur und OST-Konvertierung",
@@ -80,5 +80,15 @@
   "next": "Weiter",
   "close": "Schließen",
   "zoom": "Screenshot vergrößern",
-  "home": "Startseite"
+  "home": "Startseite",
+  "attachments": "Anhangzentrale",
+  "attachmentsTitle": "Anhangzentrale",
+  "attachmentsSummary": "Dateien in OST und PST finden. Dateitypen und Suchkriterien kombinieren, ursprüngliche Nachrichten öffnen und Anhänge mit eigenen Namen und Ordnern speichern.",
+  "qattachments": "Wie finde und speichere ich Postfachanhänge?",
+  "openAttachments": "Öffnen Sie eine OST oder PST und wählen Sie die Anhangzentrale links in der Navigation. Geben Sie einen Dateinamen ein, wählen Sie mehrere Dateitypen oder öffnen Sie die Filter. Ein Doppelklick öffnet die Datei in ihrer Windows-App. Markieren Sie Anhänge und wählen Sie die Stapelspeicherung, um Namen, Ordner und das Überspringen identischer Kopien festzulegen.",
+  "attachmentTerms": "Scannen, Suchen und die vollständige Anhangliste sind kostenlos. Die festgelegten ersten 20 geeigneten Anhänge je Postfach lassen sich kostenlos öffnen und speichern. Derselbe Einmalkauf hebt diese Grenze und die Lesebeschränkung auf. Ein einzelner Anhang darf bis zu 150 MiB groß sein.",
+  "attachmentScan": "Anhänge auflisten und suchen",
+  "attachmentSave": "Anhänge öffnen und speichern",
+  "allAttachments": "Alle geeigneten Anhänge",
+  "attachmentLimit": "Festgelegte erste 20 je Postfach"
 }

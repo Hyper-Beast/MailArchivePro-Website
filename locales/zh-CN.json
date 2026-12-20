@@ -29,7 +29,7 @@
   "get": "从 Microsoft Store 获取",
   "title": "你的邮件，",
   "accent": "随时查阅",
-  "lead": "无需安装 Outlook，直接打开 OST 和 PST 文件。离线阅读 MSG 和 EML、OST 转 PST 和 PST 修复均永久免费。",
+  "lead": "无需安装 Outlook，直接打开 OST 和 PST 文件。离线阅读 MSG 和 EML、OST 转 PST 和 PST 修复均永久免费。新增附件中心，集中查找和保存整箱附件。",
   "freeUnlimited": "免费，不限次数和封数",
   "sameAsFree": "与免费版相同",
   "pageTitle": "OST 和 PST 阅读器、免费 PST 修复与 OST 转 PST",
@@ -80,5 +80,15 @@
   "next": "下一张",
   "close": "关闭",
   "zoom": "放大截图",
-  "home": "首页"
+  "home": "首页",
+  "attachments": "邮箱附件中心",
+  "attachmentsTitle": "邮箱附件中心",
+  "attachmentsSummary": "集中查找 OST 或 PST 中的附件，组合文件类型与搜索条件，打开原邮件，并按自定义文件名和目录批量保存。",
+  "qattachments": "怎样查找并保存邮箱里的附件？",
+  "openAttachments": "打开 OST 或 PST 后，点击左侧导航栏的附件中心。输入文件名、点亮多个文件类型，或展开更多筛选条件。双击可调用 Windows 默认应用打开文件。勾选附件后点击「批量保存」，可设置命名方式、目录分类，并选择跳过内容相同的文件。",
+  "attachmentTerms": "附件中心的扫描、搜索和完整列表免费开放。每个邮箱固定前 20 个符合条件的附件可免费打开和保存。同一次永久买断可解除附件数量限制及原有邮件阅读限制。单个附件上限为 150 MiB。",
+  "attachmentScan": "附件列表与搜索",
+  "attachmentSave": "打开及保存附件",
+  "allAttachments": "全部符合条件的附件",
+  "attachmentLimit": "每个邮箱固定前 20 个"
 }

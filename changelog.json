@@ -1,5 +1,101 @@
 [
   {
+    "version": "1.3.0.0",
+    "date": "2026-12-20",
+    "notes": {
+      "en-US": {
+        "title": "Mailbox Attachment Center",
+        "changes": [
+          "Attachment Center brings mailbox-wide filename search, multiple file types and custom extension groups to one view.",
+          "Save selected attachments with custom names and folders, skip identical copies, or export a CSV list.",
+          "Scan and search the complete attachment list for free. The fixed first 20 eligible attachments per mailbox can be opened and saved for free. The existing lifetime unlock removes this limit.",
+          "Improved formatted messages, embedded images and recipient display for recognized outgoing mail."
+        ]
+      },
+      "zh-CN": {
+        "title": "邮箱附件中心",
+        "changes": [
+          "新增附件中心，集中搜索整箱附件，支持多文件类型及自定义扩展名分组。",
+          "批量保存可自定义命名、按目录分类、跳过相同文件，也可导出 CSV 附件清单。",
+          "免费扫描、搜索和查看完整附件列表，每个邮箱固定前 20 个符合条件的附件可免费打开和保存，原有永久买断可解除限制。",
+          "改进富格式邮件、内嵌图片，以及已识别的自己发出邮件的收件人显示。"
+        ]
+      },
+      "zh-TW": {
+        "title": "信箱附件中心",
+        "changes": [
+          "新增附件中心，集中搜尋整個信箱的附件，支援多檔案類型與自訂副檔名群組。",
+          "批次儲存可自訂命名、依資料夾分類、略過相同檔案，亦可匯出 CSV 附件清單。",
+          "免費掃描、搜尋與查看完整附件清單。每個信箱固定前 20 個符合條件的附件可免費開啟及儲存，原有永久買斷可解除限制。",
+          "改善格式化郵件、嵌入圖片，以及已識別之自己寄出郵件的收件者顯示。"
+        ]
+      },
+      "ja-JP": {
+        "title": "添付ファイルセンター",
+        "changes": [
+          "添付ファイルセンターでメールボックス全体を検索。複数形式や独自の拡張子グループで絞り込めます。",
+          "名前やフォルダーを指定して一括保存し、同じ内容のファイルを除外。CSV 一覧も出力できます。",
+          "対象添付ファイルの一覧と検索は無料。各メールボックスで固定された最初の20個を開いて保存できます。既存の買い切りライセンスで制限を解除できます。",
+          "書式付きメール、埋め込み画像、送信済みと判定されたメールの宛先表示を改善しました。"
+        ]
+      },
+      "fr-FR": {
+        "title": "Centre des pièces jointes",
+        "changes": [
+          "Le Centre des pièces jointes recherche dans toute la boîte et filtre plusieurs types ou groupes d’extensions personnalisés.",
+          "Enregistrez par lot avec vos noms et dossiers, ignorez les copies identiques ou exportez un inventaire CSV.",
+          "Analyse, recherche et liste complète gratuites. Ouvrez et enregistrez les 20 premières pièces jointes admissibles par boîte dans un ordre fixe. L’achat définitif existant supprime cette limite.",
+          "Amélioration des messages mis en forme, des images intégrées et des destinataires affichés pour les messages reconnus comme envoyés."
+        ]
+      },
+      "it-IT": {
+        "title": "Centro allegati",
+        "changes": [
+          "Il Centro allegati cerca nell’intera casella e filtra più tipi di file o gruppi di estensioni personalizzati.",
+          "Salva in blocco con nomi e cartelle personalizzati, salta le copie identiche o esporta un elenco CSV.",
+          "Scansione, ricerca ed elenco completo gratuiti. Apri e salva i primi 20 allegati idonei per casella in ordine fisso. L’acquisto a vita esistente rimuove il limite.",
+          "Migliorati messaggi formattati, immagini incorporate e destinatari visualizzati per i messaggi riconosciuti come inviati."
+        ]
+      },
+      "es-ES": {
+        "title": "Centro de adjuntos",
+        "changes": [
+          "El Centro de adjuntos busca en todo el buzón y filtra varios tipos o grupos de extensiones personalizados.",
+          "Guarda por lotes con nombres y carpetas personalizados, omite copias idénticas o exporta una lista CSV.",
+          "Análisis, búsqueda y lista completa gratuitos. Abre y guarda los primeros 20 adjuntos aptos por buzón en un orden fijo. La compra de por vida existente elimina el límite.",
+          "Mejoras en mensajes con formato, imágenes integradas y destinatarios mostrados para los mensajes reconocidos como enviados."
+        ]
+      },
+      "de-DE": {
+        "title": "Anhangzentrale",
+        "changes": [
+          "Die Anhangzentrale durchsucht das ganze Postfach und filtert mehrere Dateitypen oder eigene Erweiterungsgruppen.",
+          "Ausgewählte Anhänge mit eigenen Namen und Ordnern speichern, identische Kopien überspringen oder eine CSV-Liste exportieren.",
+          "Scannen, Suchen und die vollständige Liste sind kostenlos. Die festgelegten ersten 20 geeigneten Anhänge je Postfach kostenlos öffnen und speichern. Der bestehende Einmalkauf hebt diese Grenze auf.",
+          "Verbesserte formatierte Nachrichten, eingebettete Bilder und Empfängeranzeige bei erkannten ausgehenden Nachrichten."
+        ]
+      },
+      "ko-KR": {
+        "title": "첨부 파일 센터",
+        "changes": [
+          "첨부 파일 센터에서 사서함 전체를 검색하고 여러 파일 형식이나 사용자 지정 확장자 그룹으로 필터링할 수 있습니다.",
+          "이름과 폴더를 지정해 일괄 저장하고 동일한 파일을 건너뛰거나 CSV 목록을 내보낼 수 있습니다.",
+          "전체 대상 첨부 파일 검사, 검색, 목록 보기는 무료입니다. 사서함마다 고정된 첫 20개를 무료로 열고 저장할 수 있으며 기존 평생 이용권으로 제한이 해제됩니다.",
+          "서식 있는 메일, 본문 이미지, 보낸 메일로 확인된 항목의 받는 사람 표시를 개선했습니다."
+        ]
+      },
+      "pt-BR": {
+        "title": "Central de anexos",
+        "changes": [
+          "A Central de anexos pesquisa em toda a caixa e filtra vários tipos de arquivo ou grupos de extensões personalizados.",
+          "Salve em lote com nomes e pastas personalizados, ignore cópias idênticas ou exporte uma lista CSV.",
+          "Verificação, pesquisa e lista completa gratuitas. Abra e salve os primeiros 20 anexos elegíveis por caixa em ordem fixa. A compra vitalícia existente remove esse limite.",
+          "Melhorias em mensagens formatadas, imagens incorporadas e destinatários exibidos nas mensagens identificadas como enviadas."
+        ]
+      }
+    }
+  },
+  {
     "version": "1.2.7.0",
     "date": "2026-12-18",
     "notes": {

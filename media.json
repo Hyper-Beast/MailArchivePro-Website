@@ -1,8 +1,11 @@
 {
   "en-US": {
-    "short": "Read OST, PST, MSG and EML locally. Export messages or folders. OST to PST conversion and PST repair are permanently free.",
+    "short": "Find and save mailbox attachments. Read OST, PST, MSG and EML locally. OST to PST conversion and PST repair are permanently free.",
     "captions": [
       "Open a mailbox, read a message or choose a free tool",
+      "Find attachments across a mailbox, with file names, message subjects and full sender addresses",
+      "Combine wildcard searches with multiple file types, folder, sender, subject and date filters",
+      "Save selected attachments with custom names and folders, and skip files with identical content",
       "Read a formatted message with an inline image, a table and an attachment",
       "Right-click selected messages to save them as EML, MSG, separate PDFs or one combined PDF",
       "Export this folder as EML or MSG, with the option to include subfolders",
@@ -12,9 +15,12 @@
     ]
   },
   "zh-CN": {
-    "short": "在本机阅读 OST、PST、MSG 和 EML，按邮件或文件夹导出。OST 转 PST 和 PST 修复均永久免费。",
+    "short": "集中查找和保存邮箱附件，在本机阅读 OST、PST、MSG 和 EML。OST 转 PST 与 PST 修复均永久免费。",
     "captions": [
       "从主页打开邮箱、阅读单封邮件，或进入两项免费工具",
+      "集中查看整箱附件，同时显示文件名、邮件标题和完整发件人邮箱",
+      "组合通配符、多种文件类型、文件夹、发件人、标题与日期筛选",
+      "批量保存勾选的附件，自定义文件名及目录，并跳过内容相同的文件",
       "阅读富格式邮件：查看不同字形、内嵌图片、表格和附件",
       "多选邮件后右键：分别保存为 EML、MSG、PDF，或合并为一个 PDF",
       "导出当前文件夹的邮件，可选「包含子文件夹」",
@@ -24,9 +30,12 @@
     ]
   },
   "zh-TW": {
-    "short": "在本機閱讀 OST、PST、MSG 與 EML，依郵件或資料夾匯出。OST 轉 PST 與 PST 修復皆永久免費。",
+    "short": "集中尋找與儲存信箱附件，在本機閱讀 OST、PST、MSG 與 EML。OST 轉 PST 與 PST 修復皆永久免費。",
     "captions": [
       "從首頁開啟信箱、閱讀單封郵件，或選用兩項免費工具",
+      "集中查看整個信箱的附件，同時顯示檔名、郵件主旨及完整寄件者信箱",
+      "組合萬用字元、多種檔案類型、資料夾、寄件者、主旨與日期篩選",
+      "批次儲存勾選的附件、自訂檔名及資料夾，並略過內容相同的檔案",
       "閱讀含不同字型、內嵌圖片、表格及附件的郵件",
       "選取多封郵件後按右鍵：分別儲存為 EML、MSG、PDF，或合併成一份 PDF",
       "匯出目前資料夾的郵件，可選擇包含子資料夾",
@@ -36,9 +45,12 @@
     ]
   },
   "ja-JP": {
-    "short": "OST、PST、MSG、EML をローカルで閲覧し、メールやフォルダーを書き出せます。OST から PST への変換と PST の修復はずっと無料です。",
+    "short": "メールボックスの添付ファイルをまとめて検索・保存。OST、PST、MSG、EML をローカルで閲覧できます。OST から PST への変換と PST 修復はずっと無料です。",
     "captions": [
       "ホームからメールボックスや個別のメールを開く、または無料ツールを選ぶ",
+      "ファイル名、メールの件名、差出人のメールアドレスを添付ファイル一覧で確認",
+      "ワイルドカードと複数形式、フォルダー、差出人、件名、日付の条件を組み合わせて検索",
+      "名前やフォルダーを指定して添付ファイルを一括保存し、内容が同じファイルを除外",
       "書式付きメールの画像、表、添付ファイルを確認",
       "複数のメールを右クリックして EML、MSG、個別の PDF、または 1 つの PDF に保存",
       "現在のフォルダーを書き出し、必要に応じてサブフォルダーも含める",
@@ -48,9 +60,12 @@
     ]
   },
   "fr-FR": {
-    "short": "Lisez vos fichiers OST, PST, MSG et EML sur votre PC et exportez des messages ou des dossiers. La conversion OST en PST et la réparation de PST restent gratuites.",
+    "short": "Retrouvez et enregistrez les pièces jointes. Lisez OST, PST, MSG et EML sur votre PC. Conversion OST en PST et réparation de PST toujours gratuites.",
     "captions": [
       "Ouvrez une boîte aux lettres, lisez un message ou choisissez un outil gratuit",
+      "Retrouvez les pièces jointes avec leur nom, l’objet du message et l’adresse complète de l’expéditeur",
+      "Combinez caractères génériques, types de fichiers, dossier, expéditeur, objet et date",
+      "Enregistrez une sélection avec vos noms et dossiers, en ignorant les fichiers de contenu identique",
       "Lisez un message mis en forme avec image intégrée, tableau et pièce jointe",
       "Par clic droit, exportez la sélection en EML, MSG, PDF séparés ou PDF unique",
       "Exportez le dossier actif et incluez ses sous-dossiers si nécessaire",
@@ -60,9 +75,12 @@
     ]
   },
   "it-IT": {
-    "short": "Leggi file OST, PST, MSG ed EML sul PC ed esporta messaggi o cartelle. La conversione da OST a PST e la riparazione dei PST sono gratuite per sempre.",
+    "short": "Trova e salva gli allegati della casella. Leggi OST, PST, MSG ed EML sul PC. Conversione OST in PST e riparazione PST gratuite per sempre.",
     "captions": [
       "Apri una casella di posta, leggi un messaggio o scegli uno strumento gratuito",
+      "Trova gli allegati con nome file, oggetto e indirizzo completo del mittente",
+      "Combina caratteri jolly, tipi di file, cartella, mittente, oggetto e data",
+      "Salva gli allegati selezionati con nomi e cartelle personalizzati, saltando i file identici",
       "Leggi un messaggio formattato con immagine incorporata, tabella e allegato",
       "Con il tasto destro salva i messaggi selezionati in EML, MSG, PDF separati o un unico PDF",
       "Esporta la cartella corrente e, se vuoi, includi le sottocartelle",
@@ -72,9 +90,12 @@
     ]
   },
   "es-ES": {
-    "short": "Lee archivos OST, PST, MSG y EML en tu PC y exporta mensajes o carpetas. La conversión de OST a PST y la reparación de PST son gratuitas para siempre.",
+    "short": "Encuentra y guarda adjuntos del buzón. Lee OST, PST, MSG y EML en tu PC. Conversión de OST a PST y reparación de PST gratis para siempre.",
     "captions": [
       "Abre un buzón o un mensaje, o elige una herramienta gratuita",
+      "Encuentra adjuntos con su nombre, el asunto del mensaje y la dirección completa del remitente",
+      "Combina comodines, tipos de archivo, carpeta, remitente, asunto y fecha",
+      "Guarda una selección con nombres y carpetas personalizados y omite archivos de contenido idéntico",
       "Lee un mensaje con formato, una imagen integrada, una tabla y un archivo adjunto",
       "Con el botón derecho, guarda la selección como EML, MSG, PDF separados o un único PDF",
       "Exporta la carpeta actual y elige si quieres incluir las subcarpetas",
@@ -84,9 +105,12 @@
     ]
   },
   "de-DE": {
-    "short": "Lesen Sie OST-, PST-, MSG- und EML-Dateien lokal und exportieren Sie Nachrichten oder Ordner. Die OST-zu-PST-Konvertierung und die PST-Reparatur sind dauerhaft kostenlos.",
+    "short": "Postfachanhänge finden und speichern. OST, PST, MSG und EML lokal lesen. OST-zu-PST-Konvertierung und PST-Reparatur bleiben kostenlos.",
     "captions": [
       "Postfach oder Nachricht öffnen oder ein kostenloses Werkzeug auswählen",
+      "Postfachanhänge mit Dateinamen, Nachrichtenbetreff und vollständiger Absenderadresse finden",
+      "Platzhalter, mehrere Dateitypen, Ordner, Absender, Betreff und Datum kombinieren",
+      "Ausgewählte Anhänge mit eigenen Namen und Ordnern speichern und inhaltsgleiche Dateien überspringen",
       "Formatierte Nachricht mit eingebettetem Bild, Tabelle und Anhang lesen",
       "Ausgewählte Nachrichten per Rechtsklick als EML, MSG, einzelne PDFs oder eine gemeinsame PDF speichern",
       "Aktuellen Ordner exportieren und bei Bedarf Unterordner einbeziehen",
@@ -96,9 +120,12 @@
     ]
   },
   "ko-KR": {
-    "short": "PC에서 OST, PST, MSG, EML 파일을 읽고 메일이나 폴더를 내보내세요. OST를 PST로 변환하는 기능과 PST 복구 기능은 영구 무료입니다.",
+    "short": "사서함의 첨부 파일을 찾고 저장하세요. OST, PST, MSG, EML을 PC에서 읽을 수 있습니다. OST를 PST로 변환하는 기능과 PST 복구는 영구 무료입니다.",
     "captions": [
       "홈에서 사서함이나 개별 메일을 열거나 무료 도구를 선택하세요",
+      "파일 이름, 메일 제목, 보낸 사람의 전체 이메일 주소로 사서함 첨부 파일 확인",
+      "와일드카드, 여러 파일 형식, 폴더, 보낸 사람, 제목, 날짜 조건을 함께 적용",
+      "선택한 첨부 파일의 이름과 폴더를 지정해 일괄 저장하고 동일한 내용의 파일은 건너뛰기",
       "다양한 글꼴, 본문 이미지, 표와 첨부 파일이 있는 메일 읽기",
       "선택한 메일을 마우스 오른쪽 버튼으로 클릭해 EML, MSG, 개별 PDF 또는 하나의 PDF로 저장",
       "현재 폴더를 내보내고 필요하면 하위 폴더도 포함",
@@ -108,9 +135,12 @@
     ]
   },
   "pt-BR": {
-    "short": "Leia arquivos OST, PST, MSG e EML no PC e exporte mensagens ou pastas. A conversão de OST em PST e o reparo de PST são gratuitos para sempre.",
+    "short": "Encontre e salve anexos da caixa de correio. Leia OST, PST, MSG e EML no PC. Conversão de OST em PST e reparo de PST gratuitos para sempre.",
     "captions": [
       "Abra uma caixa de correio ou uma mensagem, ou escolha uma ferramenta gratuita",
+      "Encontre anexos com nome do arquivo, assunto da mensagem e endereço completo do remetente",
+      "Combine curingas, tipos de arquivo, pasta, remetente, assunto e data",
+      "Salve uma seleção com nomes e pastas personalizados, ignorando arquivos de conteúdo idêntico",
       "Leia uma mensagem formatada com imagem incorporada, tabela e anexo",
       "Com o botão direito, salve as mensagens selecionadas em EML, MSG, PDFs separados ou um único PDF",
       "Exporte a pasta atual e escolha se deseja incluir as subpastas",

@@ -29,7 +29,7 @@
   "get": "Obtener en Microsoft Store",
   "title": "Tu correo, ",
   "accent": "siempre a mano.",
-  "lead": "Abre OST y PST sin Outlook. Leer archivos MSG y EML sin conexión, convertir OST a PST y reparar archivos PST es gratis para siempre.",
+  "lead": "Abre OST y PST sin Outlook. Leer archivos MSG y EML sin conexión, convertir OST a PST y reparar archivos PST es gratis para siempre. Encuentra y guarda los archivos del buzón en el Centro de adjuntos.",
   "freeUnlimited": "Gratis, sin límites",
   "sameAsFree": "Igual que en la versión gratuita",
   "pageTitle": "Visor de OST y PST, reparación de PST y conversión de OST gratuitas",
@@ -80,5 +80,15 @@
   "next": "Siguiente",
   "close": "Cerrar",
   "zoom": "Ampliar captura",
-  "home": "Inicio"
+  "home": "Inicio",
+  "attachments": "Centro de adjuntos",
+  "attachmentsTitle": "Centro de adjuntos",
+  "attachmentsSummary": "Encuentra archivos en un OST o PST. Combina tipos y criterios, abre el mensaje original y guarda los adjuntos con nombres y carpetas personalizados.",
+  "qattachments": "¿Cómo busco y guardo los adjuntos del buzón?",
+  "openAttachments": "Abre un OST o PST y elige el Centro de adjuntos en la barra lateral. Escribe un nombre, selecciona varios tipos o despliega los filtros. Un doble clic abre el archivo con su aplicación de Windows. Marca los adjuntos y elige guardar por lotes para definir nombres, carpetas y si se omiten las copias idénticas.",
+  "attachmentTerms": "El análisis, la búsqueda y la lista completa de adjuntos son gratuitos. Puedes abrir y guardar gratis los primeros 20 adjuntos aptos de cada buzón, determinados en un orden fijo. La misma compra de por vida elimina este límite y el del lector. El límite por adjunto es de 150 MiB.",
+  "attachmentScan": "Lista y búsqueda de adjuntos",
+  "attachmentSave": "Abrir y guardar adjuntos",
+  "allAttachments": "Todos los adjuntos aptos",
+  "attachmentLimit": "Primeros 20 por buzón, orden fijo"
 }
