@@ -137,7 +137,8 @@ def conversation(lang):
     </figure>'''
 
 
-def prompt_panel(t):
+def prompt_panel(t, lang):
+    tools_label = t['allAiTools'].format(count=sum(map(len, tool_groups.values())))
     examples = [('find', ('search_attachments', 'get_results')),
                 ('compare', ('search_messages', 'get_message')),
                 ('save', ('find_duplicate_attachments', 'export_attachments', 'get_job_report'))]
@@ -151,9 +152,13 @@ def prompt_panel(t):
     return f'''<div class="examples">
       <div class="sample-bar"><b>{icon('ai')}{t['examples']}</b>
         <div class="choices" hidden>{''.join(tabs)}</div></div>
+      <p class="examples-hint"><b>{t['examplesLead']}</b> {t['examplesHint']}</p>
       {''.join(samples)}
-      <button class="copy" data-done="{t['copied']}" data-fail="{t['copyFail']}" hidden>
-        {icon('copy')}<span aria-live="polite">{t['copy']}</span></button></div>'''
+      <div class="sample-actions">
+        <a href="{url(lang, 'ai')}#ai-tools">{tools_label}{icon('arrow')}</a>
+        <button class="copy" data-done="{t['copied']}" data-fail="{t['copyFail']}" hidden>
+          {icon('copy')}<span aria-live="polite">{t['copy']}</span></button>
+      </div></div>'''
 
 
 def render(lang, page):
@@ -297,7 +302,7 @@ def render(lang, page):
           <div class="buttons">{cta}{ai_link}</div>
           <a class="jump-free" href="#free-desktop">{t["freeLabel"]}{icon('down')}</a>
           {conversation(lang)}
-          <details class="more-prompts"><summary>{t['examples']}{icon('down')}</summary>{prompt_panel(t)}</details>
+          <details class="more-prompts"><summary>{t['examples']}{icon('down')}</summary>{prompt_panel(t, lang)}</details>
           {privacy_notice}</div>
           {desktop}<div class="wrap showcase">
           <a href="#screenshots" id="show">{icon("gallery")}{t["shots"]}</a>{gallery}</div>
@@ -312,12 +317,12 @@ def render(lang, page):
           <p>{t["aiSummary"]}</p>{conversation(lang)}{cta}
           <div class="narrow"><h2>{t["qai"]}</h2>
           <p>{s["ai"]}</p><p>{t["setup"]}</p></div>{privacy_notice}
-          {prompt_panel(t)}{gallery}
+          {prompt_panel(t, lang)}{gallery}
           <div class="narrow"><h2>{t["privacy"]}</h2><p>{t["permission"]}</p>
           <a href="{url(lang,'privacy')}">{t["privacy"]} →</a>
           <h2>{t["qmeter"]}</h2><p>{t["metering"]}</p>{rules}
           <a href="{url(lang,'pricing')}">{t["pricing"]} →</a>
-          <h2>mailarchive_pro · MCP</h2><dl class="tool-list">{groups}</dl></div></article>
+          <h2 id="ai-tools">mailarchive_pro · MCP</h2><dl class="tool-list">{groups}</dl></div></article>
           {desktop}{tools}'''
     elif page in guides:
         title = f'{guide_title(page)} | MailArchive Pro'
@@ -393,7 +398,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=demo21"><script defer src="/assets/site.js?v=demo21"></script>
+<link rel="stylesheet" href="/assets/site.css?v=prompts22"><script defer src="/assets/site.js?v=demo21"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{holiday}{body}</main>{footer}</body></html>'''

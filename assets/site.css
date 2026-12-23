@@ -139,12 +139,18 @@ figure.conversation{width:min(850px,100%);margin:30px auto 0;text-align:left;ove
 .choices button,.copy{border-radius:10px;padding:8px 12px;line-height:1.45;font-weight:550;font-size:14px;color:#bac7df}
 .choices button:hover,.copy:hover{color:#fff;background:#ffffff12}
 .choices button[aria-pressed=true]{background:#38518a88;color:#edf5ff}
-.sample{padding:24px 28px 14px}
+.examples-hint{padding:18px 28px 0;font-size:14px;line-height:1.65;color:#b5c3dc}
+.examples-hint b{color:#d2e4ff;font-weight:600}
+.sample{padding:18px 28px 16px}
 .sample blockquote{margin:0 0 22px;font-size:clamp(17px,1.6vw,20px);color:#f5f8ff;line-height:1.6;overflow-wrap:anywhere}
 .trace{flex-wrap:wrap;gap:8px;font-size:13px;color:#a6dfff}
 .trace span{font-size:12px;letter-spacing:.09em;font-weight:680;margin-right:6px}
 .trace code,.tool-list code{padding:5px 9px;background:#070d1f99;border:1px solid #ffffff14;border-radius:7px;color:#b6daff;overflow-wrap:anywhere}
-.copy{margin:0 14px 12px auto;color:var(--blue);max-width:90%}
+.sample-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:0 16px 12px 28px;font-size:14px;font-weight:550;color:var(--blue)}
+.sample-actions a{display:inline-flex;align-items:center;gap:6px;padding:8px 0}
+.sample-actions a:hover{text-decoration:underline;text-underline-offset:4px;color:white}
+.sample-actions a svg{width:16px}
+.copy{margin-left:auto;color:var(--blue)}
 .copy svg{width:16px;height:16px;flex-shrink:0}
 .data-note{max-width:850px;margin:24px auto;text-align:left;padding:2px 0 2px 18px;border-left:3px solid #79d9c7}
 .data-note b{display:block;color:#c8f4eb;font-size:16px}
@@ -160,6 +166,7 @@ figure.conversation{width:min(850px,100%);margin:30px auto 0;text-align:left;ove
 #show{width:fit-content;margin:auto;color:var(--blue);font-weight:600}
 .showcase figure{margin-top:26px}
 .ai-guide h1,.ai-guide h2,.ai-guide p{overflow-wrap:anywhere}
+#ai-tools{scroll-margin-top:30px}
 .tool-list{margin:0}
 .tool-list dt{font-weight:620;margin:22px 0 8px}
 .tool-list dd{display:flex;gap:6px;flex-wrap:wrap;margin:0;font-size:14px}
@@ -170,7 +177,10 @@ figure.conversation{width:min(850px,100%);margin:30px auto 0;text-align:left;ove
   .sample{padding:18px 16px 12px}
   .choices button{padding:8px;font-size:13px}
   .trace{font-size:12px}
-  .copy{margin:0 6px 8px auto}
+  .examples-hint{padding:14px 16px 0}
+  .sample-actions{padding:0 8px 8px 16px;gap:0 8px}
+  .sample-actions,.copy{font-size:13px}
+  .copy{padding-inline:8px}
 }
 article{text-align:center;padding-top:64px}
 .hero h1{font-size:min(5.7vw,82px);margin:0 auto 16px;font-weight:660;letter-spacing:-.068em;line-height:1.1}

@@ -174,6 +174,11 @@ async function test() {
       await p.goto(base+path);
       await p.locator('.more-prompts summary').click();
       const panel=p.locator('.examples');
+      assert.equal(await p.locator('.more-prompts summary').textContent(),t.examples);
+      assert.equal(await panel.locator('.examples-hint').textContent(),t.examplesLead+' '+t.examplesHint);
+      const catalog = panel.locator('.sample-actions a');
+      assert.equal(await catalog.textContent(),t.allAiTools.replace('{count}','19'));
+      assert.equal(await catalog.getAttribute('href'),path+'ai-mcp/#ai-tools');
       for (const [index,op] of ['search_attachments','search_messages','find_duplicate_attachments'].entries()){
         await panel.locator('.choices button').nth(index).click();
         assert.equal(await panel.locator('.sample:visible blockquote').textContent(),t['prompt'+(index+1)]);
@@ -233,6 +238,10 @@ async function test() {
       assert(!await p.isVisible('dialog'));
       await p.click('.faq details:first-of-type summary');
       assert(await p.isVisible('.faq details[open] p'));
+      await catalog.click();
+      await p.waitForURL(base+path+'ai-mcp/#ai-tools');
+      assert.equal(await p.locator('#ai-tools + .tool-list code').count(),19);
+      assert.equal(await p.locator('.sample-actions a').getAttribute('href'),path+'ai-mcp/#ai-tools');
     }
     await p.setViewportSize({width:390,height:844});
     await p.emulateMedia({reducedMotion:'reduce'});
