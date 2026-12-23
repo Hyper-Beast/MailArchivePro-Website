@@ -49,22 +49,7 @@ summary::-webkit-details-marker{display:none}
 .primary{background:linear-gradient(115deg,#2576fc,#5152ea);box-shadow:inset 0 1px 0 #ffffff40,0 5px 30px #305bff3d;border-color:#81aaff80;color:white}
 .secondary,.round{background:#141c30ab;border:1px solid #ffffff3d;backdrop-filter:blur(12px)}
 .secondary:hover,.round:hover{background:#2b395ccc;border-color:#ffffff80}
-.holiday:not([hidden]){width:min(750px,92%);margin:24px auto 0}
-.holiday a{display:flex;align-items:center;gap:18px;padding:9px 22px 9px 18px;text-align:left;border:1px solid #ffbe8366;border-radius:20px;
-  background:radial-gradient(ellipse 16% 150% at 8% 88%,#ff73573d,transparent),radial-gradient(ellipse 55% 150% at 88% 0%,#9f30663b,transparent),linear-gradient(110deg,#3a1e32,#1b162d 57%,#2f1b37);
-  box-shadow:0 8px 32px #09051954,inset 0 1px #ffe9c313;color:#fff6ec;line-height:1.32}
-.holiday a:hover{transform:translateY(-2px);border-color:#ffc48d}
-.holiday img{flex:none;filter:drop-shadow(0 3px 6px #31041777)}
-.occasion{margin-right:auto}
-.occasion b{font-size:clamp(17px,2vw,21px);font-weight:680;letter-spacing:-.025em;text-wrap:balance}
-.occasion time{display:block;margin-top:5px;font-size:13px;color:#e8cedb}
-.offer{text-align:right;white-space:nowrap}
-.offer span{display:block;font-size:13px;color:#ffe2af;font-weight:550}
-.offer del{font-size:14px;color:#cfbaca;text-decoration-thickness:1.5px;vertical-align:2px}
-.offer b{margin-left:4px;font-size:26px;color:#ffe09c;letter-spacing:-.045em}
-.holiday .i-external{width:34px;height:34px;padding:7px;border-radius:50%;background:#ffdaa0;color:#441b2a;stroke-width:2.2}
-.holiday:not([hidden])+.hero{padding-top:30px}
-.holiday:not([hidden])+.pricing{padding-top:50px}
+.offer-end:not([hidden]){display:block;margin:14px 0 0;color:#ffda96;font-size:14px;font-weight:560;text-wrap:balance}
 .lifetime,tbody td.paid-unlimited{color:#ffda96;font-weight:750}
 .lifetime{white-space:nowrap}
 .deal:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:6px;margin:7px auto 0}
@@ -78,21 +63,6 @@ tbody td.included{color:#74e5c4;font-size:19px;font-weight:700;line-height:1}
 .ai-info{display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px;width:26px;height:26px;border:1px solid #91b9f98c;background:#1e3054;color:#d3e6ff;border-radius:50%;font:bold 16px Georgia,serif}
 .ai-info:is(:hover,:focus-visible,[aria-expanded=true]){background:#b4d7ff;color:#10172d}
 #ai-fees{position:absolute;z-index:1;left:8px;bottom:calc(100% - 8px);width:min(390px,84vw);padding:14px 16px;background:#203155;color:#f4f7ff;box-shadow:0 8px 30px #0008;border-radius:12px;border:1px solid #526e9d;font-size:14px;font-weight:450;line-height:1.6;text-wrap:pretty}
-@media(max-width:680px){
-  .holiday:not([hidden]){margin-top:16px;max-width:480px}
-  .holiday a{display:grid;grid-template-columns:46px minmax(0,1fr) 27px;gap:10px;padding:12px 15px;border-radius:16px}
-  .holiday img{width:46px;height:46px}
-  .occasion{grid-column:2/-1}
-  .occasion b{font-size:16px}
-  .occasion time{font-size:12px;margin-top:3px}
-  .offer{display:flex;align-items:center;gap:7px;text-align:left;grid-column:1/3;border-top:1px solid #ffdfbd26;padding-top:8px}
-  .offer span{margin-right:auto;white-space:normal;font-size:12px;text-wrap:balance}
-  .offer del{font-size:12px}
-  .offer b{font-size:21px;margin-left:0}
-  .holiday .i-external{width:27px;height:27px;padding:5px;margin-top:8px}
-  .holiday:not([hidden])+.hero{padding-top:24px}
-  .holiday:not([hidden])+.pricing{padding-top:32px}
-}
 .hero{text-align:center;padding-top:clamp(38px,3.6vw,54px)}
 .nav-mcp{color:#8bdeff;font-weight:650}
 .edition{display:inline-block;margin:0 auto 14px;color:#98cdff;font-size:14px;font-weight:620;letter-spacing:.07em}

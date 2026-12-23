@@ -254,22 +254,13 @@ def render(lang, page):
     offline = '\n\n'.join((s['offline'], t['aiData'], t['permission']))
     intro = f'<span class="edition">MailArchive Pro 2.0 · {t["aiSearch"]}</span>'
     ai_link = f'<a class="btn secondary" href="{url(lang,"ai")}">{icon("ai")}{t["ai"]}</a>'
-    holiday = ''
-    if page in ('home', 'pricing'):
-        holiday = f'''<aside class="holiday wrap" hidden>
-          <a {store_link} title="{t["get"]}">
-            <img src="/assets/gift.svg" width="66" height="64" alt="">
-            <span class="occasion"><b>{t["holiday"]}</b>
-              <time datetime="{HOLIDAY_END}" data-label="{t["holidayEnd"]}"></time></span>
-            <span class="offer"><span>{t["holidayPlan"]}</span><del>{PRICE}</del> <b>{HOLIDAY_PRICE}</b></span>
-            {icon("external")}
-          </a></aside>'''
     price = f'''<section class="narrow pricing">{intro if page == "pricing" else ""}{heading(t["pricing"])}
       <p>{s["reading"]}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
       <th>{t["free"]}<strong>US$0</strong></th><th>{t["paid"]}
       <span class="deal" hidden><span>{t["saleBadge"]}</span><del>{PRICE}</del></span>
       <strong class="lifetime">{PRICE}</strong><small>{t["holidayPlan"]}</small></th></tr></thead>
-      <tbody>{rows}</tbody></table></div>{rules}
+      <tbody>{rows}</tbody></table></div>
+      <time class="offer-end" datetime="{HOLIDAY_END}" data-label="{t["holidayEnd"]}" hidden></time>{rules}
       <p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>
       <a class="btn primary" {store_link}>{icon("windows")}{t["freeGet"]}</a>
       <p class="install-note">{t["inApp"]}</p></section>'''
@@ -408,10 +399,10 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=plans23"><script defer src="/assets/site.js?v=plans23"></script>
+<link rel="stylesheet" href="/assets/site.css?v=deadline23"><script defer src="/assets/site.js?v=deadline23"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
-{header}<main>{holiday}{body}</main>{footer}</body></html>'''
+{header}<main>{body}</main>{footer}</body></html>'''
 
 
 def brief(lang):
@@ -442,7 +433,7 @@ def build():
         for n in range(1, len(media[lang]['captions']) + 1):
             key = f'assets/{lang}-{n}.webp'
             files[key] = (ROOT / key).read_bytes()
-    for name in ('site.css', 'site.js', 'gift.svg', 'icon.png', 'inter.woff2', 'Inter-LICENSE.txt'):
+    for name in ('site.css', 'site.js', 'icon.png', 'inter.woff2', 'Inter-LICENSE.txt'):
         files['assets/' + name] = (ROOT / 'assets' / name).read_bytes()
     files['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {HOST}/sitemap.xml\n'
     files['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(links) + '\n</urlset>'

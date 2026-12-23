@@ -189,7 +189,7 @@ if ($('#screenshots')) gallery();
 function holidayOffer() {
   const {start, end, sale} = document.body.dataset;
   const from = Date.parse(start), until = Date.parse(end);
-  const banner = $('.holiday');
+  const time = $('.offer-end');
   const price = $('.lifetime');
   const note = $('.pricing .note');
   const regularPrice = price?.textContent;
@@ -211,16 +211,15 @@ function holidayOffer() {
     if (show !== active) {
       active = show;
       if (paid) schema.textContent = show ? JSON.stringify(data) : original;
-      if (banner) {
+      if (time) {
         if (show) {
-          const time = banner.querySelector('time');
           const date = new Intl.DateTimeFormat(document.documentElement.lang, {
             year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit',
             timeZoneName:'shortOffset'
           }).format(until);
           time.textContent = time.dataset.label.replace('{date}', date);
         }
-        banner.hidden = !show;
+        time.hidden = !show;
         $('.deal').hidden = !show;
         price.textContent = show ? sale : regularPrice;
         note.textContent = show ? note.dataset.holiday : regularNote;
