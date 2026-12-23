@@ -79,4 +79,4 @@ Workers Builds uses the repository root and the production branch `main`. Set th
 
 To check the deployment locally after building, run `npx wrangler deploy --name mailarchivepro-preview --assets ./dist --dry-run`. For a manual Cloudflare Pages upload, use the generated `build/mailarchivepro-site.zip`.
 
-The screenshots use synthetic sample data. Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).
+Each locale has 16 lossless WebP screenshots captured with synthetic data in the 2.0 development host. The captions in `media.json` follow the numeric filenames. The separate [animated AI example](https://mailarchivepro.kirin.work/#ai-demo) uses the fictional conversation in `demo.json`. The full text is available without JavaScript and with reduced motion enabled. Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).

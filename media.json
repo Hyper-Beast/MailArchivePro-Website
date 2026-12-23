@@ -2,7 +2,7 @@
   "en-US": {
     "short": "Find and save mailbox attachments. Read OST, PST, MSG and EML locally. OST to PST conversion and PST repair are permanently free.",
     "captions": [
-      "Open a mailbox, read a message or choose a free tool",
+      "Open mail, search multiple mailboxes or choose a conversion or PST tool",
       "Find attachments across a mailbox, with file names, message subjects and full sender addresses",
       "Combine wildcard searches with multiple file types, folder, sender, subject and date filters",
       "Save selected attachments with custom names and folders, and skip files with identical content",
@@ -11,13 +11,19 @@
       "Export this folder as EML or MSG, with the option to include subfolders",
       "Convert an OST to a new PST for free and review the conversion report",
       "See which messages can be recovered before saving a new PST",
-      "Expand search options to filter by sender, date or attachment name, or reuse a saved search"
+      "Expand search options to filter by sender, date or attachment name, or reuse a saved search",
+      "Search messages across two mailboxes and see which file each result came from",
+      "Find PDF attachments across mailboxes with a saved search",
+      "Split a PST by month, year, date range, folder or size",
+      "Merge PSTs, combine matching folders and skip duplicate messages",
+      "Choose folders or filter by sender, keyword and date when converting OST to PST",
+      "Connect an AI client and try a follow-up question in the built-in guide"
     ]
   },
   "zh-CN": {
     "short": "集中查找和保存邮箱附件，在本机阅读 OST、PST、MSG 和 EML。OST 转 PST 与 PST 修复均永久免费。",
     "captions": [
-      "从主页打开邮箱、阅读单封邮件，或进入两项免费工具",
+      "打开邮件、跨邮箱搜索，或选择转换、修复、拆分与合并工具",
       "集中查看整箱附件，同时显示文件名、邮件标题和完整发件人邮箱",
       "组合通配符、多种文件类型、文件夹、发件人、标题与日期筛选",
       "批量保存勾选的附件，自定义文件名及目录，并跳过内容相同的文件",
@@ -26,13 +32,19 @@
       "导出当前文件夹的邮件，可选「包含子文件夹」",
       "免费将 OST 转为新 PST，完成后可查看转换报告",
       "查看扫描结果，将已确认的邮件按可验证的目录层级另存为新 PST",
-      "展开搜索选项，按发件人、日期或附件文件名筛选，也可使用常用搜索"
+      "展开搜索选项，按发件人、日期或附件文件名筛选，也可使用常用搜索",
+      "跨邮箱查询邮件，查看每封邮件所属的邮箱和文件夹",
+      "复用已保存的搜索条件，同时查找多个邮箱里的 PDF 附件",
+      "按月拆分 PST，也可按年、日期范围、文件夹或大小拆分",
+      "合并多个 PST，可合并同路径文件夹并跳过重复邮件",
+      "选择性转换 OST，按文件夹、发件人、关键词或日期筛选要写入 PST 的邮件",
+      "在「MCP 服务」中连接 AI 客户端，参考内置示例查邮件、追问报价"
     ]
   },
   "zh-TW": {
     "short": "集中尋找與儲存信箱附件，在本機閱讀 OST、PST、MSG 與 EML。OST 轉 PST 與 PST 修復皆永久免費。",
     "captions": [
-      "從首頁開啟信箱、閱讀單封郵件，或選用兩項免費工具",
+      "開啟郵件、跨信箱搜尋，或選擇轉換、修復、分割與合併工具",
       "集中查看整個信箱的附件，同時顯示檔名、郵件主旨及完整寄件者信箱",
       "組合萬用字元、多種檔案類型、資料夾、寄件者、主旨與日期篩選",
       "批次儲存勾選的附件、自訂檔名及資料夾，並略過內容相同的檔案",
@@ -41,13 +53,19 @@
       "匯出目前資料夾的郵件，可選擇包含子資料夾",
       "免費將 OST 轉為新 PST，完成後可查看轉換報告",
       "查看掃描結果，將已確認的郵件依可驗證的資料夾階層另存為新 PST",
-      "展開搜尋選項，依寄件者、日期或附件檔名篩選，也可使用常用搜尋"
+      "展開搜尋選項，依寄件者、日期或附件檔名篩選，也可使用常用搜尋",
+      "跨信箱搜尋郵件，查看各封郵件所屬的信箱與資料夾",
+      "重複使用已儲存的搜尋條件，在多個信箱中尋找 PDF 附件",
+      "按月分割 PST，也可依年份、日期範圍、資料夾或大小分割",
+      "合併多個 PST，可合併相同路徑的資料夾並略過重複郵件",
+      "選擇性轉換 OST，依資料夾、寄件者、關鍵字或日期篩選要寫入 PST 的郵件",
+      "在「MCP 服務」中連接 AI 用戶端，參考內建範例搜尋郵件、追問報價"
     ]
   },
   "ja-JP": {
     "short": "メールボックスの添付ファイルをまとめて検索・保存。OST、PST、MSG、EML をローカルで閲覧できます。OST から PST への変換と PST 修復はずっと無料です。",
     "captions": [
-      "ホームからメールボックスや個別のメールを開く、または無料ツールを選ぶ",
+      "メールを開く、複数のメールボックスを検索する、変換や PST のツールを選ぶ",
       "ファイル名、メールの件名、差出人のメールアドレスを添付ファイル一覧で確認",
       "ワイルドカードと複数形式、フォルダー、差出人、件名、日付の条件を組み合わせて検索",
       "名前やフォルダーを指定して添付ファイルを一括保存し、内容が同じファイルを除外",
@@ -56,13 +74,19 @@
       "現在のフォルダーを書き出し、必要に応じてサブフォルダーも含める",
       "OST を新しい PST に無料で変換し、結果レポートを確認",
       "復元可能なメールの件数を確認してから、新しい PST に保存",
-      "検索オプションを開き、差出人、日付、添付ファイル名で絞り込む。保存した検索条件も利用可能"
+      "検索オプションを開き、差出人、日付、添付ファイル名で絞り込む。保存した検索条件も利用可能",
+      "複数のメールボックスを検索し、メールの保存先を確認",
+      "保存した検索条件で複数のメールボックスから PDF 添付ファイルを検索",
+      "PST を月、年、期間、フォルダー、サイズで分割",
+      "同じパスのフォルダーをまとめ、重複メールを除外して PST を結合",
+      "フォルダー、差出人、キーワード、日付で絞り込んで OST を PST に変換",
+      "AI クライアントの接続方法と追加の質問例をガイドで確認"
     ]
   },
   "fr-FR": {
     "short": "Retrouvez et enregistrez les pièces jointes. Lisez OST, PST, MSG et EML sur votre PC. Conversion OST en PST et réparation de PST toujours gratuites.",
     "captions": [
-      "Ouvrez une boîte aux lettres, lisez un message ou choisissez un outil gratuit",
+      "Ouvrir du courrier, rechercher dans plusieurs boîtes ou choisir un outil PST",
       "Retrouvez les pièces jointes avec leur nom, l’objet du message et l’adresse complète de l’expéditeur",
       "Combinez caractères génériques, types de fichiers, dossier, expéditeur, objet et date",
       "Enregistrez une sélection avec vos noms et dossiers, en ignorant les fichiers de contenu identique",
@@ -71,13 +95,19 @@
       "Exportez le dossier actif et incluez ses sous-dossiers si nécessaire",
       "Convertissez gratuitement un OST en un nouveau PST, puis consultez le rapport",
       "Vérifiez le nombre de messages récupérables avant de les enregistrer dans un nouveau PST",
-      "Affichez les options pour filtrer par expéditeur, date ou nom de pièce jointe, ou réutilisez une recherche enregistrée"
+      "Affichez les options pour filtrer par expéditeur, date ou nom de pièce jointe, ou réutilisez une recherche enregistrée",
+      "Rechercher des messages dans plusieurs boîtes et retrouver leur dossier d’origine",
+      "Retrouver des pièces jointes PDF dans plusieurs boîtes avec une recherche enregistrée",
+      "Fractionner un PST par mois, année, période, dossier ou taille",
+      "Fusionner les PST, regrouper les dossiers de même chemin et ignorer les doublons",
+      "Filtrer par dossier, expéditeur, mot-clé ou date avant de convertir un OST en PST",
+      "Connecter un client IA et essayer les questions de suivi du guide"
     ]
   },
   "it-IT": {
     "short": "Trova e salva gli allegati della casella. Leggi OST, PST, MSG ed EML sul PC. Conversione OST in PST e riparazione PST gratuite per sempre.",
     "captions": [
-      "Apri una casella di posta, leggi un messaggio o scegli uno strumento gratuito",
+      "Apri la posta, cerca in più caselle o scegli uno strumento per i PST",
       "Trova gli allegati con nome file, oggetto e indirizzo completo del mittente",
       "Combina caratteri jolly, tipi di file, cartella, mittente, oggetto e data",
       "Salva gli allegati selezionati con nomi e cartelle personalizzati, saltando i file identici",
@@ -86,13 +116,19 @@
       "Esporta la cartella corrente e, se vuoi, includi le sottocartelle",
       "Converti gratuitamente un OST in un nuovo PST e consulta il rapporto",
       "Controlla quanti messaggi sono recuperabili prima di salvarli in un nuovo PST",
-      "Apri le opzioni per filtrare per mittente, data o nome dell’allegato, oppure riutilizza una ricerca salvata"
+      "Apri le opzioni per filtrare per mittente, data o nome dell’allegato, oppure riutilizza una ricerca salvata",
+      "Cerca messaggi in più caselle e controlla la cartella di origine",
+      "Trova allegati PDF in più caselle con una ricerca salvata",
+      "Dividi un PST per mese, anno, periodo, cartella o dimensione",
+      "Unisci i PST, raggruppa le cartelle con lo stesso percorso ed escludi i duplicati",
+      "Filtra per cartella, mittente, parola chiave o data prima di convertire da OST a PST",
+      "Collega un client IA e prova le domande di approfondimento della guida"
     ]
   },
   "es-ES": {
     "short": "Encuentra y guarda adjuntos del buzón. Lee OST, PST, MSG y EML en tu PC. Conversión de OST a PST y reparación de PST gratis para siempre.",
     "captions": [
-      "Abre un buzón o un mensaje, o elige una herramienta gratuita",
+      "Abre el correo, busca en varios buzones o elige una herramienta para PST",
       "Encuentra adjuntos con su nombre, el asunto del mensaje y la dirección completa del remitente",
       "Combina comodines, tipos de archivo, carpeta, remitente, asunto y fecha",
       "Guarda una selección con nombres y carpetas personalizados y omite archivos de contenido idéntico",
@@ -101,13 +137,19 @@
       "Exporta la carpeta actual y elige si quieres incluir las subcarpetas",
       "Convierte gratis un OST en un PST nuevo y consulta el informe",
       "Comprueba cuántos mensajes se pueden recuperar antes de guardarlos en un PST nuevo",
-      "Abre las opciones para filtrar por remitente, fecha o nombre del adjunto, o reutiliza una búsqueda guardada"
+      "Abre las opciones para filtrar por remitente, fecha o nombre del adjunto, o reutiliza una búsqueda guardada",
+      "Busca mensajes en varios buzones y consulta su carpeta de origen",
+      "Encuentra adjuntos PDF en varios buzones con una búsqueda guardada",
+      "Divide un PST por mes, año, intervalo de fechas, carpeta o tamaño",
+      "Combina los PST, agrupa carpetas con la misma ruta y omite mensajes duplicados",
+      "Filtra por carpeta, remitente, palabra clave o fecha antes de convertir OST a PST",
+      "Conecta un cliente de IA y prueba las preguntas de seguimiento de la guía"
     ]
   },
   "de-DE": {
     "short": "Postfachanhänge finden und speichern. OST, PST, MSG und EML lokal lesen. OST-zu-PST-Konvertierung und PST-Reparatur bleiben kostenlos.",
     "captions": [
-      "Postfach oder Nachricht öffnen oder ein kostenloses Werkzeug auswählen",
+      "E-Mails öffnen, mehrere Postfächer durchsuchen oder ein PST-Werkzeug wählen",
       "Postfachanhänge mit Dateinamen, Nachrichtenbetreff und vollständiger Absenderadresse finden",
       "Platzhalter, mehrere Dateitypen, Ordner, Absender, Betreff und Datum kombinieren",
       "Ausgewählte Anhänge mit eigenen Namen und Ordnern speichern und inhaltsgleiche Dateien überspringen",
@@ -116,13 +158,19 @@
       "Aktuellen Ordner exportieren und bei Bedarf Unterordner einbeziehen",
       "OST kostenlos in eine neue PST-Datei konvertieren und den Bericht ansehen",
       "Vor dem Speichern in einer neuen PST-Datei sehen, wie viele Nachrichten wiederherstellbar sind",
-      "Suchoptionen öffnen, nach Absender, Datum oder Anhangnamen filtern oder eine gespeicherte Suche verwenden"
+      "Suchoptionen öffnen, nach Absender, Datum oder Anhangnamen filtern oder eine gespeicherte Suche verwenden",
+      "Nachrichten in mehreren Postfächern suchen und ihren Speicherort sehen",
+      "Mit einer gespeicherten Suche PDF-Anhänge in mehreren Postfächern finden",
+      "PST nach Monat, Jahr, Zeitraum, Ordner oder Größe teilen",
+      "PST-Dateien zusammenführen, gleiche Ordnerpfade vereinen und doppelte Nachrichten überspringen",
+      "OST nach Ordner, Absender, Stichwort und Datum filtern und in PST konvertieren",
+      "KI-Client verbinden und Folgefragen anhand der Beispiele ausprobieren"
     ]
   },
   "ko-KR": {
     "short": "사서함의 첨부 파일을 찾고 저장하세요. OST, PST, MSG, EML을 PC에서 읽을 수 있습니다. OST를 PST로 변환하는 기능과 PST 복구는 영구 무료입니다.",
     "captions": [
-      "홈에서 사서함이나 개별 메일을 열거나 무료 도구를 선택하세요",
+      "메일을 열거나 여러 사서함을 검색하고 변환 및 PST 도구 선택",
       "파일 이름, 메일 제목, 보낸 사람의 전체 이메일 주소로 사서함 첨부 파일 확인",
       "와일드카드, 여러 파일 형식, 폴더, 보낸 사람, 제목, 날짜 조건을 함께 적용",
       "선택한 첨부 파일의 이름과 폴더를 지정해 일괄 저장하고 동일한 내용의 파일은 건너뛰기",
@@ -131,13 +179,19 @@
       "현재 폴더를 내보내고 필요하면 하위 폴더도 포함",
       "OST를 새 PST로 무료 변환하고 변환 보고서 확인",
       "검사 결과에서 복구 가능한 메일 수를 확인한 뒤 새 PST로 저장",
-      "검색 옵션을 열어 보낸 사람, 날짜, 첨부 파일 이름으로 찾거나 저장한 검색 조건 다시 사용"
+      "검색 옵션을 열어 보낸 사람, 날짜, 첨부 파일 이름으로 찾거나 저장한 검색 조건 다시 사용",
+      "여러 사서함에서 메일을 검색하고 원본 사서함과 폴더 확인",
+      "저장한 검색 조건으로 여러 사서함에서 PDF 첨부 파일 찾기",
+      "월, 연도, 날짜 범위, 폴더 또는 크기별로 PST 분할",
+      "같은 경로의 폴더를 합치고 중복 메일을 건너뛰며 PST 병합",
+      "폴더, 보낸 사람, 키워드 또는 날짜로 필터링하여 OST를 PST로 선택 변환",
+      "AI 클라이언트 연결 방법과 후속 질문 예시를 가이드에서 확인"
     ]
   },
   "pt-BR": {
     "short": "Encontre e salve anexos da caixa de correio. Leia OST, PST, MSG e EML no PC. Conversão de OST em PST e reparo de PST gratuitos para sempre.",
     "captions": [
-      "Abra uma caixa de correio ou uma mensagem, ou escolha uma ferramenta gratuita",
+      "Abra o e-mail, pesquise em várias caixas ou escolha uma ferramenta de PST",
       "Encontre anexos com nome do arquivo, assunto da mensagem e endereço completo do remetente",
       "Combine curingas, tipos de arquivo, pasta, remetente, assunto e data",
       "Salve uma seleção com nomes e pastas personalizados, ignorando arquivos de conteúdo idêntico",
@@ -146,7 +200,13 @@
       "Exporte a pasta atual e escolha se deseja incluir as subpastas",
       "Converta um OST em um novo PST gratuitamente e consulte o relatório",
       "Confira quantas mensagens podem ser recuperadas antes de salvá-las em um novo PST",
-      "Abra as opções para filtrar por remetente, data ou nome do anexo, ou reutilize uma pesquisa salva"
+      "Abra as opções para filtrar por remetente, data ou nome do anexo, ou reutilize uma pesquisa salva",
+      "Busque mensagens em várias caixas e confira a pasta de origem",
+      "Encontre anexos PDF em várias caixas com uma pesquisa salva",
+      "Divida um PST por mês, ano, intervalo de datas, pasta ou tamanho",
+      "Mescle arquivos PST, agrupe pastas com o mesmo caminho e ignore mensagens duplicadas",
+      "Filtre por pasta, remetente, palavra-chave ou data antes de converter OST em PST",
+      "Conecte um cliente de IA e teste as perguntas de acompanhamento do guia"
     ]
   }
 }

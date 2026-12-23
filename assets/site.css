@@ -84,6 +84,41 @@ main:has(.holiday:not([hidden])) .lifetime{color:#ffda96}
 .hero{text-align:center;padding-top:clamp(38px,3.6vw,54px)}
 .nav-mcp{color:#8bdeff;font-weight:650}
 .edition{display:inline-block;margin:0 auto 14px;color:#98cdff;font-size:14px;font-weight:620;letter-spacing:.07em}
+figure.conversation{width:min(850px,100%);margin:30px auto 0;text-align:left;overflow-wrap:anywhere}
+.chat{border-radius:22px;overflow:hidden;background:linear-gradient(125deg,#131e35,#0d1426 52%,#151830);border:1px solid #86a8ee59;box-shadow:0 20px 65px #02051566}
+.chat-bar,.chat-bar b,.chat-bar button,.source{display:flex;align-items:center;gap:9px}
+.chat-bar{padding:11px 24px;min-height:58px;border-bottom:1px solid var(--line);justify-content:space-between;font-size:14px}
+.chat-bar b{color:#b8dffe}
+.chat-bar button{font-size:14px;font-weight:560;color:#c2d6fe;border-radius:9px;padding:6px 12px;background:#adcfff12;flex:none}
+.chat-bar button[hidden]{display:none}
+.chat-bar button:hover{background:#adcfff25}
+.chat-bar button:before{content:'';height:12px;width:4px;border-inline:3px solid}
+[data-state=resume] .chat-bar button:before{width:0;height:0;border:7px solid transparent;border-left:10px solid currentColor;border-right:none}
+[data-state=replay] .chat-bar button:before{content:'↻';font-size:20px;line-height:1;width:auto;height:auto;border:0}
+.chat-flow{padding:24px 30px;display:grid;gap:20px;line-height:1.65;font-size:clamp(15px,1.35vw,17px)}
+.ask{justify-self:end;max-width:85%;padding:11px 17px;background:#283b65;color:#f6f9ff;border-radius:18px 18px 4px 18px}
+.reply{position:relative;padding-left:34px;color:#e2eaff}
+.reply>svg{position:absolute;left:0;top:3px;color:#90dfff}
+.reply [data-until]{position:absolute;opacity:0;color:#9adaff}
+.reply ol{margin:6px 0 0;padding:0;list-style-position:inside}
+.reply li::marker{font-weight:600;color:#95befc}
+.answer strong{color:#7aeace;display:inline;font-size:1.07em;letter-spacing:0;white-space:nowrap}
+.ask,.answer{text-wrap:pretty}
+.reply>span[data-at]{position:absolute;left:0;top:3px;color:#90dfff}
+.source{margin-top:10px;flex-wrap:wrap;color:#abbdd9;font-size:14px}
+.source b{font-size:10px;letter-spacing:.04em;background:#fe888522;color:#ffaaa5;border-radius:4px;padding:1px 5px}
+.source span{color:#9fd4ff}
+.playhead{height:3px;transform-origin:left;background:linear-gradient(90deg,#77d9ff,#9984ff)}
+.conversation figcaption{margin-top:12px;text-align:center;font-size:13px;line-height:1.6;min-height:0}
+.ai-guide .conversation{margin-bottom:24px}
+@media(max-width:600px){
+  .chat-bar{padding:9px 12px}
+  .chat-bar button{padding:6px 8px}
+  .chat-flow{padding:16px 13px;gap:15px}
+  .ask{max-width:96%;padding:9px 13px}
+  .reply{padding-left:23px}
+  .reply svg{width:16px}
+}
 .examples{width:min(850px,100%);margin:36px auto 0;text-align:left;border:1px solid #88acf356;border-radius:22px;background:linear-gradient(115deg,#141e36f2,#10122af2);box-shadow:0 18px 72px #01041555;overflow:hidden}
 .sample-bar,.sample-bar b,.choices,.trace,.copy,#show{display:flex;align-items:center;gap:10px}
 .sample-bar{flex-wrap:wrap;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--line);font-size:14px}
@@ -149,6 +184,7 @@ figure{position:relative;max-width:1000px;margin:56px auto 0;scroll-margin-top:4
 .dots button:before{content:'';width:7px;height:7px;border-radius:20px;background:#52617b;transition:width .2s}
 .dots button[aria-pressed=true]:before{width:23px;background:#96baff}
 .dots button:hover:before{background:white}
+#screenshots figcaption b{color:#c1d7ff;font-weight:550;margin-right:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
 figcaption{font-size:15px;color:#adb8cf;min-height:3.2em;margin:auto;max-width:720px;position:relative;text-wrap:balance}
 dialog{background:transparent;border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
 dialog::backdrop{background:#04060df5}
@@ -307,8 +343,11 @@ footer img{width:31px;height:31px}
   dialog .previous,dialog .next{top:auto;bottom:12px}
   dialog .previous{left:5%}dialog .next{right:5%}
   .viewport{inset:60px 2%}
-  .dots{margin:17px auto 12px}
-  .dots button{width:26px}
+  .dots{margin:17px 40px 12px}
+  .dots button{flex:1;max-width:26px;min-width:0}
+  .dots button:before{width:5px;height:5px}
+  .dots button[aria-pressed=true]:before{width:min(12px,90%);height:7px}
+  .conversation figcaption{text-align:left}
   figcaption{font-size:13px}
   main section{padding-top:66px}
   .cards{grid-template-columns:1fr;gap:12px;margin-top:26px}

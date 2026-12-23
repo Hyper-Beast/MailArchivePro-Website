@@ -69,6 +69,65 @@ function prompts(panel) {
 }
 document.querySelectorAll('.examples').forEach(prompts);
 
+// The complete fictional conversation is readable even without animation or JS.
+function conversation(panel) {
+  const control = panel.querySelector('button');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 8500;
+  let tracks = [], paused = false, visible = false;
+  function state(mode) {
+    panel.dataset.state = mode;
+    control.textContent = control.dataset[mode];
+    control.hidden = false;
+  }
+  function finish() {
+    for (const track of tracks) track.cancel();
+    tracks = [];
+    state('replay');
+  }
+  function sync() {
+    if (!tracks.length) return;
+    for (const track of tracks) {
+      if (track.playState === 'finished') continue;
+      if (paused || document.hidden || !visible) track.pause();
+      else track.play();
+    }
+    state(paused ? 'resume' : 'pause');
+  }
+  function play() {
+    paused = false;
+    const progress = panel.querySelector('.playhead').animate(
+      [{transform:'scaleX(0)'},{transform:'scaleX(1)'}], duration);
+    tracks.push(progress);
+    progress.onfinish = finish;
+    for (const el of panel.querySelectorAll('[data-at]')) {
+      tracks.push(el.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+        {delay:Number(el.dataset.at),duration:360,easing:'ease-out',fill:'backwards'}));
+    }
+    for (const el of panel.querySelectorAll('[data-until]')) {
+      const delay = Number(el.dataset.start || 0);
+      tracks.push(el.animate([{opacity:0},{opacity:1,offset:.16},{opacity:1,offset:.84},{opacity:0}],
+        {delay, duration:Number(el.dataset.until)-delay}));
+    }
+    sync();
+  }
+  control.addEventListener('click', () => {
+    if (!tracks.length) play();
+    else { paused = !paused; sync(); }
+  });
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', finish);
+  if (reduced.matches) finish();
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !panel.dataset.state) play();
+    else sync();
+  });
+  observer.observe(panel);
+}
+if ($('.conversation') && 'IntersectionObserver' in window && Element.prototype.animate)
+  conversation($('.conversation'));
+
 function gallery() {
   const dots = [...document.querySelectorAll('.dots button')];
   const dialog = $('dialog');
@@ -85,8 +144,8 @@ function gallery() {
       img.alt = label;
       img.src = dot.dataset.image;
     }
-    $('figcaption').textContent = label;
-    $('.counter').textContent = (current + 1) + ' / ' + dots.length;
+    $('#screenshots figcaption span').textContent = label;
+    $('#screenshots figcaption b').textContent = $('.counter').textContent = (current + 1) + ' / ' + dots.length;
   }
   function open(event) {
     event.preventDefault();

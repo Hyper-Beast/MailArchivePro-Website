@@ -25,7 +25,8 @@ def load(path):
 strings = {p.stem: load(p) for p in sorted((ROOT / 'locales').glob('*.json'))}
 store = load('store.json')
 media = load('media.json')
-assert len(strings) == 10 and strings.keys() == store.keys()
+demos = load('demo.json')
+assert len(strings) == 10 and strings.keys() == store.keys() == media.keys() == demos.keys()
 releases = load('changelog.json')
 assert releases and len({r['version'] for r in releases}) == len(releases)
 for release in releases:
@@ -58,9 +59,9 @@ tool_groups = {
     'jobControl': ('get_job_status', 'get_job_report', 'cancel_job'),
 }
 guides = {
-    'ai': ('ai-mcp', 5, 'ai', ('qai', 'qmeter')),
-    'mailboxes': ('multi-mailbox-search', 10, 'search', ('qmulti', 'qai')),
-    'pstTools': ('free-pst-tools', 9, 'file', ('qpst', 'qrepair')),
+    'ai': ('ai-mcp', 16, 'ai', ('qai', 'qmeter')),
+    'mailboxes': ('multi-mailbox-search', 11, 'search', ('qmulti', 'qai')),
+    'pstTools': ('free-pst-tools', 13, 'file', ('qpst', 'qrepair')),
     'attachments': ('attachment-center', 2, 'link', ('qattachments',)),
     'repair': ('free-pst-repair', 9, 'shield', ('qrepair', 'qrecover')),
     'convert': ('ost-to-pst', 8, 'swap', ('qconvert',)),
@@ -102,6 +103,35 @@ def url(lang, page='home'):
 def numbered_rules(t):
     return '\n'.join(f'{i}. {t["aiSearch" if label == "MCP" else label]} — {t[key]}'
                      for i, (label, _, key) in enumerate(allowances, 1))
+
+
+def conversation(lang):
+    d = {k: escape(v) for k, v in demos[lang].items()}
+    answer = d['answer'].format(quote=f'<b>{d["quote"]}</b>', price=f'<strong>{d["price"]}</strong>')
+    subjects = ''.join(f'<li data-at="{at}">{d[key]}</li>'
+                       for key, at in [('latest', 2000), ('quote', 2400), ('oldest', 2800)])
+    return f'''<figure id="ai-demo" class="conversation" aria-labelledby="demo-title">
+      <div class="chat">
+        <div class="chat-bar"><b id="demo-title">{icon('ai')}{d["title"]}</b>
+          <button hidden type="button" data-pause="{d["pause"]}" data-resume="{d["resume"]}" data-replay="{d["replay"]}"></button>
+        </div>
+        <div class="chat-flow">
+          <div class="ask">{d["ask"]}</div>
+          <div class="reply">{icon("ai")}
+            <span aria-hidden="true" data-until="1450">{d["searching"]}</span>
+            <div data-at="1600">{d["result"]}</div><ol>{subjects}</ol>
+          </div>
+          <div class="ask" data-at="4600">{d["follow"]}</div>
+          <div class="reply"><span data-at="5000">{icon("ai")}</span>
+            <span aria-hidden="true" data-start="5100" data-until="6450">{d["reading"]}</span>
+            <div data-at="6600" class="answer">{answer}</div>
+            <div data-at="7550" class="source">{d["source"]}<b>PDF</b><span>QT-1104.pdf</span></div>
+          </div>
+        </div>
+        <div class="playhead"></div>
+      </div>
+      <figcaption>{d["note"]}</figcaption>
+    </figure>'''
 
 
 def prompt_panel(t):
@@ -173,7 +203,8 @@ def render(lang, page):
       <a href="{REPO}/releases">GitHub Releases {icon('external')}</a>
       <p>{t["warning"]}</p></div></details></div></footer>'''
     first = guides[page][1] if page in guides else 5
-    order = [first] + [i for i in [3, 4, 5, 6, 7, 8, 9, 10, 1, 2] if i != first]
+    order = list(dict.fromkeys([first, 11, 12, 16, 1, 13, 14, 15, *range(2, len(captions)+1)]))
+    assert set(order) == set(range(1, len(captions)+1))
     image = f'/assets/{lang}-{first}.webp'
     dots = ''.join(f'<button data-image="/assets/{lang}-{n}.webp" aria-label="{captions[n-1]}" aria-pressed="{str(n == first).lower()}"></button>' for n in order)
     arrows = ''.join(f'<button class="round {k}" aria-label="{t[k]}">{icon(direction)}</button>'
@@ -181,7 +212,7 @@ def render(lang, page):
     gallery = f'''<figure id="screenshots" aria-label="{t["shots"]}">
        <div class="stage">{arrows}<button class="frame" aria-label="{t["zoom"]}">
        <img class="shot" src="{image}" width="1600" height="900" fetchpriority="high" alt="{captions[first-1]}"><span>{icon('expand')}</span></button></div>
-       <div class="dots">{dots}</div><figcaption aria-live="polite">{captions[first-1]}</figcaption>
+       <div class="dots">{dots}</div><figcaption aria-live="polite"><b>1 / {len(order)}</b> <span>{captions[first-1]}</span></figcaption>
        <dialog aria-label="{t["shots"]}"><button class="round close" aria-label="{t["close"]}">{icon("close")}</button>
        <div class="viewport"><img alt=""></div>{arrows}<span class="counter"></span></dialog></figure>'''
 
@@ -262,7 +293,7 @@ def render(lang, page):
           <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{desc}</p>
           <div class="buttons">{cta}{ai_link}</div>
           <a class="jump-free" href="#free-desktop">{t["freeLabel"]}{icon('down')}</a>
-          {prompt_panel(t)}{privacy_notice}</div>
+          {conversation(lang)}{privacy_notice}{prompt_panel(t)}</div>
           {desktop}<div class="wrap showcase">
           <a href="#screenshots" id="show">{icon("gallery")}{t["shots"]}</a>{gallery}</div>
           {tools}{price}{questions}'''
@@ -273,10 +304,10 @@ def render(lang, page):
             tags = ''.join(f'<code>{name}</code>' for name in names)
             groups += f'<dt>{t.get(key, key)}</dt><dd>{tags}</dd>'
         body = f'''<article class="wrap ai-guide">{intro}<h1>{t["ai"]}</h1>
-          <p>{t["aiSummary"]}</p>{cta}
+          <p>{t["aiSummary"]}</p>{conversation(lang)}{cta}
           <div class="narrow"><h2>{t["qai"]}</h2>
           <p>{s["ai"]}</p><p>{t["setup"]}</p></div>{privacy_notice}
-          {prompt_panel(t)}
+          {prompt_panel(t)}{gallery}
           <div class="narrow"><h2>{t["privacy"]}</h2><p>{t["permission"]}</p>
           <a href="{url(lang,'privacy')}">{t["privacy"]} →</a>
           <h2>{t["qmeter"]}</h2><p>{t["metering"]}</p>{rules}
@@ -301,7 +332,7 @@ def render(lang, page):
             sections += f'<h2>{t[q]}</h2>' + ''.join(f'<p>{p}</p>' for p in paragraphs)
         if page in ('ost', 'pst', 'exporting', 'attachments'):
             sections += f'<p>{t["freeReading"]} {s["purchase"]}</p>'
-        visual = '' if page in ('pstTools','mailboxes') else gallery
+        visual = gallery
         body = f'''<article class="wrap"><h1>{guide_title(page)}</h1><p>{desc}</p>{cta}{visual}
           <div class="narrow">{sections}
           <a href="{url(lang,"pricing")}">{t["pricing"]} →</a></div></article>{tools}'''
@@ -357,7 +388,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=pricing20"><script defer src="/assets/site.js?v=mcp20"></script>
+<link rel="stylesheet" href="/assets/site.css?v=demo20"><script defer src="/assets/site.js?v=demo20"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{holiday}{body}</main>{footer}</body></html>'''

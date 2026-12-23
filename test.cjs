@@ -153,6 +153,8 @@ async function test() {
     }
     const homes = paths.filter(x => x==='/' || /^\/[a-z]{2}-[a-z]{2}\/$/.test(x));
     assert.equal(homes.length, 10);
+    const samples = require('./demo.json');
+    const media = require('./media.json');
     for (const path of homes) {
       const lang = path==='/'?'en-US':path.slice(1,3)+'-'+path.slice(4,6).toUpperCase();
       const t=require('./locales/'+lang+'.json');
@@ -197,18 +199,29 @@ async function test() {
       }
       assert.equal(await p.locator('.faq details').count(),17);
       assert.equal(await p.locator('.pricing tbody tr').count(),10);
-      assert.equal(await p.locator('[data-image]').count(),10);
+      const count = media[lang].captions.length;
+      const shots = await p.locator('[data-image]').evaluateAll(items=>items.map(item=>item.dataset.image));
+      assert.equal(count,16);
+      assert.equal(new Set(shots).size,count);
+      const demo = p.locator('.conversation');
+      const sample = samples[lang];
+      assert.equal(await demo.locator('ol li').count(),3);
+      assert.equal(await demo.locator('ol li').nth(1).textContent(),sample.quote);
+      assert.equal(await demo.locator('.answer').textContent(),
+        sample.answer.replace('{quote}',sample.quote).replace('{price}',sample.price));
+      assert.equal(await demo.locator('figcaption').textContent(),sample.note);
       if (path==='/zh-cn/' || path==='/zh-tw/') {
         assert.match(await p.textContent('.cards'), /全部(转换|轉換)/);
       }
       await p.click('#show');
       assert(await p.isVisible('dialog'));
-      for(let i=0;i<10;i++){
+      for(let i=0;i<count;i++){
         await p.click('dialog .next');
-        await p.locator('.viewport img').evaluate(async img=>{await img.decode();if(img.naturalWidth!==1600)throw Error(img.src)});
+        await p.locator('.viewport img').evaluate(async img=>{await img.decode();if(img.naturalWidth!==1600||img.naturalHeight!==900)throw Error(img.src)});
       }
       await p.keyboard.press('ArrowLeft');
-      assert.equal(await p.textContent('.counter'),'10 / 10');
+      assert.equal(await p.textContent('.counter'),count+' / '+count);
+      assert.equal(await demo.locator('figcaption').textContent(),sample.note);
       await p.click('.viewport img');
       assert(await p.isVisible('.viewport.zoom'));
       await p.keyboard.press('Escape');
@@ -217,6 +230,23 @@ async function test() {
       assert(await p.isVisible('.faq details[open] p'));
     }
     await p.setViewportSize({width:390,height:844});
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.goto(base+'/zh-cn/ai-mcp/');
+    const chat = p.locator('.conversation');
+    const control = chat.getByRole('button');
+    assert.equal(await control.textContent(),samples['zh-CN'].replay);
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    await p.reload();
+    await chat.scrollIntoViewIfNeeded();
+    await p.waitForSelector('.conversation[data-state=pause]');
+    await control.click();
+    assert.equal(await control.textContent(),samples['zh-CN'].resume);
+    await control.click();
+    await p.waitForSelector('.conversation[data-state=replay]',{timeout:12500});
+    await control.click();
+    assert.equal(await control.textContent(),samples['zh-CN'].pause);
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.waitForSelector('.conversation[data-state=replay]');
     await p.goto(base+'/free-pst-repair/');
     await p.click('.languages summary');
     await p.click('.languages a[lang="zh-CN"]');
