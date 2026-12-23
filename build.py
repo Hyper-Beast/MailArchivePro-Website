@@ -106,29 +106,32 @@ def numbered_rules(t):
 
 
 def conversation(lang):
-    d = {k: escape(v) for k, v in demos[lang].items()}
-    answer = d['answer'].format(quote=f'<b>{d["quote"]}</b>', price=f'<strong>{d["price"]}</strong>')
-    subjects = ''.join(f'<li data-at="{at}">{d[key]}</li>'
-                       for key, at in [('latest', 2000), ('quote', 2400), ('oldest', 2800)])
+    sample = demos[lang]
+    d = {k: escape(v) for k, v in sample.items() if k != 'subjects'}
+    titles = list(map(escape, sample['subjects']))
+    answer = d['answer'].format(quote=f'<b>{titles[0]}</b>')
+    subjects = ''.join(f'<li data-at="{2000+i*400}">{icon("mail")}<span>{subject}</span></li>'
+                       for i, subject in enumerate(titles))
     return f'''<figure id="ai-demo" class="conversation" aria-labelledby="demo-title">
       <div class="chat">
-        <div class="chat-bar"><b id="demo-title">{icon('ai')}{d["title"]}</b>
+        <div class="chat-bar"><b id="demo-title">{d["title"]}</b>
           <button hidden type="button" data-pause="{d["pause"]}" data-resume="{d["resume"]}" data-replay="{d["replay"]}"></button>
         </div>
         <div class="chat-flow">
-          <div class="ask">{d["ask"]}</div>
-          <div class="reply">{icon("ai")}
+          <div class="ask">{d["ask"]}<span class="mail-path">{icon("file")}D:\\Mail\\sample.ost</span></div>
+          <div class="reply">
             <span aria-hidden="true" data-until="1450">{d["searching"]}</span>
             <div data-at="1600">{d["result"]}</div><ol>{subjects}</ol>
           </div>
           <div class="ask" data-at="4600">{d["follow"]}</div>
-          <div class="reply"><span data-at="5000">{icon("ai")}</span>
+          <div class="reply">
             <span aria-hidden="true" data-start="5100" data-until="6450">{d["reading"]}</span>
             <div data-at="6600" class="answer">{answer}</div>
-            <div data-at="7550" class="source">{d["source"]}<b>PDF</b><span>QT-1104.pdf</span></div>
+            <div class="quote-line" data-at="7050">{d["item"]} <strong>{d["price"]}</strong></div>
+            <div class="quote-detail" data-at="7500">{d["detail"]}</div>
+            <div data-at="7950" class="source">{d["source"]}{icon("file")}<span>QT-1104.pdf</span></div>
           </div>
         </div>
-        <div class="playhead"></div>
       </div>
       <figcaption>{d["note"]}</figcaption>
     </figure>'''
@@ -293,7 +296,9 @@ def render(lang, page):
           <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{desc}</p>
           <div class="buttons">{cta}{ai_link}</div>
           <a class="jump-free" href="#free-desktop">{t["freeLabel"]}{icon('down')}</a>
-          {conversation(lang)}{privacy_notice}{prompt_panel(t)}</div>
+          {conversation(lang)}
+          <details class="more-prompts"><summary>{t['examples']}{icon('down')}</summary>{prompt_panel(t)}</details>
+          {privacy_notice}</div>
           {desktop}<div class="wrap showcase">
           <a href="#screenshots" id="show">{icon("gallery")}{t["shots"]}</a>{gallery}</div>
           {tools}{price}{questions}'''
@@ -388,7 +393,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=demo20"><script defer src="/assets/site.js?v=demo20"></script>
+<link rel="stylesheet" href="/assets/site.css?v=demo21"><script defer src="/assets/site.js?v=demo21"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{holiday}{body}</main>{footer}</body></html>'''

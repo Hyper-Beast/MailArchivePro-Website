@@ -96,10 +96,10 @@ function conversation(panel) {
   }
   function play() {
     paused = false;
-    const progress = panel.querySelector('.playhead').animate(
-      [{transform:'scaleX(0)'},{transform:'scaleX(1)'}], duration);
-    tracks.push(progress);
-    progress.onfinish = finish;
+    const timeline = panel.querySelector('.chat-bar button').animate(
+      [{opacity:.72},{opacity:1}], duration);
+    tracks.push(timeline);
+    timeline.onfinish = finish;
     for (const el of panel.querySelectorAll('[data-at]')) {
       tracks.push(el.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
         {delay:Number(el.dataset.at),duration:360,easing:'ease-out',fill:'backwards'}));

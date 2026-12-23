@@ -172,6 +172,7 @@ async function test() {
         }
       }
       await p.goto(base+path);
+      await p.locator('.more-prompts summary').click();
       const panel=p.locator('.examples');
       for (const [index,op] of ['search_attachments','search_messages','find_duplicate_attachments'].entries()){
         await panel.locator('.choices button').nth(index).click();
@@ -206,9 +207,13 @@ async function test() {
       const demo = p.locator('.conversation');
       const sample = samples[lang];
       assert.equal(await demo.locator('ol li').count(),3);
-      assert.equal(await demo.locator('ol li').nth(1).textContent(),sample.quote);
-      assert.equal(await demo.locator('.answer').textContent(),
-        sample.answer.replace('{quote}',sample.quote).replace('{price}',sample.price));
+      assert.deepEqual(await demo.locator('ol li').allTextContents(),sample.subjects);
+      assert.equal(await demo.locator('.answer').textContent(),sample.answer.replace('{quote}',sample.subjects[0]));
+      assert.equal(await demo.locator('.quote-line strong').textContent(),sample.price);
+      if(lang==='zh-CN'){
+        assert.doesNotMatch(await demo.locator('ol').textContent(),/光纤|测试笔|报价/);
+        assert.match(await demo.locator('.ask').last().textContent(),/上个月.*光纤测试笔.*报价/);
+      }
       assert.equal(await demo.locator('figcaption').textContent(),sample.note);
       if (path==='/zh-cn/' || path==='/zh-tw/') {
         assert.match(await p.textContent('.cards'), /全部(转换|轉換)/);
