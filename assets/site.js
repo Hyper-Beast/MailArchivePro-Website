@@ -30,6 +30,45 @@ support.addEventListener('focusout', event => {
   if (event.relatedTarget && !support.contains(event.relatedTarget)) support.open = false;
 });
 
+function prompts(panel) {
+  const choices = panel.querySelector('.choices');
+  const buttons = [...choices.querySelectorAll('button')];
+  const copy = panel.querySelector('.copy');
+  const status = copy.querySelector('span');
+  const label = status.textContent;
+  let active, reset;
+  function choose(button) {
+    active = document.getElementById(button.getAttribute('aria-controls'));
+    for (const other of buttons) {
+      other.setAttribute('aria-pressed', String(other === button));
+      document.getElementById(other.getAttribute('aria-controls')).hidden = other !== button;
+    }
+    clearTimeout(reset);
+    status.textContent = label;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => choose(button)));
+  choose(buttons[0]);
+  choices.hidden = false;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const sample = active;
+    const prompt = sample.querySelector('blockquote');
+    let message = copy.dataset.done;
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+    } catch {
+      if (active !== sample) return;
+      window.getSelection()?.selectAllChildren(prompt);
+      message = copy.dataset.fail;
+    }
+    if (active !== sample) return;
+    status.textContent = message;
+    clearTimeout(reset);
+    reset = setTimeout(() => status.textContent = label, 3000);
+  });
+}
+document.querySelectorAll('.examples').forEach(prompts);
+
 function gallery() {
   const dots = [...document.querySelectorAll('.dots button')];
   const dialog = $('dialog');

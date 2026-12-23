@@ -12,7 +12,7 @@ async function test() {
   try {
     const response = await fetch(base + '/sitemap.xml');
     const paths = [...(await response.text()).matchAll(/<loc>(.+?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-    assert.equal(paths.length, 120);
+    assert.equal(paths.length, 150);
     assert.equal(new Set(paths).size, paths.length);
     const verification = 'googlef1d60b955693db8b.html';
     const proof = await fetch(base + '/' + verification);
@@ -34,13 +34,15 @@ async function test() {
           const table = document.querySelector('.pricing tbody');
           if (table) {
             const rows = [...table.rows];
-            const files = rows.find(row=>/MSG.*EML/.test(row.cells[0].textContent));
+            const files = table.querySelector('[data-feature=fileReading]');
             if (!files || !files.cells[1].textContent || /20/.test(files.textContent) ||
-                !rows.slice(0,3).every(row=>[1,2].every(i=>row.cells[i].textContent === files.cells[i].textContent)) ||
+                !rows.slice(0,6).every(row=>[1,2].every(i=>row.cells[i].textContent === files.cells[i].textContent)) ||
                 (lang==='en-US' && (files.cells[1].textContent!=='Free, Unlimited' || files.cells[2].textContent!=='Same as Free')) ||
                 rows.filter(row=>/20/.test(row.textContent)).length !== 2 ||
                 !/OST.*PST/.test(table.querySelector('[data-feature=archiveReading]').cells[0].textContent) ||
-                !/20/.test(table.querySelector('[data-feature=archiveReading]').cells[1].textContent) ||
+                !/20/.test(table.querySelector('[data-feature=export]').cells[1].textContent) ||
+                !/50/.test(table.querySelector('[data-feature=MCP]').cells[1].textContent) ||
+                !/2/.test(table.querySelector('[data-feature=multi]').cells[1].textContent) ||
                 !/20/.test(table.querySelector('[data-feature=attachmentSave]').cells[1].textContent) ||
                 /20/.test(table.querySelector('[data-feature=attachmentSave]').cells[2].textContent) ||
                 /20/.test(table.querySelector('[data-feature=attachmentScan]').textContent)) {
@@ -53,16 +55,23 @@ async function test() {
           if (document.querySelector('.hero .os')) throw Error('Unexpected system badge');
           if (entries.length) {
             const [cost, requirements] = entries.map(el=>el.querySelector('p').textContent);
-            if (!/OST.*PST.*MSG.*EML.*PDF.*20/s.test(cost) ||
+            if (!['OST','PST','MSG','EML','PDF','20','50','MCP'].every(term=>cost.includes(term)) ||
                 !['Windows 10', 'Windows 11', '1809', 'x64'].every(term=>requirements.includes(term))) {
               throw Error('Missing pricing or system details: '+location.pathname);
             }
           }
           if (schema['@type']==='FAQPage') {
-            if (schema.mainEntity.length !== 12 || !schema.mainEntity.every((item, i) =>
+            if (schema.mainEntity.length !== 17 || !schema.mainEntity.every((item, i) =>
               item.name === entries[i].querySelector('summary').textContent &&
               item.acceptedAnswer.text === entries[i].querySelector('p').textContent
             )) throw Error('Mismatched FAQ: '+location.pathname);
+          }
+          if (schema['@type']==='SoftwareApplication' && (schema.softwareVersion!=='2.0.0.0' ||
+              schema.featureList.length<7 || !schema.featureList[4].includes('19'))) throw Error('Schema: '+location.pathname);
+          if (location.pathname.endsWith('/ai-mcp/')) {
+            const names = [...document.querySelectorAll('.tool-list code')].map(el=>el.textContent);
+            if (new Set(names).size!==19 || !names.includes('search_messages') ||
+                !names.includes('find_duplicate_attachments')) throw Error('MCP catalog');
           }
           return {
             canonical: new URL(document.querySelector('link[rel="canonical"]').href).pathname,
@@ -130,7 +139,25 @@ async function test() {
     const homes = paths.filter(x => x==='/' || /^\/[a-z]{2}-[a-z]{2}\/$/.test(x));
     assert.equal(homes.length, 10);
     for (const path of homes) {
+      const lang = path==='/'?'en-US':path.slice(1,3)+'-'+path.slice(4,6).toUpperCase();
+      const t=require('./locales/'+lang+'.json');
+      const brief=await (await fetch(base+path+'llms.txt')).text();
+      for (const suffix of ['', 'faq/', 'pricing/', 'ai-mcp/']) {
+        const html=await (await fetch(base+path+suffix)).text();
+        for (const k of ['freeReading','freeConvert','freePst','freeRepair']) {
+          assert(brief.includes(t[k]) && html.includes(t[k]),path+suffix+' '+k);
+        }
+      }
       await p.goto(base+path);
+      const panel=p.locator('.examples');
+      for (const [index,op] of ['search_attachments','search_messages','find_duplicate_attachments'].entries()){
+        await panel.locator('.choices button').nth(index).click();
+        assert.equal(await panel.locator('.sample:visible blockquote').textContent(),t['prompt'+(index+1)]);
+        assert((await panel.locator('.sample:visible .trace').textContent()).includes(op));
+      }
+      await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:s=>{window.copied=s;}}}));
+      await panel.locator('.copy').click();
+      assert.equal(await p.evaluate(()=>window.copied),t.prompt3);
       for (const width of [1280, 320]) {
         await p.setViewportSize({width,height:800});
         await p.locator('.support summary').click();
@@ -142,13 +169,13 @@ async function test() {
         assert(!await panel.isVisible());
       }
       await p.setViewportSize({width:1280,height:800});
-      assert.equal(await p.locator('.cards a').count(),7);
-      for (const slug of ['msg-eml-viewer','email-export','attachment-center']) {
+      assert.equal(await p.locator('.cards a').count(),10);
+      for (const slug of ['msg-eml-viewer','email-export','attachment-center','ai-mcp','free-pst-tools','multi-mailbox-search']) {
         assert(paths.includes(path + slug + '/'));
         assert.equal(await p.locator('.cards a[href="'+path+slug+'/"]').count(),1);
       }
-      assert.equal(await p.locator('.faq details').count(),12);
-      assert.equal(await p.locator('.pricing tbody tr').count(),7);
+      assert.equal(await p.locator('.faq details').count(),17);
+      assert.equal(await p.locator('.pricing tbody tr').count(),10);
       assert.equal(await p.locator('[data-image]').count(),10);
       if (path==='/zh-cn/' || path==='/zh-tw/') {
         assert.match(await p.textContent('.cards'), /全部(转换|轉換)/);

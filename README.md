@@ -1,8 +1,14 @@
 # MailArchive Pro
 
-Open OST and PST archives without Outlook. Reading individual MSG and EML files offline is always free. MailArchive Pro processes mail on your Windows PC and opens source files read-only.
+Read and search all accessible mail in OST, PST, MSG and EML files for free, without Outlook. Desktop OST to PST conversion, PST checks, splitting, merging and PST repair are free and unlimited.
 
-Version 1.3 adds Attachment Center. Find attachments across a mailbox, combine file types and search filters, and save selected files with your own names and folders.
+## Ask AI to search your mail in version 2.0
+
+Connect **Codex, Claude Desktop or DeepSeek Harness** to [19 local MCP tools](https://mailarchivepro.kirin.work/ai-mcp/). Give your client the paths of two local mailboxes and try this request.
+
+> Search both mailboxes for PDF invoices with mailarchive_pro. List the sender, date and filename. Flag duplicate attachments and incomplete results. Wait for me to confirm the output folder before saving anything.
+
+Connect only a client you trust. It can read messages and write files using your Windows permissions. The client may send content, file paths and results to its model provider. Ordinary desktop mail processing works offline with the required components and a valid cached Store license. [Privacy](https://mailarchivepro.kirin.work/privacy/)
 
 **[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://mailarchivepro.kirin.work/changelog/)
 
@@ -23,14 +29,19 @@ Version 1.3 adds Attachment Center. Find attachments across a mailbox, combine f
 | [Convert OST to PST](https://mailarchivepro.kirin.work/ost-to-pst/) | Free, Unlimited | Same as Free |
 | [Recover verified messages to a new PST](https://mailarchivepro.kirin.work/free-pst-repair/) | Free, Unlimited | Same as Free |
 | [Read individual MSG and EML files](https://mailarchivepro.kirin.work/msg-eml-viewer/) | Free, Unlimited | Same as Free |
-| [Export any message you can view in an OST or PST](https://mailarchivepro.kirin.work/email-export/) | MSG, EML or PDF | MSG, EML or PDF |
-| View and search OST or PST folders | First 20 regular messages per folder | All messages |
+| [Check, split or merge PSTs](https://mailarchivepro.kirin.work/free-pst-tools/) | Free, Unlimited | Same as Free |
+| View and search OST or PST folders | Free, Unlimited | Same as Free |
 | [List and search mailbox attachments](https://mailarchivepro.kirin.work/attachment-center/) | All eligible attachments | Same as Free |
-| Open and save files in Attachment Center | Fixed first 20 eligible attachments per mailbox | All eligible attachments |
+| [Export MSG, EML or PDF](https://mailarchivepro.kirin.work/email-export/) | 20 messages in total | Unlimited |
+| Open attachments externally or save them | 20 in total | Unlimited |
+| [Metered MCP operations](https://mailarchivepro.kirin.work/ai-mcp/) | 50 in total | Unlimited |
+| [Search multiple mailboxes together](https://mailarchivepro.kirin.work/multi-mailbox-search/) | 2 per search | No free-edition cap |
 
-Conversion, repair, standalone MSG and EML reading, and exporting messages you can view are permanently free. A one-time in-app purchase unlocks reading, searching and exporting all messages for life. There is no subscription or monthly or annual fee. The regular US price is **US$9.99**. Local pricing and promotions appear at checkout. [Compare features](https://mailarchivepro.kirin.work/pricing/).
+The free allowances apply across mailboxes and clients for the current Windows user and survive reinstallation. Each message in a combined PDF counts. Saving an attachment counts each time. Reopening identical content externally is free. A single attachment can be up to 150 MiB.
 
-The same lifetime purchase removes the Attachment Center limit. Supported individual attachments can be up to 150 MiB. Each of the ten languages has ten screenshots shared with the Store listing, using synthetic sample data.
+Search, duplicate checks, CSV manifests and OST/PST operations invoked through MCP count toward the 50 operations. A prompt can trigger multiple operations. Paging, reading results and checking progress are free. MCP message and attachment exports use only their respective shared allowances.
+
+One in-app purchase removes the free-edition limits for life. Existing lifetime purchases remain valid in 2.0. There is no subscription. Check Microsoft Store for local pricing and promotions. [Compare features](https://mailarchivepro.kirin.work/pricing/).
 
 Conversion works with locally cached data in supported files. Repair writes verified messages and their readable attachments to a new PST. Some damaged items may be unrecoverable. Installation, components and Store license checks may require internet access. [Privacy](https://mailarchivepro.kirin.work/privacy/)
 
@@ -47,7 +58,9 @@ This repository is the authoritative website source. Before starting or resuming
 incorporating newer remote changes. Build and test here; generated publishing archives and
 copies in other projects are snapshots, not the starting point for future website work.
 
-Add new versions to `changelog.json` with a four-part version number, the build date and notes for each locale. Each entry has a direct link such as [1.2.7.0](https://mailarchivepro.kirin.work/changelog/#v1.2.7.0).
+Add new versions to `changelog.json` with a four-part version number, the build date and notes for each locale. Each entry has a direct link such as [2.0.0.0](https://mailarchivepro.kirin.work/changelog/#v2.0.0.0).
+
+The generator uses `locales/*.json` and `store.json` to render 15 static pages per language, FAQ and application JSON-LD, and a plain-text [llms.txt](https://mailarchivepro.kirin.work/llms.txt) summary per language. Keep the four unlimited desktop features separate from the metered operations when updating translations. The example prompts only copy text locally. This site never connects to a mailbox or a model.
 
 Run with Python 3.10 or later. The generator uses only the standard library.
 
