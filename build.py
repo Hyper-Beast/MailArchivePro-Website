@@ -39,13 +39,23 @@ releases.sort(key=lambda r: (r['date'], tuple(map(int, r['version'].split('.')))
 # Slug, first screenshot, icon, and questions answered on the guide.
 free_keys = ('freeReading', 'freeConvert', 'freePst', 'freeRepair')
 free_pages = ('ost', 'convert', 'pstTools', 'repair')
+unlimited_features = ('archiveReading', 'fileReading', 'convert', 'pstTools', 'repair', 'attachmentScan')
+# Keep the comparison and its numbered explanations in the same order.
+allowances = (
+    ('export', 'mailLimit', 'mailRule'),
+    ('attachmentSave', 'attachmentLimit', 'attachmentRule'),
+    ('MCP', 'operations', 'aiRule'),
+    ('multi', 'sourceLimit', 'multiRule'),
+)
 tool_groups = {
     'archiveReading': ('find_mailboxes', 'get_mailbox_info', 'list_folders', 'search_messages',
                        'get_results', 'get_message'),
     'attachments': ('search_attachments', 'find_duplicate_attachments', 'export_attachments'),
     'export': ('export_messages', 'export_manifest'),
-    'pstTools': ('convert_ost_to_pst', 'check_pst', 'repair_pst', 'split_pst', 'merge_pst'),
-    'MCP': ('get_job_status', 'get_job_report', 'cancel_job'),
+    'convert': ('convert_ost_to_pst',),
+    'repair': ('check_pst', 'repair_pst'),
+    'pstTools': ('split_pst', 'merge_pst'),
+    'jobControl': ('get_job_status', 'get_job_report', 'cancel_job'),
 }
 guides = {
     'ai': ('ai-mcp', 5, 'ai', ('qai', 'qmeter')),
@@ -89,6 +99,11 @@ def url(lang, page='home'):
     return '/' + prefix + (routes[page] + '/' if routes[page] else '')
 
 
+def numbered_rules(t):
+    return '\n'.join(f'{i}. {t["aiSearch" if label == "MCP" else label]} — {t[key]}'
+                     for i, (label, _, key) in enumerate(allowances, 1))
+
+
 def prompt_panel(t):
     examples = [('find', ('search_attachments', 'get_results')),
                 ('compare', ('search_messages', 'get_message')),
@@ -99,7 +114,7 @@ def prompt_panel(t):
         calls = ''.join(f'<code>{fn}</code>' for fn in chain)
         samples.append(f'''<div class="sample" id="prompt-{n}">
           <blockquote>{t[f"prompt{n}"]}</blockquote>
-          <div class="trace"><span>MCP</span>{calls}</div></div>''')
+          <div class="trace"><span>{t["aiSearch"]}</span>{calls}</div></div>''')
     return f'''<div class="examples">
       <div class="sample-bar"><b>{icon('ai')}{t['examples']}</b>
         <div class="choices" hidden>{''.join(tabs)}</div></div>
@@ -126,7 +141,7 @@ def render(lang, page):
     store_link = f'href="{STORE}" target="_blank" rel="noopener noreferrer"'
     cta = f'<a class="btn primary" {store_link}>{icon("windows")}{t["get"]}</a>'
     github_icon = '<svg aria-hidden="true" class="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>'
-    nav = f'''<a class="nav-mcp" href="{url(lang, 'ai')}" title="{t['ai']}">MCP</a>
+    nav = f'''<a class="nav-mcp" href="{url(lang, 'ai')}" title="{t['ai']}">{t["aiSearch"]}</a>
       <a href="{home}#features">{t["features"]}</a>
       <a href="{home}#screenshots">{t["shots"]}</a>
       <a href="{url(lang, "pricing")}">{t["pricing"]}</a>
@@ -173,23 +188,26 @@ def render(lang, page):
     def heading(text):
         return f'<h2>{text}</h2>' if page == 'home' else f'<h1>{text}</h1>'
 
-    pricing_rows = [(key, t['freeUnlimited'], t['sameAsFree']) for key in
-                    ('archiveReading', 'fileReading', 'convert', 'pstTools', 'repair', 'attachmentScan')] + [
-        ('export', t['mailLimit'], t['unlimited']),
-        ('attachmentSave', t['attachmentLimit'], t['unlimited']),
-        ('MCP', t['operations'], t['unlimited']),
-        ('multi', t['sourceLimit'], t['unlimited']),
-    ]
-    labels = {**t, 'MCP': 'MCP', 'export': t['export']+' · MSG / EML / PDF'}
-    rows = ''.join(f'<tr data-feature="{key}"><th scope="row">{labels[key]}</th><td>{free}</td><td>{paid}</td></tr>'
-                   for key, free, paid in pricing_rows)
+    labels = {**t, 'MCP': t['aiSearch']}
+    rows = ''.join(f'<tr data-feature="{key}"><th scope="row">{labels[key]}</th>'
+                   f'<td class="free-unlimited">{t["freeUnlimited"]}</td><td>{t["sameAsFree"]}</td></tr>'
+                   for key in unlimited_features)
+    items = ''
+    for key, limit, rule in allowances:
+        formats = ' · MSG / EML / PDF' if key == 'export' else ''
+        rows += (f'<tr data-feature="{key}"><th scope="row">{labels[key]}{formats}</th>'
+                 f'<td>{t[limit]}</td><td>{t["unlimited"]}</td></tr>')
+        items += f'<li><div><b>{labels[key]}</b><span>{t[rule]}</span></div></li>'
+    rules = f'''<div class="allowances"><p>{t["scope"]}</p>
+        <ol class="rules">{items}</ol><p class="purchase">{s["purchase"]}</p></div>'''
     joiner = '' if lang.startswith(('zh-', 'ja-')) else ' '
     facts = ''.join(f'<li>{icon("shield")}<a href="{url(lang, key)}">{t[k]}</a></li>'
                     for k, key in zip(free_keys, free_pages))
     desktop = f'<section id="free-desktop" class="wrap desktop"><h2>{t["freeLabel"]}</h2><ul>{facts}</ul></section>'
-    terms = joiner.join((s['reading'], s['quotas'], s['purchase']))
-    offline = joiner.join((s['offline'], t['permission']))
-    intro = '<span class="edition">MailArchive Pro 2.0 · MCP</span>'
+    terms = '\n\n'.join((s['reading'], t['scope'], numbered_rules(t), s['purchase']))
+    privacy_notice = f'<div class="data-note"><b>{t["localData"]}</b><p>{t["aiData"]}</p></div>'
+    offline = '\n\n'.join((s['offline'], t['aiData'], t['permission']))
+    intro = f'<span class="edition">MailArchive Pro 2.0 · {t["aiSearch"]}</span>'
     ai_link = f'<a class="btn secondary" href="{url(lang,"ai")}">{icon("ai")}{t["ai"]}</a>'
     holiday = ''
     if page in ('home', 'pricing'):
@@ -204,17 +222,17 @@ def render(lang, page):
     price = f'''<section class="narrow pricing">{intro if page == "pricing" else ""}{heading(t["pricing"])}
       <p>{s["reading"]}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
       <th>{t["free"]}<strong>$0</strong></th><th>{t["paid"]}<strong class="lifetime">{PRICE}</strong></th></tr></thead>
-      <tbody>{rows}</tbody></table></div><p>{s["quotas"]}</p><p>{s["purchase"]}</p>
+      <tbody>{rows}</tbody></table></div>{rules}
       <p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>{cta}</section>'''
     faq = {
         'qcost': terms,
         'qsystem': t['system'],
         'qfree': '\n'.join(t[k] for k in free_keys),
-        'qai': t['aiSummary'] + ' ' + s['ai'],
+        'qai': joiner.join((s['ai'], t['aiSummary'])) + '\n\n' + t['localData'] + ' ' + t['aiData'],
         'qmeter': t['metering'],
         'qpst': t['freePst'] + ' ' + t['pstSteps'],
         'qmulti': t['multiSteps'],
-        'qattachments': t['openAttachments'] + ' ' + s['quotas'],
+        'qattachments': t['openAttachments'] + ' ' + t['attachmentRule'],
         'qost': t['openOst'] + ' ' + t['specialOst'],
         'qconvert': t['freeConvert'] + ' ' + t['convertSummary'],
         'qrepair': t['freeRepair'] + ' ' + t['specialRepair'],
@@ -222,7 +240,7 @@ def render(lang, page):
         'qoutlook': s['viewer'],
         'qmessages': joiner.join((t['freeReading'], t['openMessage'])),
         'qpdf': t['savePdf'],
-        'qexport': s['export'] + ' ' + s['folder'] + ' ' + s['quotas'],
+        'qexport': s['export'] + ' ' + s['folder'] + ' ' + t['mailRule'],
         'qoffline': offline,
     }
     answers = ''.join(f'<details><summary>{t[q]}{icon("down")}</summary><p>{a}</p></details>' for q, a in faq.items())
@@ -244,7 +262,7 @@ def render(lang, page):
           <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{desc}</p>
           <div class="buttons">{cta}{ai_link}</div>
           <a class="jump-free" href="#free-desktop">{t["freeLabel"]}{icon('down')}</a>
-          {prompt_panel(t)}<p class="client-note">{s["ai"]}</p></div>
+          {prompt_panel(t)}{privacy_notice}</div>
           {desktop}<div class="wrap showcase">
           <a href="#screenshots" id="show">{icon("gallery")}{t["shots"]}</a>{gallery}</div>
           {tools}{price}{questions}'''
@@ -253,15 +271,15 @@ def render(lang, page):
         groups = ''
         for key, names in tool_groups.items():
             tags = ''.join(f'<code>{name}</code>' for name in names)
-            groups += f'<dt>{labels[key]}</dt><dd>{tags}</dd>'
+            groups += f'<dt>{t.get(key, key)}</dt><dd>{tags}</dd>'
         body = f'''<article class="wrap ai-guide">{intro}<h1>{t["ai"]}</h1>
           <p>{t["aiSummary"]}</p>{cta}
           <div class="narrow"><h2>{t["qai"]}</h2>
-          <p>{s["ai"]}</p><p>{t["setup"]}</p></div>
+          <p>{s["ai"]}</p><p>{t["setup"]}</p></div>{privacy_notice}
           {prompt_panel(t)}
           <div class="narrow"><h2>{t["privacy"]}</h2><p>{t["permission"]}</p>
           <a href="{url(lang,'privacy')}">{t["privacy"]} →</a>
-          <h2>{t["qmeter"]}</h2><p>{t["metering"]}</p><p>{terms}</p>
+          <h2>{t["qmeter"]}</h2><p>{t["metering"]}</p>{rules}
           <a href="{url(lang,'pricing')}">{t["pricing"]} →</a>
           <h2>mailarchive_pro · MCP</h2><dl class="tool-list">{groups}</dl></div></article>
           {desktop}{tools}'''
@@ -306,17 +324,18 @@ def render(lang, page):
         desc = ' · '.join(f'{r["version"]} {escape(r["notes"][lang]["title"])}' for r in releases[:2])
     else:
         body = f'''<section class="narrow policy"><h1>{t["privacy"]}</h1>
-          <p>{s["offline"]}</p><h2>MCP</h2><p>{t["permission"]}</p>
-          <p>{s["ai"]}</p><p>{t["history"]}</p>
+          {privacy_notice}<p>{s["offline"]}</p><h2>{t["aiSearch"]} (MCP)</h2><p>{t["permission"]}</p>
+          <p>{t["history"]}</p>
           <p>{t["policy"]}</p><a href="https://privacy.microsoft.com/privacystatement">Microsoft · {t["privacy"]} ↗</a></section>'''
-        desc = t['permission']
+        desc = t['localData'] + ' ' + t['aiData']
     schema = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'MailArchive Pro',
               'url': HOST + home, 'inLanguage': lang, 'operatingSystem': 'Windows 10 1809+ x64, Windows 11 x64',
               'applicationCategory': 'UtilitiesApplication', 'downloadUrl': STORE, 'screenshot': HOST + image,
               'description': strings[lang]['lead'], 'releaseNotes': HOST + url(lang, 'changes'),
               'softwareVersion': releases[0]['version'],
               'featureList': [strings[lang][k] for k in free_keys] +
-                             [strings[lang]['aiSummary'], store[lang]['reading'], store[lang]['quotas']],
+                             [strings[lang]['aiSummary'], store[lang]['reading'], strings[lang]['scope']] +
+                             [strings[lang][key] for _, _, key in allowances],
               'author': {'@type': 'Person', 'name': 'Kirin Huang'},
               'offers': [{'@type': 'Offer', 'name': strings[lang][k], 'priceCurrency': 'USD', 'price': p,
                           'url': HOST + url(lang, 'pricing')} for k, p in [('free', '0'), ('paid', PRICE[3:])]]}
@@ -338,7 +357,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=mcp20"><script defer src="/assets/site.js?v=mcp20"></script>
+<link rel="stylesheet" href="/assets/site.css?v=pricing20"><script defer src="/assets/site.js?v=mcp20"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{holiday}{body}</main>{footer}</body></html>'''
@@ -349,8 +368,9 @@ def brief(lang):
     t, s = strings[lang], store[lang]
     lines = ['# MailArchive Pro 2.0', '', '> ' + t['lead'], '', '## ' + t['freeLabel'], '']
     lines.extend('- ' + t[k] for k in free_keys)
-    lines.extend(['', '## ' + t['pricing'], '', s['reading'], '', s['quotas'], '', s['purchase'],
-                  '', '## ' + t['ai'], '', t['aiSummary'], '', t['metering'], '', t['permission'],
+    lines.extend(['', '## ' + t['pricing'], '', s['reading'], '', t['scope'], '', numbered_rules(t), '', s['purchase'],
+                  '', '## ' + t['ai'], '', t['aiSummary'], '', t['metering'],
+                  '', t['localData'], '', t['aiData'], '', t['permission'],
                   '', '## ' + t['features'], ''])
     lines.extend(f'- [{t.get(key+"Title", t[key])}]({HOST}{url(lang, key)})' for key in routes)
     lines.append('- [Microsoft Store](' + STORE + ')')

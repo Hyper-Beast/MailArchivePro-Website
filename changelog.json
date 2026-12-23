@@ -4,102 +4,112 @@
     "date": "2026-12-23",
     "notes": {
       "en-US": {
-        "title": "AI tools for OST and PST",
+        "title": "AI search, multi-mailbox workspace, PST splitting and merging",
         "changes": [
-          "Set up local mail search and export for Codex, Claude Desktop or DeepSeek Harness in the MCP section. DeepSeek Harness requires confirmation in Connectors. Clients may send results and message text to their model provider. Cancel jobs and view or clear the latest 500 completed operations.",
-          "Read and search all available mail in OST, PST, MSG and EML files for free. Open multiple mailboxes and search up to 2 together for messages or attachments.",
-          "Desktop tools include free whole or selective OST conversion, PST checks, repair, splitting and merging. Repair saves verified recoverable messages to a new file, leaving the original intact.",
-          "The free allowance applies across mailboxes for this Windows user and survives reinstallation. Export 20 messages, including each message in a combined PDF. Open or save 20 attachments in total, up to 150 MiB each. Reopening identical content is free. Run 50 MCP operations such as searches. Paging, reading results and checking progress are free. MCP exports share the desktop export allowances.",
+          "Use Codex, Claude Desktop or DeepSeek Harness to find local mail, compare quotes and organize attachments. You can cancel a task at any time.",
+          "Search mail and attachments across OST and PST files without losing your place when you open a message. Reuse filters, hide results or retry a single mailbox.",
+          "Split PSTs by year, month, date range, folder or size. Merge PSTs with options to combine matching folders and skip duplicate mail.",
+          "Convert selected OST mail to PST. Filter by folder, sender, date or keyword and preview the plan before saving.",
+          "Desktop reading, search, OST conversion and PST tools are free and unlimited. The free edition searches 2 mailboxes at once and includes 20 message exports, 20 attachment opens or saves and 50 AI operations.",
           "One lifetime purchase removes these usage and search limits. No subscription is required. Your existing lifetime unlock remains valid after upgrading."
         ]
       },
       "zh-CN": {
-        "title": "用 AI 查询 OST 和 PST 邮件",
+        "title": "AI 查询、多邮箱工作区、PST 拆分与合并",
         "changes": [
-          "在 MCP 服务页面为 Codex、Claude Desktop 或 DeepSeek Harness 配置本地邮件查询和导出。DeepSeek Harness 需在连接器内确认。客户端可能向模型服务商发送结果或正文。可在窗口取消任务，查看和清空最近 500 条已完成操作的摘要。",
-          "免费阅读和搜索 OST、PST、MSG 和 EML 邮件。可加载多个邮箱，每次最多勾选 2 个邮箱一起查找邮件或附件。",
-          "桌面端整箱及选择性 OST 转 PST、PST 检查、修复、拆分和合并均免费。修复时将确认可恢复的邮件写入新文件，保留原件。",
-          "免费额度按本机 Windows 用户跨邮箱累计，重装保留。可导出 20 封邮件，合并 PDF 也按邮件数计算。附件外部打开和保存共 20 次，重复打开相同内容不扣次，单个附件上限 150 MiB。MCP 搜索等操作共 50 次，翻页、读正文、查进度免费。MCP 导出与桌面端共用邮件和附件额度。",
+          "用 Codex、Claude Desktop 或 DeepSeek Harness 查找本机邮件、对比报价、整理附件。你可以随时取消任务。",
+          "在同一工作区搜索多个 OST 和 PST 中的邮件与附件。打开原邮件后，结果列表会保留原来的位置。还可以复用搜索条件、隐藏某个邮箱的结果或单独重试。",
+          "按年、月、日期范围、文件夹或大小拆分 PST。合并多个 PST 时，可合并同路径文件夹并跳过重复邮件。",
+          "支持选择性 OST 转 PST。按文件夹、发件人、日期或关键词筛选邮件，预览写入计划后再转换。",
+          "桌面端查看和搜索邮件、OST 转 PST、检查、修复、拆分与合并 PST 均免费，不限次数。免费版可同时查询最多 2 个邮箱，累计可导出 20 封邮件、打开或保存附件共 20 次、执行 AI 查询等操作共 50 次。",
           "一次买断即可解除上述免费版额度和联合查询数量限制，无需订阅。已购买永久解锁的用户更新后继续有效。"
         ]
       },
       "zh-TW": {
-        "title": "用 AI 查詢 OST 和 PST 郵件",
+        "title": "AI 查詢、跨信箱工作區、PST 分割與合併",
         "changes": [
-          "在 MCP 服務頁面為 Codex、Claude Desktop 或 DeepSeek Harness 設定本機郵件搜尋及匯出。DeepSeek Harness 需在連接器內確認。用戶端可能將結果或內文傳送至模型供應商。可取消工作、檢視及清除最近 500 筆已完成操作的摘要。",
-          "免費閱讀及搜尋 OST、PST、MSG 和 EML 郵件。可載入多個信箱，每次最多勾選 2 個信箱一起搜尋郵件或附件。",
-          "桌面版整個信箱及選擇性 OST 轉 PST、PST 檢查、修復、分割與合併均免費。修復時將確認可復原的郵件寫入新檔，保留原始檔。",
-          "免費額度按本機 Windows 使用者跨信箱累計，重新安裝後保留。可匯出 20 封郵件，合併 PDF 也按郵件數計算。以外部程式開啟及儲存附件共 20 次，重複開啟相同內容不計次，單一附件上限 150 MiB。MCP 搜尋等操作共 50 次，翻頁、閱讀內文及查詢進度免費。MCP 匯出與桌面版共用郵件及附件額度。",
+          "使用 Codex、Claude Desktop 或 DeepSeek Harness 搜尋本機郵件、比較報價、整理附件。你可以隨時取消工作。",
+          "在同一工作區搜尋多個 OST 和 PST 的郵件與附件。開啟原始郵件後，結果清單會保留原來的位置。還能重複使用搜尋條件、隱藏單一信箱的結果或單獨重試。",
+          "依年、月、日期範圍、資料夾或大小分割 PST。合併多個 PST 時，可合併相同路徑的資料夾並略過重複郵件。",
+          "選擇性將 OST 轉成 PST。依資料夾、寄件者、日期或關鍵字篩選郵件，預覽寫入計畫後再轉換。",
+          "桌面版檢視和搜尋郵件、OST 轉 PST、檢查、修復、分割與合併 PST 均免費，不限次數。免費版最多可同時查詢 2 個信箱，累計可匯出 20 封郵件、開啟或儲存附件共 20 次、執行 AI 查詢等操作共 50 次。",
           "一次買斷即可解除上述免費版額度和搜尋信箱數量限制，無須訂閱。已購買永久解鎖的使用者更新後繼續有效。"
         ]
       },
       "ja-JP": {
-        "title": "AI で OST・PST を検索",
+        "title": "AI 検索、複数メールボックスの操作、PST の分割・結合",
         "changes": [
-          "MCP サービスで Codex、Claude Desktop、DeepSeek Harness のローカルメール検索と保存を設定できます。DeepSeek Harness ではコネクタで確認が必要です。クライアントは結果や本文をモデル提供者に送信する場合があります。処理のキャンセル、完了した直近 500 件の履歴の確認と消去ができます。",
-          "OST、PST、MSG、EML の全メールを無料で閲覧・検索できます。複数のメールボックスを開き、一度に2つまで選んでメールや添付ファイルを検索できます。",
-          "デスクトップ版では OST の一括・選択変換と PST の検査、修復、分割、結合が無料です。修復時は復元可能なメールを新しい PST に保存し、元のファイルを変更しません。",
-          "無料枠はこの PC の Windows ユーザーごとに全メールボックスで共有し、再インストール後も保持されます。メールの書き出しは結合 PDF 内の各メールを含め計20通です。添付ファイルの外部表示と保存は計20件、1件あたり最大150 MiB です。同じ内容の再表示は無料です。検索などの MCP 操作は計50回です。ページ移動、本文の閲覧、進捗確認は無料で、MCP の書き出しはデスクトップ版と同じ枠を使います。",
+          "Codex、Claude Desktop、DeepSeek Harness でローカルのメールを検索し、見積もりを比較したり、添付ファイルを整理したりできます。処理はいつでもキャンセルできます。",
+          "複数の OST・PST からメールや添付ファイルを検索。元のメールを開いても一覧の位置を維持できます。条件の再利用、結果の非表示、メールボックス単位の再試行も可能です。",
+          "年、月、期間、フォルダー、サイズで PST を分割。結合時には同じパスのフォルダーをまとめたり、重複メールを除いたりできます。",
+          "OST の一部を PST に変換できます。フォルダー、差出人、日付、キーワードで絞り込み、書き込み計画を事前に確認できます。",
+          "デスクトップでの閲覧、検索、OST 変換、PST ツールは無料で無制限。無料版では同時に 2 つのメールボックスを検索でき、メールの書き出しは計 20 通、添付ファイルを開く操作と保存は計 20 回、AI 操作は計 50 回です。",
           "買い切りで利用回数と同時検索数の制限を解除できます。定期購入は不要で、購入済みのライセンスは更新後も有効です。"
         ]
       },
       "ko-KR": {
-        "title": "AI로 OST와 PST 검색",
+        "title": "AI 검색, 여러 사서함 작업 공간 및 PST 분할·병합",
         "changes": [
-          "MCP 페이지에서 Codex, Claude Desktop 또는 DeepSeek Harness의 로컬 메일 검색과 내보내기를 설정하세요. DeepSeek Harness는 커넥터에서 확인이 필요합니다. 클라이언트가 결과와 본문을 모델 제공업체에 전송할 수 있습니다. 작업을 취소하고 최근 완료된 작업 500개의 기록을 보거나 지울 수 있습니다.",
-          "OST, PST, MSG, EML의 모든 메일을 무료로 읽고 검색하세요. 여러 사서함을 열고 한 번에 최대 2개를 선택하여 메일이나 첨부 파일을 검색할 수 있습니다.",
-          "데스크톱에서 OST 전체 및 선택 변환과 PST 검사, 복구, 분할, 병합은 모두 무료입니다. 복구 가능한 메일을 새 PST에 저장하고 원본은 그대로 유지합니다.",
-          "무료 한도는 이 PC의 Windows 사용자별로 모든 사서함에 걸쳐 누적되며 재설치 후에도 유지됩니다. 메일은 총 20통까지 내보낼 수 있으며 병합 PDF도 메일 수로 계산합니다. 첨부 파일 외부 열기 및 저장은 총 20회이며 파일당 최대 150 MiB입니다. 같은 내용을 다시 열면 차감되지 않습니다. 검색 등 MCP 작업은 총 50회입니다. 페이지 이동, 본문 읽기, 진행 상황 확인은 무료이며 MCP 내보내기는 데스크톱과 한도를 공유합니다.",
+          "Codex, Claude Desktop 또는 DeepSeek Harness로 로컬 메일을 찾고 견적을 비교하며 첨부 파일을 정리하세요. 작업은 언제든 취소할 수 있습니다.",
+          "여러 OST와 PST에서 메일과 첨부 파일을 검색하고 메일을 열어도 목록 위치를 유지하세요. 검색 조건을 재사용하고 특정 사서함의 결과를 숨기거나 다시 검색할 수 있습니다.",
+          "연도, 월, 날짜 범위, 폴더 또는 크기별로 PST를 분할합니다. 병합할 때 경로가 같은 폴더를 합치고 중복 메일을 건너뛸 수 있습니다.",
+          "OST에서 폴더, 보낸 사람, 날짜 또는 키워드로 메일을 선택하고 쓰기 계획을 확인한 후 PST로 변환하세요.",
+          "데스크톱에서 메일 열람, 검색, OST 변환 및 PST 도구는 무료로 무제한 이용할 수 있습니다. 무료 버전은 사서함 2개 동시 검색과 메일 내보내기 총 20통, 첨부 파일 열기 또는 저장 총 20회, AI 작업 총 50회를 지원합니다.",
           "한 번 구매하면 사용량 및 동시 검색 제한이 해제됩니다. 구독이 필요 없으며 기존 영구 구매는 업데이트 후에도 유효합니다."
         ]
       },
       "de-DE": {
-        "title": "OST und PST mit KI durchsuchen",
+        "title": "KI-Suche, mehrere Postfächer, Teilen und Zusammenführen von PST-Dateien",
         "changes": [
-          "Im MCP-Bereich richten Sie lokale E-Mail-Suche und Export für Codex, Claude Desktop oder DeepSeek Harness ein. DeepSeek Harness erfordert eine Bestätigung in den Konnektoren. Clients können Ergebnisse und Texte an den Modellanbieter senden. Sie können Aufträge abbrechen und die letzten 500 abgeschlossenen Vorgänge ansehen oder löschen.",
-          "Lesen und durchsuchen Sie alle E-Mails in OST-, PST-, MSG- und EML-Dateien kostenlos. Öffnen Sie mehrere Postfächer und durchsuchen Sie bis zu 2 gleichzeitig nach Nachrichten oder Anhängen.",
-          "Die vollständige und selektive OST-Konvertierung sowie das Prüfen, Reparieren, Teilen und Zusammenführen von PST-Dateien sind in der Desktop-App kostenlos. Die Reparatur speichert wiederherstellbare Nachrichten in einer neuen Datei. Das Original bleibt unverändert.",
-          "Das kostenlose Kontingent gilt pro Windows-Benutzer auf diesem PC für alle Postfächer und bleibt bei einer Neuinstallation erhalten. Exportieren Sie 20 Nachrichten. In einer gemeinsamen PDF zählt jede Nachricht einzeln. Anhänge bis je 150 MiB lassen sich insgesamt 20-mal extern öffnen oder speichern. Erneutes Öffnen desselben Inhalts ist kostenlos. Sie haben 50 MCP-Aktionen wie Suchanfragen. Blättern, Lesen und Statusabfragen sind kostenlos. MCP-Exporte nutzen das Desktop-Kontingent.",
+          "Mit Codex, Claude Desktop oder DeepSeek Harness finden Sie lokale E-Mails, vergleichen Angebote und ordnen Anhänge. Aufträge lassen sich jederzeit abbrechen.",
+          "Durchsuchen Sie mehrere OST- und PST-Dateien nach E-Mails und Anhängen. Die Listenposition bleibt beim Öffnen erhalten. Filter sind wiederverwendbar, einzelne Postfächer lassen sich ausblenden oder erneut durchsuchen.",
+          "Teilen Sie PST-Dateien nach Jahr, Monat, Zeitraum, Ordner oder Größe. Beim Zusammenführen können Sie gleiche Ordnerpfade vereinen und Duplikate überspringen.",
+          "Konvertieren Sie ausgewählte OST-Nachrichten in eine PST. Filtern Sie nach Ordner, Absender, Datum oder Stichwort und prüfen Sie vorab den Schreibplan.",
+          "Lesen, Suchen, OST-Konvertierung und PST-Tools sind auf dem Desktop kostenlos und unbegrenzt. Die kostenlose Version erlaubt 2 Postfächer je Suche, insgesamt 20 E-Mail-Exporte, 20 Öffnungs- oder Speichervorgänge für Anhänge und 50 KI-Vorgänge.",
           "Ein einmaliger Kauf hebt diese Nutzungs- und Suchlimits dauerhaft auf. Es gibt kein Abo. Bestehende Käufe bleiben nach dem Update gültig."
         ]
       },
       "fr-FR": {
-        "title": "Rechercher dans les OST et PST avec l’IA",
+        "title": "Recherche par IA, boîtes multiples, fractionnement et fusion de PST",
         "changes": [
-          "Configurez la recherche locale et l’export des messages pour Codex, Claude Desktop ou DeepSeek Harness dans la section MCP. DeepSeek Harness exige une confirmation dans les connecteurs. Les clients peuvent transmettre les résultats et les messages au fournisseur du modèle. Annulez les tâches et consultez ou effacez les 500 dernières opérations terminées.",
-          "Lisez et recherchez gratuitement tous vos messages OST, PST, MSG et EML. Ouvrez plusieurs boîtes et sélectionnez-en jusqu’à 2 par recherche de messages ou de pièces jointes.",
-          "Sur le bureau, la conversion OST complète ou sélective et les outils de vérification, réparation, fractionnement et fusion PST sont gratuits. La réparation enregistre les messages récupérables dans un nouveau fichier sans modifier l’original.",
-          "Les quotas gratuits sont cumulés par utilisateur Windows sur ce PC et conservés après réinstallation. Exportez 20 messages, y compris chaque message d’un PDF fusionné. Ouvrez ou enregistrez 20 pièces jointes au total, de 150 MiB chacune au maximum. Rouvrir un contenu identique est gratuit. Vous disposez de 50 opérations MCP, dont les recherches. La pagination, la lecture des résultats et le suivi sont gratuits. Les exports MCP partagent les quotas du bureau.",
+          "Avec Codex, Claude Desktop ou DeepSeek Harness, retrouvez des e-mails locaux, comparez des devis et classez vos pièces jointes. Vous pouvez annuler une tâche à tout moment.",
+          "Recherchez des e-mails et pièces jointes dans plusieurs OST ou PST. Gardez votre position en ouvrant un message, réutilisez les filtres, masquez les résultats d’une boîte ou relancez sa recherche.",
+          "Fractionnez un PST par année, mois, période, dossier ou taille. Lors de la fusion, regroupez les dossiers de même chemin et ignorez les doublons si vous le souhaitez.",
+          "Convertissez une sélection de messages OST en PST. Filtrez par dossier, expéditeur, date ou mot-clé et vérifiez le plan avant l’écriture.",
+          "Sur PC, lecture, recherche, conversion OST et outils PST sont gratuits et illimités. La version gratuite permet de consulter 2 boîtes à la fois et offre au total 20 exports de messages, 20 ouvertures ou enregistrements de pièces jointes et 50 opérations par IA.",
           "Un achat unique lève ces limites d’utilisation et de recherche, sans abonnement. Votre achat à vie reste valable après la mise à jour."
         ]
       },
       "it-IT": {
-        "title": "Cerca in OST e PST con l’IA",
+        "title": "Ricerca con IA, più caselle, divisione e unione di file PST",
         "changes": [
-          "Nella sezione MCP configura ricerca ed esportazione della posta locale per Codex, Claude Desktop o DeepSeek Harness. DeepSeek Harness richiede conferma nei connettori. I client possono inviare risultati e messaggi al fornitore del modello. Puoi annullare attività, vedere o cancellare le ultime 500 operazioni completate.",
-          "Leggi e cerca gratuitamente tutti i messaggi nei file OST, PST, MSG ed EML. Apri più caselle e selezionane fino a 2 per ogni ricerca di messaggi o allegati.",
-          "Sul desktop sono gratuiti la conversione completa o selettiva di OST e gli strumenti di verifica, riparazione, divisione e unione PST. La riparazione salva i messaggi recuperabili in un nuovo file senza modificare l’originale.",
-          "Le quote gratuite sono condivise tra le caselle per utente Windows su questo PC e restano dopo la reinstallazione. Esporta 20 messaggi, contando ogni messaggio nei PDF uniti. Apri o salva allegati fino a 20 volte in totale, con un massimo di 150 MiB per file. Riaprire lo stesso contenuto è gratuito. Hai 50 operazioni MCP, incluse le ricerche. Sfogliare e leggere i risultati e controllare lo stato è gratuito. Le esportazioni MCP condividono le quote del desktop.",
+          "Con Codex, Claude Desktop o DeepSeek Harness puoi cercare email locali, confrontare preventivi e ordinare gli allegati. Puoi annullare le attività in qualsiasi momento.",
+          "Cerca messaggi e allegati in più OST e PST senza perdere la posizione quando apri un’email. Riutilizza i filtri, nascondi i risultati di una casella o ripeti la ricerca solo per quella casella.",
+          "Dividi un PST per anno, mese, periodo, cartella o dimensione. Quando unisci i PST puoi accorpare le cartelle con lo stesso percorso e saltare i messaggi duplicati.",
+          "Converti i messaggi selezionati da OST a PST. Filtra per cartella, mittente, data o parola chiave e controlla il piano prima di scrivere.",
+          "Lettura, ricerca, conversione OST e strumenti PST sono gratuiti e illimitati sul desktop. La versione gratuita consente di cercare in 2 caselle insieme e include in totale 20 esportazioni di messaggi, 20 aperture o salvataggi di allegati e 50 operazioni con l’IA.",
           "Un acquisto unico rimuove questi limiti di utilizzo e ricerca, senza abbonamento. Gli acquisti permanenti precedenti restano validi dopo l’aggiornamento."
         ]
       },
       "es-ES": {
-        "title": "Buscar en OST y PST con IA",
+        "title": "Búsqueda con IA, varios buzones, división y combinación de archivos PST",
         "changes": [
-          "Configura la búsqueda y exportación de correo local para Codex, Claude Desktop o DeepSeek Harness en la sección MCP. DeepSeek Harness requiere confirmación en Conectores. Los clientes pueden enviar resultados y mensajes al proveedor del modelo. Cancela tareas y consulta o borra las últimas 500 operaciones completadas.",
-          "Lee y busca gratis todos los mensajes de archivos OST, PST, MSG y EML. Abre varios buzones y selecciona hasta 2 por búsqueda de mensajes o adjuntos.",
-          "En el escritorio son gratuitas la conversión completa o selectiva de OST y la comprobación, reparación, división y combinación de PST. La reparación guarda los mensajes recuperables en un archivo nuevo sin modificar el original.",
-          "Los límites gratuitos se comparten entre buzones para cada usuario de Windows en este equipo y se conservan al reinstalar. Exporta 20 mensajes, contando cada mensaje de un PDF combinado. Abre o guarda adjuntos hasta 20 veces en total, con un máximo de 150 MiB por archivo. Volver a abrir el mismo contenido es gratis. Dispones de 50 operaciones MCP, como búsquedas. Pasar de página, leer resultados y consultar el progreso es gratis. Las exportaciones MCP comparten los límites del escritorio.",
+          "Usa Codex, Claude Desktop o DeepSeek Harness para buscar correos locales, comparar presupuestos y organizar adjuntos. Puedes cancelar las tareas en cualquier momento.",
+          "Busca correo y adjuntos en varios OST y PST sin perder tu posición al abrir mensajes. Reutiliza filtros, oculta resultados de un buzón o repite solo su búsqueda.",
+          "Divide archivos PST por año, mes, periodo, carpeta o tamaño. Al combinarlos, puedes unir carpetas con la misma ruta y omitir mensajes duplicados.",
+          "Convierte mensajes seleccionados de OST a PST. Filtra por carpeta, remitente, fecha o palabra clave y revisa el plan antes de guardar.",
+          "La lectura, la búsqueda, la conversión de OST y las herramientas PST de escritorio son gratuitas e ilimitadas. La versión gratuita permite buscar en 2 buzones a la vez e incluye en total 20 exportaciones de mensajes, 20 aperturas o guardados de adjuntos y 50 operaciones con IA.",
           "Un pago único elimina estos límites de uso y búsqueda, sin suscripción. Las compras anteriores siguen vigentes después de actualizar."
         ]
       },
       "pt-BR": {
-        "title": "Pesquise em OST e PST com IA",
+        "title": "Busca com IA, várias caixas, divisão e mesclagem de arquivos PST",
         "changes": [
-          "Configure busca e exportação de emails locais para Codex, Claude Desktop ou DeepSeek Harness na seção MCP. O DeepSeek Harness exige confirmação em Conectores. Os clientes podem enviar resultados e mensagens ao provedor do modelo. Cancele tarefas e consulte ou limpe as últimas 500 operações concluídas.",
-          "Leia e pesquise gratuitamente todas as mensagens em arquivos OST, PST, MSG e EML. Abra várias caixas e selecione até 2 por pesquisa de mensagens ou anexos.",
-          "No aplicativo de desktop, a conversão completa ou seletiva de OST e as ferramentas de verificação, reparo, divisão e mesclagem de PST são gratuitas. O reparo salva mensagens recuperáveis em um novo arquivo e preserva o original.",
-          "Os limites gratuitos são compartilhados entre caixas por usuário do Windows neste PC e mantidos após a reinstalação. Exporte 20 mensagens, contando cada mensagem de um PDF combinado. Abra ou salve anexos até 20 vezes no total, com até 150 MiB por arquivo. Reabrir o mesmo conteúdo é grátis. Você tem 50 operações MCP, incluindo pesquisas. Mudar de página, ler resultados e consultar o andamento é grátis. As exportações MCP compartilham os limites do desktop.",
+          "Use o Codex, o Claude Desktop ou o DeepSeek Harness para encontrar e-mails locais, comparar orçamentos e organizar anexos. Você pode cancelar tarefas a qualquer momento.",
+          "Pesquise mensagens e anexos em vários OST e PST sem perder sua posição ao abrir um e-mail. Reutilize filtros, oculte resultados de uma caixa ou repita a busca só nela.",
+          "Divida arquivos PST por ano, mês, período, pasta ou tamanho. Ao mesclar, você pode unir pastas com o mesmo caminho e ignorar mensagens duplicadas.",
+          "Converta mensagens selecionadas de OST para PST. Filtre por pasta, remetente, data ou palavra-chave e confira o plano antes de gravar.",
+          "Leitura, pesquisa, conversão de OST e ferramentas PST no desktop são gratuitas e ilimitadas. A versão gratuita permite pesquisar em 2 caixas por vez e inclui um total de 20 exportações de mensagens, 20 aberturas ou salvamentos de anexos e 50 operações com IA.",
           "Uma compra única remove esses limites de uso e pesquisa, sem assinatura. Compras vitalícias anteriores continuam válidas após a atualização."
         ]
       }

@@ -34,10 +34,25 @@ async function test() {
           const table = document.querySelector('.pricing tbody');
           if (table) {
             const rows = [...table.rows];
+            const green = rows.filter(row => {
+              const style = getComputedStyle(row.cells[1]);
+              return style.color === 'rgb(116, 229, 196)' && Number(style.fontWeight) >= 600;
+            });
+            const unlimited = ['archiveReading','fileReading','convert','pstTools','repair','attachmentScan'];
+            if (green.length !== unlimited.length || !green.every(row=>unlimited.includes(row.dataset.feature)))
+              throw Error('Unlimited features must be highlighted: '+location.pathname);
+            const rules = [...document.querySelectorAll('.pricing ol.rules > li')];
+            const ai = table.querySelector('[data-feature=MCP]').cells[0].textContent;
+            if (ai.includes('MCP') || ai !== document.querySelector('.nav-mcp').textContent ||
+                rules.length !== 4 || !rules.every((li,i)=>li.querySelector('b').textContent ===
+                  rows[i+6].cells[0].textContent.split(' · ')[0] && li.textContent.includes(['20','20','50','2'][i])))
+              throw Error('Missing localized usage rules: '+location.pathname);
             const files = table.querySelector('[data-feature=fileReading]');
             if (!files || !files.cells[1].textContent || /20/.test(files.textContent) ||
                 !rows.slice(0,6).every(row=>[1,2].every(i=>row.cells[i].textContent === files.cells[i].textContent)) ||
                 (lang==='en-US' && (files.cells[1].textContent!=='Free, Unlimited' || files.cells[2].textContent!=='Same as Free')) ||
+                (lang==='zh-CN' && files.cells[1].textContent!=='免费，无任何限制') ||
+                (lang==='zh-TW' && files.cells[1].textContent!=='免費，無任何限制') ||
                 rows.filter(row=>/20/.test(row.textContent)).length !== 2 ||
                 !/OST.*PST/.test(table.querySelector('[data-feature=archiveReading]').cells[0].textContent) ||
                 !/20/.test(table.querySelector('[data-feature=export]').cells[1].textContent) ||
@@ -55,7 +70,7 @@ async function test() {
           if (document.querySelector('.hero .os')) throw Error('Unexpected system badge');
           if (entries.length) {
             const [cost, requirements] = entries.map(el=>el.querySelector('p').textContent);
-            if (!['OST','PST','MSG','EML','PDF','20','50','MCP'].every(term=>cost.includes(term)) ||
+            if (!['OST','PST','MSG','EML','PDF','20','50'].every(term=>cost.includes(term)) ||
                 !['Windows 10', 'Windows 11', '1809', 'x64'].every(term=>requirements.includes(term))) {
               throw Error('Missing pricing or system details: '+location.pathname);
             }
@@ -142,8 +157,14 @@ async function test() {
       const lang = path==='/'?'en-US':path.slice(1,3)+'-'+path.slice(4,6).toUpperCase();
       const t=require('./locales/'+lang+'.json');
       const brief=await (await fetch(base+path+'llms.txt')).text();
-      for (const suffix of ['', 'faq/', 'pricing/', 'ai-mcp/']) {
+      for (const suffix of ['', 'faq/', 'pricing/', 'ai-mcp/', 'privacy/']) {
         const html=await (await fetch(base+path+suffix)).text();
+        if (suffix !== 'pricing/') {
+          for (const k of ['localData','aiData']) {
+            assert(brief.includes(t[k]) && html.includes(t[k]),path+suffix+' '+k);
+          }
+        }
+        if (suffix === 'privacy/') continue;
         for (const k of ['freeReading','freeConvert','freePst','freeRepair']) {
           assert(brief.includes(t[k]) && html.includes(t[k]),path+suffix+' '+k);
         }

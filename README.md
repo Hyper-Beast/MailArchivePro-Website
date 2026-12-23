@@ -8,7 +8,9 @@ Connect **Codex, Claude Desktop or DeepSeek Harness** to [19 local MCP tools](ht
 
 > Search both mailboxes for PDF invoices with mailarchive_pro. List the sender, date and filename. Flag duplicate attachments and incomplete results. Wait for me to confirm the output folder before saving anything.
 
-Connect only a client you trust. It can read messages and write files using your Windows permissions. The client may send content, file paths and results to its model provider. Ordinary desktop mail processing works offline with the required components and a valid cached Store license. [Privacy](https://mailarchivepro.kirin.work/privacy/)
+MailArchive Pro processes mail locally and does not upload your messages or attachments. Ordinary desktop mail processing works offline with the required components and a valid cached Store license.
+
+Connect only an AI client you trust. It can read messages and write files using your Windows permissions. It may send message content, file paths and results to its model provider. The provider may retain that data or use it for model training, depending on its terms, your account type and your privacy settings. [Privacy](https://mailarchivepro.kirin.work/privacy/)
 
 **[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://mailarchivepro.kirin.work/changelog/)
 
@@ -34,7 +36,7 @@ Connect only a client you trust. It can read messages and write files using your
 | [List and search mailbox attachments](https://mailarchivepro.kirin.work/attachment-center/) | All eligible attachments | Same as Free |
 | [Export MSG, EML or PDF](https://mailarchivepro.kirin.work/email-export/) | 20 messages in total | Unlimited |
 | Open attachments externally or save them | 20 in total | Unlimited |
-| [Metered MCP operations](https://mailarchivepro.kirin.work/ai-mcp/) | 50 in total | Unlimited |
+| [AI search and other AI operations](https://mailarchivepro.kirin.work/ai-mcp/) | 50 in total | Unlimited |
 | [Search multiple mailboxes together](https://mailarchivepro.kirin.work/multi-mailbox-search/) | 2 per search | No free-edition cap |
 
 The free allowances apply across mailboxes and clients for the current Windows user and survive reinstallation. Each message in a combined PDF counts. Saving an attachment counts each time. Reopening identical content externally is free. A single attachment can be up to 150 MiB.
