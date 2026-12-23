@@ -59,17 +59,43 @@ tool_groups = {
     'jobControl': ('get_job_status', 'get_job_report', 'cancel_job'),
 }
 guides = {
+    'ost': ('ost-viewer', 10, 'search', ('qost', 'qorphan', 'qfree')),
+    'pst': ('pst-viewer', 5, 'mail', ('qreadPst', 'qoutlook', 'qfree')),
+    'convert': ('ost-to-pst', 8, 'swap', ('qconvert', 'qsize')),
     'ai': ('ai-mcp', 16, 'ai', ('qai', 'qmeter')),
     'mailboxes': ('multi-mailbox-search', 11, 'search', ('qmulti', 'qai')),
     'pstTools': ('free-pst-tools', 13, 'file', ('qpst', 'qrepair')),
     'attachments': ('attachment-center', 2, 'link', ('qattachments',)),
     'repair': ('free-pst-repair', 9, 'shield', ('qrepair', 'qrecover')),
-    'convert': ('ost-to-pst', 8, 'swap', ('qconvert',)),
-    'ost': ('ost-viewer', 10, 'search', ('qost',)),
-    'pst': ('pst-viewer', 5, 'mail', ('qoutlook',)),
+    'split': ('pst-splitter', 13, 'file', ('qsplit', 'qreadPst')),
+    'merge': ('pst-merger', 14, 'file', ('qmerge', 'qmulti')),
+    'orphan': ('orphaned-ost', 1, 'search', ('qorphan', 'qost')),
+    'html': ('email-rendering', 5, 'mail', ('qhtml', 'qinline', 'qoutlook')),
+    'offline': ('open-ost-offline', 10, 'shield', ('qprepare', 'qoffline', 'qsystem')),
+    'compareFiles': ('ost-vs-pst', 1, 'swap', ('qdifference', 'qreadPst', 'qconvert')),
     'messages': ('msg-eml-viewer', 1, 'file', ('qmessages', 'qoffline')),
     'exporting': ('email-export', 6, 'export', ('qpdf', 'qexport')),
 }
+# Link to the next useful task instead of repeating the entire catalog on each guide.
+related = {
+    'ost': ('orphan', 'offline', 'convert'),
+    'pst': ('html', 'repair', 'pstTools'),
+    'convert': ('orphan', 'compareFiles', 'pst'),
+    'ai': ('mailboxes', 'attachments', 'exporting'),
+    'mailboxes': ('ost', 'pst', 'ai'),
+    'pstTools': ('split', 'merge', 'repair'),
+    'attachments': ('html', 'mailboxes', 'exporting'),
+    'repair': ('pst', 'split', 'merge'),
+    'split': ('pst', 'merge', 'repair'),
+    'merge': ('pst', 'split', 'mailboxes'),
+    'orphan': ('ost', 'convert', 'offline'),
+    'html': ('ost', 'pst', 'attachments'),
+    'offline': ('ost', 'orphan', 'pst'),
+    'compareFiles': ('ost', 'pst', 'convert'),
+    'messages': ('html', 'attachments', 'exporting'),
+    'exporting': ('convert', 'messages', 'attachments'),
+}
+assert guides.keys() == related.keys()
 routes = {'home': '', **{k: v[0] for k, v in guides.items()},
           'pricing': 'pricing', 'faq': 'faq', 'changes': 'changelog', 'privacy': 'privacy'}
 icons = {
@@ -177,7 +203,7 @@ def render(lang, page):
                         for l, u in localized.items())
     brand = f'<a class="brand" href="{home}"><img src="/assets/icon.png" width="38" height="38" alt="">MailArchive Pro</a>'
     store_link = f'href="{STORE}" target="_blank" rel="noopener noreferrer"'
-    cta = f'<a class="btn primary" {store_link}>{icon("windows")}{t["get"]}</a>'
+    cta = f'<a class="btn primary" {store_link}>{icon("windows")}{t["freeGet"]}</a>'
     github_icon = '<svg aria-hidden="true" class="github" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.11.82 2.24v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>'
     nav = f'''<a class="nav-mcp" href="{url(lang, 'ai')}" title="{t['ai']}">{t["aiSearch"]}</a>
       <a href="{home}#features">{t["features"]}</a>
@@ -218,7 +244,7 @@ def render(lang, page):
     arrows = ''.join(f'<button class="round {k}" aria-label="{t[k]}">{icon(direction)}</button>'
                      for k, direction in [('previous', 'left'), ('next', 'right')])
     gallery = f'''<figure id="screenshots" aria-label="{t["shots"]}">
-       <div class="stage">{arrows}<button class="frame" aria-label="{t["zoom"]}">
+       <div class="stage">{arrows}<button class="frame" id="show" aria-label="{t["zoom"]}">
        <img class="shot" src="{image}" width="1600" height="900" fetchpriority="high" alt="{captions[first-1]}"><span>{icon('expand')}</span></button></div>
        <div class="dots">{dots}</div><figcaption aria-live="polite"><b>1 / {len(order)}</b> <span>{captions[first-1]}</span></figcaption>
        <dialog aria-label="{t["shots"]}"><button class="round close" aria-label="{t["close"]}">{icon("close")}</button>
@@ -253,7 +279,6 @@ def render(lang, page):
     privacy_notice = f'<div class="data-note"><b>{t["localData"]}</b><p>{t["aiData"]}</p></div>'
     offline = '\n\n'.join((s['offline'], t['aiData'], t['permission']))
     intro = f'<span class="edition">MailArchive Pro 2.0 · {t["aiSearch"]}</span>'
-    ai_link = f'<a class="btn secondary" href="{url(lang,"ai")}">{icon("ai")}{t["ai"]}</a>'
     price = f'''<section class="narrow pricing">{intro if page == "pricing" else ""}{heading(t["pricing"])}
       <p>{s["reading"]}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
       <th>{t["free"]}<strong>US$0</strong></th><th>{t["paid"]}
@@ -269,7 +294,15 @@ def render(lang, page):
         'qcost': terms,
         'qsystem': t['system'],
         'qfree': '\n'.join(t[k] for k in free_keys),
-        'qai': joiner.join((s['ai'], t['aiSummary'])) + '\n\n' + t['localData'] + ' ' + t['aiData'],
+        'qreadPst': t['openPst'] + ' ' + t['freeReading'],
+        'qorphan': t['orphanAnswer'],
+        'qhtml': t['htmlAnswer'],
+        'qsize': t['sizeAnswer'],
+        'qsplit': t['splitAnswer'],
+        'qmerge': t['mergeAnswer'],
+        'qprepare': t['offlineAnswer'],
+        'qdifference': t['compareFilesAnswer'],
+        'qai': joiner.join((s['ai'], t['aiSummary'], t['aiFees'])) + '\n\n' + t['localData'] + ' ' + t['aiData'],
         'qmeter': t['metering'],
         'qpst': t['freePst'] + ' ' + t['pstSteps'],
         'qmulti': t['multiSteps'],
@@ -290,27 +323,30 @@ def render(lang, page):
     def guide_title(key):
         return t.get(key + 'Title', t[key])
 
-    for k, (_, _, glyph, _) in guides.items():
-        if page != k:
-            cards += f'''<a href="{url(lang,k)}"><div>{icon(glyph)}{icon("arrow")}</div>
-              <h3>{guide_title(k)}</h3><p>{t[k+"Summary"]}</p></a>'''
+    for k in related.get(page, guides):
+        cards += f'''<a href="{url(lang,k)}"><div>{icon(guides[k][2])}{icon("arrow")}</div>
+          <h3>{guide_title(k)}</h3><p>{t[k+"Summary"]}</p></a>'''
     tools = f'<section id="features" class="wrap tools"><h2>{t["tools"]}</h2><div class="cards">{cards}</div></section>'
     title = f'{t[page]} | MailArchive Pro'
-    desc = t['lead']
+    desc = t['viewerMeta']
     if page == 'home':
-        title = f'MailArchive Pro – {t["pageTitle"]}'
-        body = f'''<div class="hero wrap">{intro}
-          <h1>{t["title"]}<em>{t["accent"]}</em></h1><p>{desc}</p>
-          <div class="buttons">{cta}{ai_link}</div>
-          <a class="jump-free" href="#free-desktop">{t["freeLabel"]}{icon('down')}</a>
+        title = f'{t["pageTitle"]} | MailArchive Pro'
+        highlights = ''.join(f'<li><a href="{url(lang,k)}">{t[k+"Benefit"]}</a></li>'
+                             for k in ('convert', 'pstTools', 'offline'))
+        body = f'''<div class="hero wrap"><span class="edition">MailArchive Pro 2.0 · Windows 10 / 11</span>
+          <h1>{t["viewerPrefix"]}<em>{t["viewerName"]}</em>{t["viewerSuffix"]}</h1>
+          <div class="sub">{t["viewerLayout"]}<span>{t["noOutlook"]}</span></div>
+          <p>{t["viewerIntro"]}</p>
+          <div class="buttons">{cta}<a class="btn secondary" href="#ai-demo">{icon("ai")}{t["watchAI"]}</a></div>
+          <ul class="highlights">{highlights}</ul></div>
+          <div class="wrap showcase">{gallery}</div>{desktop}
+          <section class="wrap demo-block"><h2>{t["title"]}{t["accent"]}</h2><p>{t["lead"]}</p>
           {conversation(lang)}
           <details class="more-prompts"><summary>{t['examples']}{icon('down')}</summary>{prompt_panel(t, lang)}</details>
-          {privacy_notice}</div>
-          {desktop}<div class="wrap showcase">
-          <a href="#screenshots" id="show">{icon("gallery")}{t["shots"]}</a>{gallery}</div>
+          {privacy_notice}</section>
           {tools}{price}{questions}'''
     elif page == 'ai':
-        desc = t['aiSummary'] + ' ' + t['lead']
+        desc = t['aiSummary']
         groups = ''
         for key, names in tool_groups.items():
             tags = ''.join(f'<code>{name}</code>' for name in names)
@@ -322,7 +358,7 @@ def render(lang, page):
           {prompt_panel(t, lang)}{gallery}
           <div class="narrow"><h2>{t["privacy"]}</h2><p>{t["permission"]}</p>
           <a href="{url(lang,'privacy')}">{t["privacy"]} →</a>
-          <h2>{t["qmeter"]}</h2><p>{t["metering"]}</p>{rules}
+          <h2>{t["qmeter"]}</h2><p>{t["metering"]}</p><p>{t["aiFees"]}</p>{rules}
           <a href="{url(lang,'pricing')}">{t["pricing"]} →</a>
           <h2 id="ai-tools">mailarchive_pro · MCP</h2><dl class="tool-list">{groups}</dl></div></article>
           {desktop}{tools}'''
@@ -332,13 +368,19 @@ def render(lang, page):
         extra = {
             'qconvert': [t['specialConvert'], s['convert']],
             'qost': [s['search']],
-            'qoutlook': [t['specialPst'], s['contacts'], t['freePst']],
+            'qreadPst': [t['specialPst'], s['contacts']],
+            'qinline': [t['attachmentRule']],
+            'qprepare': [t['openOst']],
+            'qsplit': [t['freePst']],
+            'qmerge': [t['freePst']],
             'qmessages': [s['message']],
             'qattachments': [s['filters']],
         }
+        # This question refers to the example image on the HTML guide only.
+        guide_answers = {**faq, 'qinline': t['htmlExample']}
         sections = ''
         for q in guides[page][3]:
-            paragraphs = [faq[q], *extra.get(q, [])]
+            paragraphs = [guide_answers[q], *extra.get(q, [])]
             if q == 'qconvert':
                 paragraphs = [p.replace('OST2PST', '<a href="https://github.com/Hyper-Beast/OST2PST">OST2PST</a>') for p in paragraphs]
             sections += f'<h2>{t[q]}</h2>' + ''.join(f'<p>{p}</p>' for p in paragraphs)
@@ -374,7 +416,8 @@ def render(lang, page):
     schema = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'MailArchive Pro',
               'url': HOST + home, 'inLanguage': lang, 'operatingSystem': 'Windows 10 1809+ x64, Windows 11 x64',
               'applicationCategory': 'UtilitiesApplication', 'downloadUrl': STORE, 'screenshot': HOST + image,
-              'description': strings[lang]['lead'], 'releaseNotes': HOST + url(lang, 'changes'),
+              'description': unescape(desc) if page in guides else strings[lang]['viewerMeta'],
+              'releaseNotes': HOST + url(lang, 'changes'),
               'softwareVersion': releases[0]['version'],
               'featureList': [strings[lang][k] for k in free_keys] +
                              [strings[lang]['aiSummary'], store[lang]['reading'], strings[lang]['scope']] +
@@ -400,7 +443,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=badge23"><script defer src="/assets/site.js?v=badge23"></script>
+<link rel="stylesheet" href="/assets/site.css?v=viewer2"><script defer src="/assets/site.js?v=viewer2"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{body}</main>{footer}</body></html>'''
@@ -409,10 +452,12 @@ def render(lang, page):
 def brief(lang):
     """A crawlable summary using the same localized terms as the HTML and JSON-LD."""
     t, s = strings[lang], store[lang]
-    lines = ['# MailArchive Pro 2.0', '', '> ' + t['lead'], '', '## ' + t['freeLabel'], '']
+    lines = ['# MailArchive Pro 2.0', '', '> ' + t['viewerMeta'], '', '## ' + t['freeLabel'], '']
     lines.extend('- ' + t[k] for k in free_keys)
-    lines.extend(['', '## ' + t['pricing'], '', s['reading'], '', t['scope'], '', numbered_rules(t), '', s['purchase'],
-                  '', '## ' + t['ai'], '', t['aiSummary'], '', t['metering'],
+    lines.extend(['', t['qorphan'], t['orphanAnswer'], '', t['qhtml'], t['htmlAnswer'],
+                  '', t['qsize'], t['sizeAnswer']])
+    lines.extend(['', '## ' + t['pricing'], '', t['qcost'], '', s['reading'], '', t['scope'], '', numbered_rules(t), '', s['purchase'],
+                  '', '## ' + t['ai'], '', t['aiSummary'], '', t['metering'], '', t['aiFees'],
                   '', t['localData'], '', t['aiData'], '', t['permission'],
                   '', '## ' + t['features'], ''])
     lines.extend(f'- [{t.get(key+"Title", t[key])}]({HOST}{url(lang, key)})' for key in routes)

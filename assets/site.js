@@ -157,7 +157,6 @@ function gallery() {
     button.addEventListener('click', () => select(current + (button.matches('.next') ? 1 : -1)));
   }
   $('.frame').addEventListener('click', open);
-  $('#show')?.addEventListener('click', open);
   dialog.addEventListener('click', event => {
     if (event.target === big) {
       const rect = big.getBoundingClientRect();

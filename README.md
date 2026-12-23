@@ -1,6 +1,12 @@
-# MailArchive Pro
+# MailArchive Pro · Free OST & PST Viewer for Windows
 
-Read and search all accessible mail in OST, PST, MSG and EML files for free, without Outlook. Desktop OST to PST conversion, PST checks, splitting, merging and PST repair are free and unlimited.
+Open [OST](https://mailarchivepro.kirin.work/ost-viewer/) and [PST](https://mailarchivepro.kirin.work/pst-viewer/) files without installing Outlook or signing in to a mailbox. Read and search all accessible mail for free, including MSG and EML files. The [Outlook-style reading pane](https://mailarchivepro.kirin.work/email-rendering/) displays HTML messages with tables and inline images.
+
+![MailArchive Pro showing PST folders, the message list and an HTML email with an inline illustration, a table and a CSV attachment](assets/en-US-5.webp)
+
+- [Open an orphaned OST](https://mailarchivepro.kirin.work/orphaned-ost/) or [prepare for offline reading](https://mailarchivepro.kirin.work/open-ost-offline/).
+- [Compare OST and PST](https://mailarchivepro.kirin.work/ost-vs-pst/) and [convert OST to PST for free](https://mailarchivepro.kirin.work/ost-to-pst/).
+- [Repair](https://mailarchivepro.kirin.work/free-pst-repair/), [split](https://mailarchivepro.kirin.work/pst-splitter/) or [merge](https://mailarchivepro.kirin.work/pst-merger/) PST files for free without usage limits in the desktop app.
 
 ## Ask AI to search your mail in version 2.0
 
@@ -13,8 +19,6 @@ MailArchive Pro processes mail locally and does not upload your messages or atta
 Connect only an AI client you trust. It can read messages and write files using your Windows permissions. It may send message content, file paths and results to its model provider. The provider may retain that data or use it for model training, depending on its terms, your account type and your privacy settings. [Privacy](https://mailarchivepro.kirin.work/privacy/)
 
 **[Get the Windows app on Microsoft Store](https://apps.microsoft.com/detail/9nf5ljnfhjbg)** · [Website](https://mailarchivepro.kirin.work/) · [FAQ](https://mailarchivepro.kirin.work/faq/) · [What’s new](https://mailarchivepro.kirin.work/changelog/)
-
-![MailArchive Pro displaying an example email with a table, an image and an attachment](assets/en-US-5.webp)
 
 ## Feedback and support
 
@@ -62,7 +66,7 @@ copies in other projects are snapshots, not the starting point for future websit
 
 Add new versions to `changelog.json` with a four-part version number, the build date and notes for each locale. Each entry has a direct link such as [2.0.0.0](https://mailarchivepro.kirin.work/changelog/#v2.0.0.0).
 
-The generator uses `locales/*.json` and `store.json` to render 15 static pages per language, FAQ and application JSON-LD, and a plain-text [llms.txt](https://mailarchivepro.kirin.work/llms.txt) summary per language. Keep the four unlimited desktop features separate from the metered operations when updating translations. The example prompts only copy text locally. This site never connects to a mailbox or a model.
+The generator uses `locales/*.json` and `store.json` to render 21 static pages per language, FAQ and application JSON-LD, and a plain-text [llms.txt](https://mailarchivepro.kirin.work/llms.txt) summary per language. Keep the four unlimited desktop features separate from the metered operations when updating translations. The example prompts only copy text locally. This site never connects to a mailbox or a model.
 
 Run with Python 3.10 or later. The generator uses only the standard library.
 

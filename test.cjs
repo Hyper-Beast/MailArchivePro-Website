@@ -12,7 +12,7 @@ async function test() {
   try {
     const response = await fetch(base + '/sitemap.xml');
     const paths = [...(await response.text()).matchAll(/<loc>(.+?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-    assert.equal(paths.length, 150);
+    assert.equal(paths.length, 210);
     assert.equal(new Set(paths).size, paths.length);
     const verification = 'googlef1d60b955693db8b.html';
     const proof = await fetch(base + '/' + verification);
@@ -80,7 +80,7 @@ async function test() {
             }
           }
           if (schema['@type']==='FAQPage') {
-            if (schema.mainEntity.length !== 17 || !schema.mainEntity.every((item, i) =>
+            if (schema.mainEntity.length !== 25 || !schema.mainEntity.every((item, i) =>
               item.name === entries[i].querySelector('summary').textContent &&
               item.acceptedAnswer.text === entries[i].querySelector('p').textContent
             )) throw Error('Mismatched FAQ: '+location.pathname);
@@ -176,6 +176,24 @@ async function test() {
         }
       }
       await p.goto(base+path);
+      assert.equal(await p.title(),t.pageTitle+' | MailArchive Pro');
+      assert.equal(await p.textContent('h1'),t.viewerPrefix+t.viewerName+t.viewerSuffix);
+      assert.equal(await p.getAttribute('meta[name=description]','content'),t.viewerMeta);
+      assert.equal(await p.getAttribute('.hero .secondary','href'),'#ai-demo');
+      assert.equal(await p.getAttribute('.showcase .shot','alt'),media[lang].captions[4]);
+      assert.equal(await p.textContent('.showcase figcaption span'),media[lang].captions[4]);
+      assert.equal(await p.locator('.hero + .showcase + #free-desktop + .demo-block #ai-demo').count(),1);
+      assert(brief.includes(t.viewerMeta));
+      for (const [slug, image, text] of [
+        ['email-rendering',5,t.htmlExample],['pst-splitter',13,t.splitAnswer],['pst-merger',14,t.mergeAnswer],
+        ['orphaned-ost',1,t.orphanAnswer],['open-ost-offline',10,t.offlineAnswer],['ost-vs-pst',1,t.compareFilesAnswer]
+      ]) {
+        const href=path+slug+'/';
+        assert(brief.includes(href));
+        const html=await (await fetch(base+href)).text();
+        assert(html.includes('class="shot" src="/assets/'+lang+'-'+image+'.webp"'));
+        assert(html.includes('<p>'+text.replaceAll('&','&amp;').replaceAll("'",'&#x27;')+'</p>'),href);
+      }
       await p.locator('.more-prompts summary').click();
       const panel=p.locator('.examples');
       assert.equal(await p.locator('.more-prompts summary').textContent(),t.examples);
@@ -202,12 +220,12 @@ async function test() {
         assert(!await panel.isVisible());
       }
       await p.setViewportSize({width:1280,height:800});
-      assert.equal(await p.locator('.cards a').count(),10);
+      assert.equal(await p.locator('.cards a').count(),16);
       for (const slug of ['msg-eml-viewer','email-export','attachment-center','ai-mcp','free-pst-tools','multi-mailbox-search']) {
         assert(paths.includes(path + slug + '/'));
         assert.equal(await p.locator('.cards a[href="'+path+slug+'/"]').count(),1);
       }
-      assert.equal(await p.locator('.faq details').count(),17);
+      assert.equal(await p.locator('.faq details').count(),25);
       assert.equal(await p.locator('.pricing tbody tr').count(),10);
       const count = media[lang].captions.length;
       const shots = await p.locator('[data-image]').evaluateAll(items=>items.map(item=>item.dataset.image));
