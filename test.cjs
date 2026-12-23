@@ -297,7 +297,8 @@ async function test() {
     await promo.goto(base+'/zh-cn/');
     async function checkOffer(active) {
       assert.equal(await promo.locator('.holiday').count(),0);
-      assert.equal(await promo.isVisible('.pricing .comparison + time.offer-end'),active);
+      assert.equal(await promo.locator('time.offer-end').count(),1);
+      assert.equal(await promo.isVisible('.pricing thead th:last-child .deal > span > time.offer-end'),active);
       assert.equal(await promo.isVisible('.deal'),active);
       assert.equal(await promo.textContent('.deal del'),'US$9.99');
       assert.match(await promo.textContent('.deal span'),/5 折|50\s*%/);
@@ -311,6 +312,7 @@ async function test() {
         assert.equal(Date.parse(schema.offers[1].validThrough),end-1000);
         assert.equal(await promo.getAttribute('.pricing .btn','href'),storeUrl);
         assert.match(await promo.textContent('.offer-end'),/08:00/);
+        assert.equal(await promo.locator('.offer-end').evaluate(el=>getComputedStyle(el).display),'block');
       }
     }
     await checkOffer(false);

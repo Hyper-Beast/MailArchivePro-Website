@@ -49,11 +49,11 @@ summary::-webkit-details-marker{display:none}
 .primary{background:linear-gradient(115deg,#2576fc,#5152ea);box-shadow:inset 0 1px 0 #ffffff40,0 5px 30px #305bff3d;border-color:#81aaff80;color:white}
 .secondary,.round{background:#141c30ab;border:1px solid #ffffff3d;backdrop-filter:blur(12px)}
 .secondary:hover,.round:hover{background:#2b395ccc;border-color:#ffffff80}
-.offer-end:not([hidden]){display:block;margin:14px 0 0;color:#ffda96;font-size:14px;font-weight:560;text-wrap:balance}
 .lifetime,tbody td.paid-unlimited{color:#ffda96;font-weight:750}
 .lifetime{white-space:nowrap}
 .deal:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:6px;margin:7px auto 0}
-.deal span{color:#ffe0ab;background:#ffba4c1a;border:1px solid #ffc16455;border-radius:16px;font-size:13px;font-weight:650;padding:4px 10px;text-wrap:balance}
+.deal span{max-width:100%;color:#ffe0ab;background:#ffba4c1a;border:1px solid #ffc16455;border-radius:14px;font-size:13px;font-weight:650;padding:6px 8px;text-wrap:balance}
+.offer-end{display:block;margin-top:2px;color:#ffdfb7;font-size:12px;font-weight:450;word-break:normal;text-wrap:balance}
 .deal del{font-size:14px;color:#bdc8e5}
 .deal span:lang(zh){word-break:keep-all}
 .comparison small{display:block;color:#cedaff;font-size:13px;font-weight:480;text-wrap:balance}
@@ -369,6 +369,7 @@ footer img{width:31px;height:31px}
   strong{font-size:17px}
   th:first-child{width:32%}
   .deal span,.comparison small{font-size:11px;padding:3px;line-height:1.35}
+  .offer-end{font-size:11px}
   .deal del{font-size:12px}
   .lifetime{font-size:clamp(14px,4.4vw,19px)}
   thead th{padding-block:14px}

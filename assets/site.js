@@ -216,10 +216,9 @@ function holidayOffer() {
           const date = new Intl.DateTimeFormat(document.documentElement.lang, {
             year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit',
             timeZoneName:'shortOffset'
-          }).format(until);
+          }).format(until).replace(/\s(AM|PM)\b/iu, '\u00a0$1');
           time.textContent = time.dataset.label.replace('{date}', date);
         }
-        time.hidden = !show;
         $('.deal').hidden = !show;
         price.textContent = show ? sale : regularPrice;
         note.textContent = show ? note.dataset.holiday : regularNote;

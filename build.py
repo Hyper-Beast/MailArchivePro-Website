@@ -257,10 +257,11 @@ def render(lang, page):
     price = f'''<section class="narrow pricing">{intro if page == "pricing" else ""}{heading(t["pricing"])}
       <p>{s["reading"]}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
       <th>{t["free"]}<strong>US$0</strong></th><th>{t["paid"]}
-      <span class="deal" hidden><span>{t["saleBadge"]}</span><del>{PRICE}</del></span>
+      <span class="deal" hidden><span>{t["saleBadge"]}
+        <time class="offer-end" datetime="{HOLIDAY_END}" data-label="{t["holidayEnd"]}"></time>
+      </span><del>{PRICE}</del></span>
       <strong class="lifetime">{PRICE}</strong><small>{t["holidayPlan"]}</small></th></tr></thead>
-      <tbody>{rows}</tbody></table></div>
-      <time class="offer-end" datetime="{HOLIDAY_END}" data-label="{t["holidayEnd"]}" hidden></time>{rules}
+      <tbody>{rows}</tbody></table></div>{rules}
       <p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>
       <a class="btn primary" {store_link}>{icon("windows")}{t["freeGet"]}</a>
       <p class="install-note">{t["inApp"]}</p></section>'''
@@ -399,7 +400,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=deadline23"><script defer src="/assets/site.js?v=deadline23"></script>
+<link rel="stylesheet" href="/assets/site.css?v=badge23"><script defer src="/assets/site.js?v=badge23"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{body}</main>{footer}</body></html>'''
