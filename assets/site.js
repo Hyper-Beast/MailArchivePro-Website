@@ -221,6 +221,7 @@ function holidayOffer() {
           time.textContent = time.dataset.label.replace('{date}', date);
         }
         banner.hidden = !show;
+        $('.deal').hidden = !show;
         price.textContent = show ? sale : regularPrice;
         note.textContent = show ? note.dataset.holiday : regularNote;
       }
@@ -234,6 +235,31 @@ function holidayOffer() {
   window.addEventListener('pageshow', refresh);
 }
 holidayOffer();
+
+const info = $('.ai-info');
+if (info) {
+  const fees = $('#ai-fees');
+  let pinned = false;
+  function showFees(open, pin = false) {
+    pinned = pin;
+    fees.hidden = !open;
+    info.setAttribute('aria-expanded', String(open));
+  }
+  info.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse' && !pinned) showFees(true);
+  });
+  info.parentElement.addEventListener('pointerleave', () => {
+    if (!pinned) showFees(false);
+  });
+  info.addEventListener('click', () => showFees(!pinned, !pinned));
+  info.addEventListener('blur', () => showFees(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') showFees(false);
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!info.contains(e.target) && !fees.contains(e.target)) showFees(false);
+  });
+}
 
 // Paint once at each size. The compositor handles the gentle pulse.
 function sky() {

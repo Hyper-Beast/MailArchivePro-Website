@@ -42,15 +42,19 @@ async function test() {
             if (green.length !== unlimited.length || !green.every(row=>unlimited.includes(row.dataset.feature)))
               throw Error('Unlimited features must be highlighted: '+location.pathname);
             const rules = [...document.querySelectorAll('.pricing ol.rules > li')];
-            const ai = table.querySelector('[data-feature=MCP]').cells[0].textContent;
+            const ai = table.querySelector('[data-feature=MCP] th span').textContent;
+            if (!rows.slice(0,6).every(row=>row.querySelector('.included [aria-label]')?.textContent==='✓') ||
+                !rows.slice(6).every(row=>getComputedStyle(row.cells[2]).color==='rgb(255, 218, 150)') ||
+                !document.querySelector('#ai-fees').textContent.includes('MailArchive Pro') ||
+                document.querySelector('.comparison strong').textContent!=='US$0') throw Error(location.pathname);
             if (ai.includes('MCP') || ai !== document.querySelector('.nav-mcp').textContent ||
                 rules.length !== 4 || !rules.every((li,i)=>li.querySelector('b').textContent ===
-                  rows[i+6].cells[0].textContent.split(' · ')[0] && li.textContent.includes(['20','20','50','2'][i])))
+                  rows[i+6].cells[0].firstElementChild.textContent.split(' · ')[0] && li.textContent.includes(['20','20','50','2'][i])))
               throw Error('Missing localized usage rules: '+location.pathname);
             const files = table.querySelector('[data-feature=fileReading]');
             if (!files || !files.cells[1].textContent || /20/.test(files.textContent) ||
                 !rows.slice(0,6).every(row=>[1,2].every(i=>row.cells[i].textContent === files.cells[i].textContent)) ||
-                (lang==='en-US' && (files.cells[1].textContent!=='Free, Unlimited' || files.cells[2].textContent!=='Same as Free')) ||
+                (lang==='en-US' && files.cells[1].textContent!=='Free, Unlimited') ||
                 (lang==='zh-CN' && files.cells[1].textContent!=='免费，无任何限制') ||
                 (lang==='zh-TW' && files.cells[1].textContent!=='免費，無任何限制') ||
                 rows.filter(row=>/20/.test(row.textContent)).length !== 2 ||
@@ -293,6 +297,9 @@ async function test() {
     await promo.goto(base+'/zh-cn/');
     async function checkOffer(active) {
       assert.equal(await promo.isVisible('.holiday'),active);
+      assert.equal(await promo.isVisible('.deal'),active);
+      assert.equal(await promo.textContent('.deal del'),'US$9.99');
+      assert.match(await promo.textContent('.deal span'),/5 折|50\s*%/);
       assert.equal(await promo.textContent('.lifetime'),active?'US$4.99':'US$9.99');
       const note = promo.locator('.pricing .note');
       assert.equal(await note.textContent()===await note.getAttribute('data-holiday'),active);
@@ -307,6 +314,11 @@ async function test() {
       }
     }
     await checkOffer(false);
+    await promo.locator('.ai-info').focus();
+    await promo.keyboard.press('Enter');
+    assert(await promo.isVisible('#ai-fees'));
+    await promo.keyboard.press('Escape');
+    assert(!await promo.isVisible('#ai-fees'));
     await promo.clock.fastForward(1000);
     await checkOffer(true);
     for (const home of homes) {

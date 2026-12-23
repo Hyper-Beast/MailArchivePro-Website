@@ -65,7 +65,19 @@ summary::-webkit-details-marker{display:none}
 .holiday .i-external{width:34px;height:34px;padding:7px;border-radius:50%;background:#ffdaa0;color:#441b2a;stroke-width:2.2}
 .holiday:not([hidden])+.hero{padding-top:30px}
 .holiday:not([hidden])+.pricing{padding-top:50px}
-main:has(.holiday:not([hidden])) .lifetime{color:#ffda96}
+.lifetime,tbody td.paid-unlimited{color:#ffda96;font-weight:750}
+.lifetime{white-space:nowrap}
+.deal:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:6px;margin:7px auto 0}
+.deal span{color:#ffe0ab;background:#ffba4c1a;border:1px solid #ffc16455;border-radius:16px;font-size:13px;font-weight:650;padding:4px 10px;text-wrap:balance}
+.deal del{font-size:14px;color:#bdc8e5}
+.deal span:lang(zh){word-break:keep-all}
+.comparison small{display:block;color:#cedaff;font-size:13px;font-weight:480;text-wrap:balance}
+tbody td.included{color:#74e5c4;font-size:19px;font-weight:700;line-height:1}
+.pricing .install-note{margin:12px auto 0;font-size:14px}
+[data-feature=MCP] th{position:relative}
+.ai-info{display:inline-grid;place-items:center;vertical-align:middle;margin-left:4px;width:26px;height:26px;border:1px solid #91b9f98c;background:#1e3054;color:#d3e6ff;border-radius:50%;font:bold 16px Georgia,serif}
+.ai-info:is(:hover,:focus-visible,[aria-expanded=true]){background:#b4d7ff;color:#10172d}
+#ai-fees{position:absolute;z-index:1;left:8px;bottom:calc(100% - 8px);width:min(390px,84vw);padding:14px 16px;background:#203155;color:#f4f7ff;box-shadow:0 8px 30px #0008;border-radius:12px;border:1px solid #526e9d;font-size:14px;font-weight:450;line-height:1.6;text-wrap:pretty}
 @media(max-width:680px){
   .holiday:not([hidden]){margin-top:16px;max-width:480px}
   .holiday a{display:grid;grid-template-columns:46px minmax(0,1fr) 27px;gap:10px;padding:12px 15px;border-radius:16px}
@@ -386,6 +398,10 @@ footer img{width:31px;height:31px}
   tbody td:lang(zh){text-wrap:wrap}
   strong{font-size:17px}
   th:first-child{width:32%}
+  .deal span,.comparison small{font-size:11px;padding:3px;line-height:1.35}
+  .deal del{font-size:12px}
+  .lifetime{font-size:clamp(14px,4.4vw,19px)}
+  thead th{padding-block:14px}
 }
 @media(max-width:540px){
   .buttons{flex-direction:column}

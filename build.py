@@ -229,13 +229,19 @@ def render(lang, page):
 
     labels = {**t, 'MCP': t['aiSearch']}
     rows = ''.join(f'<tr data-feature="{key}"><th scope="row">{labels[key]}</th>'
-                   f'<td class="free-unlimited">{t["freeUnlimited"]}</td><td>{t["sameAsFree"]}</td></tr>'
+                   f'<td class="free-unlimited">{t["freeUnlimited"]}</td>'
+                   f'<td class="included"><span role="img" aria-label="{t["sameAsFree"]}">✓</span></td></tr>'
                    for key in unlimited_features)
     items = ''
     for key, limit, rule in allowances:
         formats = ' · MSG / EML / PDF' if key == 'export' else ''
-        rows += (f'<tr data-feature="{key}"><th scope="row">{labels[key]}{formats}</th>'
-                 f'<td>{t[limit]}</td><td>{t["unlimited"]}</td></tr>')
+        help_text = ''
+        if key == 'MCP':
+            help_text = (f'<button class="ai-info" aria-label="{labels[key]}" aria-expanded="false" '
+                         f'aria-controls="ai-fees" aria-describedby="ai-fees">i</button>'
+                         f'<span id="ai-fees" hidden>{t["aiFees"]}</span>')
+        rows += (f'<tr data-feature="{key}"><th scope="row"><span>{labels[key]}{formats}</span>{help_text}</th>'
+                 f'<td>{t[limit]}</td><td class="paid-unlimited">{t["unlimited"]}</td></tr>')
         items += f'<li><div><b>{labels[key]}</b><span>{t[rule]}</span></div></li>'
     rules = f'''<div class="allowances"><p>{t["scope"]}</p>
         <ol class="rules">{items}</ol><p class="purchase">{s["purchase"]}</p></div>'''
@@ -260,9 +266,13 @@ def render(lang, page):
           </a></aside>'''
     price = f'''<section class="narrow pricing">{intro if page == "pricing" else ""}{heading(t["pricing"])}
       <p>{s["reading"]}</p><div class="comparison"><table><thead><tr><th>{t["features"]}</th>
-      <th>{t["free"]}<strong>$0</strong></th><th>{t["paid"]}<strong class="lifetime">{PRICE}</strong></th></tr></thead>
+      <th>{t["free"]}<strong>US$0</strong></th><th>{t["paid"]}
+      <span class="deal" hidden><span>{t["saleBadge"]}</span><del>{PRICE}</del></span>
+      <strong class="lifetime">{PRICE}</strong><small>{t["holidayPlan"]}</small></th></tr></thead>
       <tbody>{rows}</tbody></table></div>{rules}
-      <p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>{cta}</section>'''
+      <p class="note" data-holiday="{t["holidayNote"]}">{t["note"]}</p>
+      <a class="btn primary" {store_link}>{icon("windows")}{t["freeGet"]}</a>
+      <p class="install-note">{t["inApp"]}</p></section>'''
     faq = {
         'qcost': terms,
         'qsystem': t['system'],
@@ -398,7 +408,7 @@ def render(lang, page):
 <meta property="og:image" content="{HOST}{image}"><meta property="og:url" content="{HOST}{path}">
 <meta name="theme-color" content="#060913"><link rel="icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=prompts22"><script defer src="/assets/site.js?v=demo21"></script>
+<link rel="stylesheet" href="/assets/site.css?v=plans23"><script defer src="/assets/site.js?v=plans23"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head><body class="{'home' if page == 'home' else 'guide' if page in guides else 'info'}" data-start="{HOLIDAY_START}" data-end="{HOLIDAY_END}" data-sale="{HOLIDAY_PRICE}"><div class="sky" aria-hidden="true"><canvas></canvas></div>
 {header}<main>{holiday}{body}</main>{footer}</body></html>'''
