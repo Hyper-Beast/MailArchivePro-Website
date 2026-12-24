@@ -77,6 +77,12 @@ python -m http.server 8794 --bind 127.0.0.1 --directory dist
 
 Open [the local site](http://127.0.0.1:8794/). To run browser checks in another terminal with Node.js 22 or later, use `npm ci`, `npx playwright install chromium` and `npm test`.
 
+### Reading pane comparisons
+
+The [HTML email guide](https://mailarchivepro.kirin.work/email-rendering/) compares the bodies of four fictional MSG messages per language. Each pair in `assets/reading/` comes from the same local file, captured via classic Outlook's WordEditor and MailArchive Pro's WebView2 reading pane. The page aligns the body widths and preserves each renderer's aspect ratio. Check both layouts on desktop and mobile when replacing captures. Keep message files and private test data out of the site.
+
+The development counts come from three runs of 100, 1,553 and 7,604 screenshot pairs with a completed check in both orders. They count comparisons, including segments of long messages. The separate 6,066-sample layout regression and follow-up checks do not contribute to the pair count. The public examples are separate from the test corpus.
+
 ### Cloudflare deployment
 
 Workers Builds uses the repository root and the production branch `main`. Set the build command to `python build.py` and the deploy command to `npx wrangler deploy --assets ./dist`. The connected Worker supplies its name. The compatibility date and static asset settings live in `wrangler.jsonc`.

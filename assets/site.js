@@ -30,6 +30,64 @@ support.addEventListener('focusout', event => {
   if (event.relatedTarget && !support.contains(event.relatedTarget)) support.open = false;
 });
 
+function mailComparison(panel) {
+  const pairs = [...panel.querySelectorAll('.mail-pair')];
+  const choices = [...panel.querySelectorAll('.mail-choices button')];
+  const sources = [...panel.querySelectorAll('[data-pos]')];
+  const wipe = panel.querySelector('.wipe');
+  const slider = wipe.querySelector('input');
+  const both = panel.querySelector('.together');
+  const hint = panel.querySelector('.pair-hint');
+  let preferredSide;
+  const initial = Number(slider.defaultValue);
+  function position(value) {
+    slider.value = value;
+    panel.style.setProperty('--position', value + '%');
+    const share = sources.map((b,i) => b.textContent + ' ' + (i ? 100-value : value) + '%');
+    slider.setAttribute('aria-valuetext', share.join(', '));
+    sources.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pos === String(value))));
+  }
+  function layout(side) {
+    panel.classList.toggle('side', side);
+    hint.hidden = wipe.hidden = side;
+    if (side) sources.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    else position(slider.valueAsNumber);
+  }
+  function select(i) {
+    choices.forEach((b,j) => b.setAttribute('aria-pressed', String(i === j)));
+    pairs.forEach((p,j) => p.hidden = i !== j);
+    slider.setAttribute('aria-label', [choices[i]?.textContent, hint.textContent].filter(Boolean).join(' · '));
+    // A moving split across rows of different heights can associate the wrong
+    // value with a label. Start other examples with both messages intact.
+    layout(preferredSide ?? (pairs[i].dataset.case !== 'image'));
+    if (!wipe.hidden) position(initial);
+  }
+  panel.classList.add('interactive');
+  panel.querySelector('.pair-bar').hidden = false;
+  if (choices.length) panel.querySelector('.mail-choices').hidden = false;
+  select(0);
+  choices.forEach((b,i) => b.addEventListener('click', () => select(i)));
+  slider.addEventListener('input', () => position(slider.valueAsNumber));
+  both.addEventListener('click', () => {
+    preferredSide = !wipe.hidden;
+    layout(preferredSide);
+    if (!wipe.hidden) position(initial);
+  });
+  sources.forEach(b => b.addEventListener('click', () => {
+    const reset = b.getAttribute('aria-pressed') === 'true';
+    layout(false);
+    position(reset ? initial : Number(b.dataset.pos));
+  }));
+}
+document.querySelectorAll('.mail-demo').forEach(mailComparison);
+
+function openLinkedAnswer() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.faq details')) target.open = true;
+}
+openLinkedAnswer();
+window.addEventListener('hashchange', openLinkedAnswer);
+
 function prompts(panel) {
   const choices = panel.querySelector('.choices');
   const buttons = [...choices.querySelectorAll('button')];
@@ -196,7 +254,8 @@ function holidayOffer() {
   const schema = $('script[type="application/ld+json"]');
   const original = schema.textContent;
   const data = JSON.parse(original);
-  const paid = data.offers?.find(offer => offer.price !== '0');
+  const app = data['@type'] === 'SoftwareApplication' ? data : data.about;
+  const paid = app?.offers?.find(offer => offer.price !== '0');
   if (paid) {
     paid.price = sale.slice(3);
     paid.validFrom = start;

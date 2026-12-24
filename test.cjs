@@ -26,7 +26,7 @@ async function test() {
       while (queue.length) {
         const route = queue.shift();
         await page.goto(base + route);
-        const meta = await page.evaluate(async storeUrl => {
+        const meta = await page.evaluate(async ({storeUrl,version}) => {
           await document.fonts.ready;
           const lang = document.documentElement.lang;
           const schema = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
@@ -79,13 +79,21 @@ async function test() {
               throw Error('Missing pricing or system details: '+location.pathname);
             }
           }
+          const home = location.pathname==='/' || /^\/[a-z]{2}-[a-z]{2}\/$/.test(location.pathname);
+          const canonical = document.querySelector('link[rel="canonical"]').href;
+          const kind = home ? 'SoftwareApplication' : location.pathname.endsWith('/faq/') ? 'FAQPage' : 'WebPage';
+          if(schema['@type'] !== kind || schema.url !== canonical ||
+             schema.description !== document.querySelector('meta[name="description"]').content ||
+             (!home && (schema.name !== document.title || schema.about['@id']!==new URL('/#software',canonical).href)))
+            throw Error('Page metadata: '+location.pathname);
           if (schema['@type']==='FAQPage') {
-            if (schema.mainEntity.length !== 25 || !schema.mainEntity.every((item, i) =>
+            if (schema.mainEntity.length !== 28 || !schema.mainEntity.every((item, i) =>
+              item.url === canonical+'#'+entries[i].id &&
               item.name === entries[i].querySelector('summary').textContent &&
               item.acceptedAnswer.text === entries[i].querySelector('p').textContent
             )) throw Error('Mismatched FAQ: '+location.pathname);
           }
-          if (schema['@type']==='SoftwareApplication' && (schema.softwareVersion!=='2.0.0.0' ||
+          if (schema['@type']==='SoftwareApplication' && (schema.softwareVersion!==version ||
               schema.featureList.length<7 || !schema.featureList[4].includes('19'))) throw Error('Schema: '+location.pathname);
           if (location.pathname.endsWith('/ai-mcp/')) {
             const names = [...document.querySelectorAll('.tool-list code')].map(el=>el.textContent);
@@ -106,7 +114,7 @@ async function test() {
               .map(a=>a.href===storeUrl && a.target==='_blank' && a.relList.contains('noopener') && a.relList.contains('noreferrer')),
             shots: [...document.querySelectorAll('[data-image]')].every(b => b.dataset.image.startsWith('/assets/'+lang+'-'))
           };
-        }, storeUrl);
+        }, {storeUrl,version:releases[0].version});
         assert.equal(meta.canonical,route);
         assert.equal(meta.jsonld,meta.lang);
         const log = (meta.lang === 'en-US' ? '/' : '/'+meta.lang.toLowerCase()+'/')+'changelog/';
@@ -163,6 +171,14 @@ async function test() {
       const lang = path==='/'?'en-US':path.slice(1,3)+'-'+path.slice(4,6).toUpperCase();
       const t=require('./locales/'+lang+'.json');
       const brief=await (await fetch(base+path+'llms.txt')).text();
+      const deepLinks = [...brief.matchAll(/\]\((https:\/\/[^)\s]+#[^)\s]+)\)/g)].map(m=>new URL(m[1]));
+      assert.equal(new Set(deepLinks.map(link=>link.href)).size,10);
+      for (const link of deepLinks) {
+        assert.equal(link.origin,'https://mailarchivepro.kirin.work');
+        assert(link.pathname.startsWith(path) && paths.includes(link.pathname),link.href);
+        const html=await (await fetch(base+link.pathname)).text();
+        assert.equal(html.split('id="'+link.hash.slice(1)+'"').length,2,link.href);
+      }
       for (const suffix of ['', 'faq/', 'pricing/', 'ai-mcp/', 'privacy/']) {
         const html=await (await fetch(base+path+suffix)).text();
         if (suffix !== 'pricing/') {
@@ -182,9 +198,17 @@ async function test() {
       assert.equal(await p.getAttribute('.hero .secondary','href'),'#ai-demo');
       assert.equal(await p.getAttribute('.showcase .shot','alt'),media[lang].captions[4]);
       assert.equal(await p.textContent('.showcase figcaption span'),media[lang].captions[4]);
-      assert.equal(await p.locator('.hero + .showcase + #free-desktop + .demo-block #ai-demo').count(),1);
+      assert.equal(await p.locator('.hero + .showcase + #reading + #free-desktop + .demo-block #ai-demo').count(),1);
+      assert.equal(await p.getAttribute('#reading a','href'),path+'email-rendering/');
+      assert.equal(await p.locator('#reading .mail-demo.side [data-case="quote"] img').count(),2);
+      assert.equal(await p.textContent('#reading>p'),t.quoteLine);
+      assert(brief.includes('/email-rendering/#testing') && brief.includes(t.readingAnswer) && brief.includes(t.workflowAnswer));
+      await p.locator('#reading .together').click();
+      assert(await p.locator('#reading .wipe input').isVisible());
+      assert.deepEqual(await p.locator('#reading dd').evaluateAll(list=>list.map(e=>e.textContent.replace(/\D/g,''))),['9257','18514']);
       assert(brief.includes(t.viewerMeta));
       for (const [slug, image, text] of [
+        ['ost-viewer',1,t.openOst],['email-export',6,t.savePdf],
         ['email-rendering',5,t.htmlExample],['pst-splitter',13,t.splitAnswer],['pst-merger',14,t.mergeAnswer],
         ['orphaned-ost',1,t.orphanAnswer],['open-ost-offline',10,t.offlineAnswer],['ost-vs-pst',1,t.compareFilesAnswer]
       ]) {
@@ -194,6 +218,32 @@ async function test() {
         assert(html.includes('class="shot" src="/assets/'+lang+'-'+image+'.webp"'));
         assert(html.includes('<p>'+text.replaceAll('&','&amp;').replaceAll("'",'&#x27;')+'</p>'),href);
       }
+      const reader = await browser.newPage({viewport:{width:390,height:844}});
+      await reader.goto(base+path+'email-rendering/');
+      assert.equal(await reader.locator('.read-tools li').count(),4);
+      assert((await reader.textContent('.method')).includes(t.renderPrivacy));
+      const input=reader.locator('.wipe input');
+      for(const [i,key] of ['quote','image','table','thread'].entries()){
+        await reader.locator('.mail-choices button').nth(i).click();
+        assert.equal(await reader.locator('.mail-pair:visible').count(),1);
+        assert.deepEqual(await reader.locator('.mail-pair:visible img').evaluateAll(els=>els.map(el=>el.getAttribute('src'))),
+          ['out','pro'].map(app=>'/assets/reading/'+lang+'-'+key+'.'+app+'.png'));
+      }
+      assert(await input.isHidden());
+      await reader.locator('.together').click();
+      await input.press('Home');
+      assert.equal(await input.inputValue(),'0');
+      await input.press('ArrowRight');
+      assert.equal(await input.inputValue(),'1');
+      await reader.locator('.together').click();
+      assert(await input.isHidden());
+      await reader.locator('[data-pos="100"]').click();
+      assert(await input.isVisible());
+      assert.equal(await input.inputValue(),'100');
+      await reader.goto(base+path+'faq/#qreading');
+      assert(await reader.locator('#qreading[open] p').isVisible());
+      assert.equal(await reader.textContent('#qreading p'),t.readingAnswer);
+      await reader.close();
       await p.locator('.more-prompts summary').click();
       const panel=p.locator('.examples');
       assert.equal(await p.locator('.more-prompts summary').textContent(),t.examples);
@@ -225,7 +275,7 @@ async function test() {
         assert(paths.includes(path + slug + '/'));
         assert.equal(await p.locator('.cards a[href="'+path+slug+'/"]').count(),1);
       }
-      assert.equal(await p.locator('.faq details').count(),25);
+      assert.equal(await p.locator('.faq details').count(),28);
       assert.equal(await p.locator('.pricing tbody tr').count(),10);
       const count = media[lang].captions.length;
       const shots = await p.locator('[data-image]').evaluateAll(items=>items.map(item=>item.dataset.image));
@@ -323,7 +373,10 @@ async function test() {
       assert.equal(await promo.textContent('.lifetime'),active?'US$4.99':'US$9.99');
       const note = promo.locator('.pricing .note');
       assert.equal(await note.textContent()===await note.getAttribute('data-holiday'),active);
-      const schema = JSON.parse(await promo.textContent('script[type="application/ld+json"]'));
+      const metadata = JSON.parse(await promo.textContent('script[type="application/ld+json"]'));
+      const schema = promo.url().endsWith('/pricing/') ? metadata.about : metadata;
+      assert.equal(schema['@type'],'SoftwareApplication');
+      assert.equal(schema.offers.length,2);
       assert.equal(schema.offers[0].price,'0');
       assert.equal(schema.offers[1].price,active?'4.99':'9.99');
       if (active) {

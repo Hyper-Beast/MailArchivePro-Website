@@ -1,5 +1,101 @@
 [
   {
+    "version": "2.0.1.0",
+    "date": "2026-12-24",
+    "notes": {
+      "zh-CN": {
+        "title": "宽表格、嵌入邮件、图片文字识别与 PDF 附件",
+        "changes": [
+          "宽表格自动适应阅读窗格。文字太小时，一键切回原始大小。",
+          "双击嵌入邮件，在独立窗口阅读其正文和附件，也可以另存为 MSG。",
+          "点击正文图片按 100% 预览，滚轮缩放，左右键切换。Windows 在本机自动识别文字，直接在图上拖选即可复制。",
+          "导出 PDF 时会嵌入可读取的普通附件。请用支持附件的 PDF 阅读器双击文件名或打开附件面板，浏览器可能只显示文件名。"
+        ]
+      },
+      "zh-TW": {
+        "title": "寬表格、內嵌郵件、圖片文字辨識與 PDF 附件",
+        "changes": [
+          "寬表格會自動配合閱讀窗格。文字太小時，按一下即可還原原始大小。",
+          "按兩下內嵌郵件，在獨立視窗查看內文和附件，也能另存為 MSG。",
+          "按一下內文圖片以 100% 預覽，用滾輪縮放、方向鍵切換。Windows 在本機自動辨識文字，可直接在圖片上拖曳選取並複製。",
+          "匯出 PDF 時會嵌入可讀取的一般附件。請用支援附件的 PDF 閱讀器按兩下檔名或開啟附件面板，瀏覽器可能只顯示檔名。"
+        ]
+      },
+      "en-US": {
+        "title": "Wide tables, embedded messages, text in images and PDF attachments",
+        "changes": [
+          "Wide tables fit the reading pane automatically. Switch back to original size in one click for larger text.",
+          "Double-click an embedded message to read it and its attachments in a separate window, or save it as an MSG file.",
+          "Click an inline image to open it at 100%. Zoom with the wheel and switch images with the arrow keys. Windows recognizes text locally so you can select and copy it right on the image.",
+          "PDF exports embed readable regular attachments. Double-click a filename or use the attachments panel in a compatible PDF reader. Browsers may show only the filenames."
+        ]
+      },
+      "ja-JP": {
+        "title": "幅の広い表、埋め込みメール、画像の文字認識、PDF の添付ファイル",
+        "changes": [
+          "幅の広い表は閲覧ウィンドウに合わせて縮小されます。文字が小さいときはワンクリックで元のサイズに戻せます。",
+          "埋め込みメールをダブルクリックすると、本文と添付ファイルを別のウィンドウで確認できます。MSG 形式での保存も可能です。",
+          "本文の画像をクリックすると等倍で開きます。ホイールで拡大・縮小し、矢印キーで画像を切り替えられます。Windows が端末上で認識した文字を画像から直接選択してコピーできます。",
+          "PDF には読み取り可能な通常の添付ファイルも埋め込まれます。対応する PDF リーダーでファイル名をダブルクリックするか添付ファイルパネルを開きます。ブラウザーでは名前しか表示されないことがあります。"
+        ]
+      },
+      "ko-KR": {
+        "title": "넓은 표, 포함된 메일, 이미지 텍스트 인식 및 PDF 첨부 파일",
+        "changes": [
+          "넓은 표는 읽기 창 너비에 맞춰 자동으로 조정됩니다. 글자가 작으면 한 번의 클릭으로 원래 크기로 돌아갈 수 있습니다.",
+          "포함된 메일을 두 번 클릭하면 별도 창에서 본문과 첨부 파일을 확인할 수 있습니다. MSG 파일로도 저장할 수 있습니다.",
+          "본문 이미지를 클릭하면 100% 크기로 열립니다. 휠로 확대하거나 축소하고 방향키로 전환하세요. Windows가 PC에서 인식한 텍스트를 이미지 위에서 바로 선택해 복사할 수 있습니다.",
+          "PDF로 내보내면 읽을 수 있는 일반 첨부 파일이 포함됩니다. 지원되는 PDF 리더에서 파일 이름을 두 번 클릭하거나 첨부 파일 패널을 여세요. 브라우저에서는 파일 이름만 보일 수 있습니다."
+        ]
+      },
+      "de-DE": {
+        "title": "Breite Tabellen, eingebettete Nachrichten, Texterkennung und PDF-Anlagen",
+        "changes": [
+          "Breite Tabellen passen sich dem Lesebereich an. Bei kleiner Schrift kehren Sie mit einem Klick zur Originalgröße zurück.",
+          "Per Doppelklick öffnen Sie eine eingebettete Nachricht samt Anlagen in einem eigenen Fenster. Sie können sie auch als MSG speichern.",
+          "Ein Klick öffnet Bilder bei 100 %. Zoomen Sie mit dem Mausrad und wechseln Sie mit den Pfeiltasten. Windows erkennt Text lokal, sodass Sie ihn direkt im Bild markieren und kopieren können.",
+          "Beim PDF-Export werden lesbare reguläre Anlagen eingebettet. In einem geeigneten PDF-Reader öffnen Sie sie per Doppelklick auf den Dateinamen oder über die Anlagenliste. Browser zeigen mitunter nur Dateinamen an."
+        ]
+      },
+      "fr-FR": {
+        "title": "Tableaux larges, messages intégrés, reconnaissance de texte et pièces jointes PDF",
+        "changes": [
+          "Les grands tableaux s’adaptent au volet de lecture. Si le texte est trop petit, un clic rétablit la taille d’origine.",
+          "Double-cliquez sur un message intégré pour le lire avec ses pièces jointes dans une autre fenêtre. Vous pouvez aussi l’enregistrer au format MSG.",
+          "Cliquez sur une image pour l’afficher à 100 %. Utilisez la molette pour zoomer et les flèches pour changer d’image. Windows reconnaît le texte localement pour que vous puissiez le sélectionner et le copier sur l’image.",
+          "Le PDF inclut les pièces jointes ordinaires lisibles. Dans un lecteur compatible, double-cliquez sur le nom du fichier ou ouvrez le volet des pièces jointes. Un navigateur peut n’afficher que les noms."
+        ]
+      },
+      "es-ES": {
+        "title": "Tablas anchas, mensajes insertados, reconocimiento de texto y adjuntos en PDF",
+        "changes": [
+          "Las tablas anchas se ajustan al panel de lectura. Si el texto queda pequeño, vuelve al tamaño original con un clic.",
+          "Haz doble clic en un mensaje insertado para leerlo con sus adjuntos en otra ventana. También puedes guardarlo como MSG.",
+          "Haz clic en una imagen para verla al 100 %. Usa la rueda para acercar o alejar y las flechas para cambiar de imagen. Windows reconoce el texto localmente para que puedas seleccionarlo y copiarlo sobre la imagen.",
+          "Los PDF incluyen los archivos adjuntos normales que se pueden leer. En un lector compatible, haz doble clic en el nombre o abre el panel de adjuntos. Es posible que el navegador solo muestre los nombres."
+        ]
+      },
+      "it-IT": {
+        "title": "Tabelle larghe, messaggi incorporati, riconoscimento del testo e allegati nei PDF",
+        "changes": [
+          "Le tabelle larghe si adattano al riquadro di lettura. Se il testo è piccolo, torna alle dimensioni originali con un clic.",
+          "Fai doppio clic su un messaggio incorporato per leggerlo con gli allegati in una finestra separata. Puoi anche salvarlo come MSG.",
+          "Fai clic su un’immagine per aprirla al 100 %. Usa la rotellina per lo zoom e le frecce per cambiare immagine. Windows riconosce il testo in locale e puoi selezionarlo e copiarlo direttamente dall’immagine.",
+          "Il PDF include i normali allegati leggibili. In un lettore compatibile, fai doppio clic sul nome del file o apri il pannello degli allegati. Il browser potrebbe mostrare solo i nomi."
+        ]
+      },
+      "pt-BR": {
+        "title": "Tabelas largas, mensagens incorporadas, reconhecimento de texto e anexos em PDF",
+        "changes": [
+          "Tabelas largas se ajustam ao painel de leitura. Se o texto ficar pequeno, volte ao tamanho original com um clique.",
+          "Clique duas vezes em uma mensagem incorporada para ler o conteúdo e os anexos em outra janela. Você também pode salvá-la como MSG.",
+          "Clique em uma imagem para vê-la a 100%. Use a roda do mouse para dar zoom e as setas para mudar de imagem. O Windows reconhece o texto localmente para você selecionar e copiar direto da imagem.",
+          "O PDF inclui os anexos comuns que podem ser lidos. Em um leitor compatível, clique duas vezes no nome do arquivo ou abra o painel de anexos. O navegador pode exibir apenas os nomes."
+        ]
+      }
+    }
+  },
+  {
     "version": "2.0.0.0",
     "date": "2026-12-23",
     "notes": {
